@@ -20,12 +20,12 @@ final class SoundEffects {
 
     static let shared = SoundEffects()
 
-    /// UserDefaults key for the sound toggle. Sounds are on until someone turns them off.
+    /// UserDefaults key for the sound toggle. Sounds are off until a grown-up turns them on in Settings.
     nonisolated static let enabledKey = "ColorBuddySwift.soundEnabled"
 
     /// Nonisolated: Talking Pictures (VoiceNotes, not on the main actor) checks it before playing.
     nonisolated static var isEnabled: Bool {
-        UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true
+        UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? false
     }
 
     /// Does the audio work off the main thread: activating the audio session can block for a moment,

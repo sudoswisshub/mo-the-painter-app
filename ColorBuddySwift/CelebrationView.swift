@@ -50,8 +50,11 @@ struct CelebrationView: View {
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
                 // Sparkles flying out from behind the card, once.
+                // The burst is wider than a phone, so it is given no layout size of its own (the
+                // 1 point frame); at 520 points it would stretch this stack and push the card off-center.
                 SparkleBurst()
                     .frame(width: 520, height: 520)
+                    .frame(width: 1, height: 1)
                     .allowsHitTesting(false)
             }
 

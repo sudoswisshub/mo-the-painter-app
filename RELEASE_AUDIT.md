@@ -230,10 +230,17 @@ Built and tested in Xcode 27.2 on the iPhone 17 Pro Max simulator, with the unco
 - Dependencies: MijickPopups was linked but never imported and has been removed. Lottie and SimpleToast are Apache 2.0; their notices and the license text are in the grown-ups area (Open-Source Licenses) and on the terms page.
 - Public pages: `privacy.html`, `support.html` and `terms.html` are rewritten for Mo the Painter and 1.6, with the support address unchanged.
 
+Second pass (30 November 2026, simulator):
+- Release archive: `xcodebuild archive` (Release, generic iOS device) succeeds, signed with the development certificate. The archive holds version 1.6 (7) in the app and the widget, the camera, microphone and Photos texts, the Siri alternative name, the privacy manifest, all nine languages, the App Group and Group Activities entitlements, and the embedded widget. Upload it from Xcode's Organizer, which re-signs for the App Store. No distribution export was done from here, and nothing was uploaded.
+- Bug fixed: the celebration card after Done was pushed about 40 points right (its right-hand buttons cut off) by the fixed 520 point sparkle burst. Fixed in `CelebrationView.swift` and checked on an iPhone 17 Pro Max and an iPad Pro 13-inch.
+- Privacy manifest: `ArtworkStore` reads file modification dates in the app's own folder, so `NSPrivacyAccessedAPICategoryFileTimestamp` (reason `C617.1`) is now declared next to UserDefaults. Apple flags undeclared uses of these APIs at upload.
+- Seen working in the simulator: Surprise me, fill, undo state, Done saving to Photos, the celebration and stickers, the streak badge, the Sticker Book with progress bars, Search, My Art, Color World with finished pictures,, the new layout on iPad, and Picture Puzzle (touch and hold a finished picture in My Art > Make a puzzle; the 4, 9 and 16 piece choices, ghost guide, tray and shuffle show; a dragged piece snapped into its place, and a piece dropped in the wrong place returned to the tray). Sounds are now off by default, so none were heard.
+- App Store submission text and 11 real screenshots are in `AppStore/`.
+
 Still open for the owner:
 - Add the privacy policy URL (https://sudoswisshub.github.io/mo-the-painter/privacy.html) and support URL (https://sudoswisshub.github.io/mo-the-painter/support.html) in App Store Connect. The pages are live and the app links to them.
 - Change the App Store name, subtitle, keywords and screenshots to Mo the Painter. The app icon has no text, so it needs no change.
-- Everything in the device checklist below.
+- Everything in the device checklist below. The simulator has no camera, microphone, FaceTime or Home Screen widget, so Color Catcher, Talking Pictures, Scan My Drawing, Color Together and the Fridge Door widget are still unseen.
 
 ## Before uploading
 

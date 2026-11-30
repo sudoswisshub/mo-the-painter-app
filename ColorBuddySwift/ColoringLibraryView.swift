@@ -14,7 +14,6 @@ struct ColoringLibraryView: View {
     @AppStorage(WhatsNewView.seenKey) private var whatsNewSeen = ""
     /// Read so the library redraws when a grown-up sets the name My Name is made from.
     @AppStorage(PictureSignature.nameKey) private var artistName = ""
-    @AppStorage(SoundEffects.enabledKey) private var soundEnabled = true
     @State private var showingGrownUps = false
     @State private var showingArtShow = false
     @State private var showingWorld = false
@@ -582,7 +581,6 @@ struct ColoringLibraryView: View {
             }
             surpriseButton
             stickerButton
-            soundButton
             grownUpsButton
         }
     }
@@ -827,21 +825,6 @@ struct ColoringLibraryView: View {
             isRolling = false
             onSelectPage(page)
         }
-    }
-
-    private var soundButton: some View {
-        Button {
-            soundEnabled.toggle()
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        } label: {
-            ControlFace(systemName: soundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill", size: controlSize, scale: 0.38, fill: Color.black.opacity(0.18))
-                .contentTransition(.symbolEffect(.replace))
-        }
-        .controlButton()
-        .roundHover()
-        .help("Sounds")
-        .accessibilityLabel("Sounds")
-        .accessibilityValue(soundEnabled ? Text("On") : Text("Off"))
     }
 
     private func categoryButton(_ category: ColoringCategory) -> some View {

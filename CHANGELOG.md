@@ -67,6 +67,7 @@ Setup notes: the app and the new widget extension share the App Group `group.com
 - More predictable undo during drawing and three-finger redo without shifting the pinch center.
 
 **Fixes and polish**
+- The "well done" card after Done sat off-center, with the right-hand buttons pushed off screen, because the new sparkle burst behind it was 520 points wide. It no longer affects the layout (checked on iPhone and iPad).
 - Livelier screens: buttons squish under a finger, the evening sky twinkles, a new mixed color pours into its pot with a sparkle, tab changes slide the pictures in, and a restored drawing says "Picture is back!". All of it holds still with Reduce Motion.
 - On an opened iPhone Duo turned on its side, the library's buttons move into the strip beside the clock so the tabs get the whole top row.
 - "Time for a break!", "All done for today!", "You got a sticker!" and the stamp badge in the sticker book now show in the device's language; they were always English.
@@ -123,6 +124,7 @@ Setup notes: the app and the new widget extension share the App Group `group.com
 ### For grown-ups
 
 - Privacy Policy, Terms of Use and Questions and Answers links in the grown-ups area, to the pages on the web.
+- Sounds now start off, and the speaker button is gone from the picture library; a grown-up turns sounds and music on under Play sounds and Background music in this area.
 - Open-Source Licenses page at the bottom of the grown-ups area (Lottie and SimpleToast, Apache License 2.0).
 - What's New page.
 - Daily coloring limit ("All done for today!"), alongside the break reminder.

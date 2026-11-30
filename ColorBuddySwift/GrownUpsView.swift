@@ -132,7 +132,7 @@ struct ParentGateView: View {
 private struct ParentAreaView: View {
     let artworkStore: ArtworkStore
 
-    @AppStorage(SoundEffects.enabledKey) private var soundEnabled = true
+    @AppStorage(SoundEffects.enabledKey) private var soundEnabled = false
     @AppStorage(ColorSpeaker.enabledKey) private var speakColorNames = true
     @AppStorage(SoundEffects.musicKey) private var backgroundMusic = false
     @AppStorage(SoundEffects.tuneKey) private var tune = MusicTune.gentle
