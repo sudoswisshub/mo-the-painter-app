@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "thumbnail-mailbox.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

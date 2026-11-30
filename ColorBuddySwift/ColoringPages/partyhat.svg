@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="pompom" fill="#ffffff" stroke="none" d="M332.0 168.0A32 32 0 1 1 268.0 168.0A32 32 0 1 1 332.0 168.0Z"/>
+<path data-region="band1" fill="#ffffff" stroke="none" d="M300.0 200.0L334.2 300.0L265.8 300.0Z"/>
+<path data-region="band2" fill="#ffffff" stroke="none" d="M265.8 300.0L334.2 300.0L368.4 400.0L231.6 400.0Z"/>
+<path data-region="band3" fill="#ffffff" stroke="none" d="M231.6 400.0L368.4 400.0L399.2 490.0L200.8 490.0Z"/>
+<path data-region="band4" fill="#ffffff" stroke="none" d="M200.8 490.0L399.2 490.0L430.0 580.0L170.0 580.0Z"/>
+<path data-region="confetti1" fill="#ffffff" stroke="none" d="M120.0 150.0A20 20 0 1 1 80.0 150.0A20 20 0 1 1 120.0 150.0Z"/>
+<path data-region="confetti2" fill="#ffffff" stroke="none" d="M506.0 130.0A26 26 0 1 1 454.0 130.0A26 26 0 1 1 506.0 130.0Z"/>
+<path data-region="confetti3" fill="#ffffff" stroke="none" d="M146.0 330.0A16 16 0 1 1 114.0 330.0A16 16 0 1 1 146.0 330.0Z"/>
+<path data-region="confetti4" fill="#ffffff" stroke="none" d="M512.0 380.0A22 22 0 1 1 468.0 380.0A22 22 0 1 1 512.0 380.0Z"/>
+<path data-region="confetti5" fill="#ffffff" stroke="none" d="M114.0 560.0A24 24 0 1 1 66.0 560.0A24 24 0 1 1 114.0 560.0Z"/>
+<path data-region="confetti6" fill="#ffffff" stroke="none" d="M528.0 600.0A18 18 0 1 1 492.0 600.0A18 18 0 1 1 528.0 600.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M332.0 168.0A32 32 0 1 1 268.0 168.0A32 32 0 1 1 332.0 168.0Z"/>
+<path d="M300.0 200.0L334.2 300.0L265.8 300.0Z"/>
+<path d="M265.8 300.0L334.2 300.0L368.4 400.0L231.6 400.0Z"/>
+<path d="M231.6 400.0L368.4 400.0L399.2 490.0L200.8 490.0Z"/>
+<path d="M200.8 490.0L399.2 490.0L430.0 580.0L170.0 580.0Z"/>
+<path d="M120.0 150.0A20 20 0 1 1 80.0 150.0A20 20 0 1 1 120.0 150.0Z"/>
+<path d="M506.0 130.0A26 26 0 1 1 454.0 130.0A26 26 0 1 1 506.0 130.0Z"/>
+<path d="M146.0 330.0A16 16 0 1 1 114.0 330.0A16 16 0 1 1 146.0 330.0Z"/>
+<path d="M512.0 380.0A22 22 0 1 1 468.0 380.0A22 22 0 1 1 512.0 380.0Z"/>
+<path d="M114.0 560.0A24 24 0 1 1 66.0 560.0A24 24 0 1 1 114.0 560.0Z"/>
+<path d="M528.0 600.0A18 18 0 1 1 492.0 600.0A18 18 0 1 1 528.0 600.0Z"/>
+</g>
+</svg>

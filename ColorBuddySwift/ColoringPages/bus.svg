@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="road" fill="#ffffff" stroke="none" d="M0 560H600V700H0Z"/>
+<path data-region="body" fill="#ffffff" stroke="none" d="M94 230H506A24 24 0 0 1 530 254V470H70V254A24 24 0 0 1 94 230Z"/>
+<path data-region="stripe1" fill="#ffffff" stroke="none" d="M70 390H370V415H70Z"/>
+<path data-region="stripe2" fill="#ffffff" stroke="none" d="M425 390H530V415H425Z"/>
+<path data-region="window1" fill="#ffffff" stroke="none" d="M95 260H165V330H95Z"/>
+<path data-region="window2" fill="#ffffff" stroke="none" d="M185 260H255V330H185Z"/>
+<path data-region="window3" fill="#ffffff" stroke="none" d="M275 260H345V330H275Z"/>
+<path data-region="window4" fill="#ffffff" stroke="none" d="M455 260H510V330H455Z"/>
+<path data-region="door" fill="#ffffff" stroke="none" d="M370 260H425V470H370Z"/>
+<path data-region="light" fill="#ffffff" stroke="none" d="M522 440A10 10 0 1 1 502 440A10 10 0 1 1 522 440Z"/>
+<path data-region="wheel1" fill="#ffffff" stroke="none" d="M202 495A42 42 0 1 1 118 495A42 42 0 1 1 202 495Z"/>
+<path data-region="hub1" fill="#ffffff" stroke="none" d="M176 495A16 16 0 1 1 144 495A16 16 0 1 1 176 495Z"/>
+<path data-region="wheel2" fill="#ffffff" stroke="none" d="M512 495A42 42 0 1 1 428 495A42 42 0 1 1 512 495Z"/>
+<path data-region="hub2" fill="#ffffff" stroke="none" d="M486 495A16 16 0 1 1 454 495A16 16 0 1 1 486 495Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 470V254A24 24 0 0 1 94 230H506A24 24 0 0 1 530 254V470"/>
+<path d="M70 470H126.3"/>
+<path d="M193.7 470H436.3"/>
+<path d="M503.7 470H530"/>
+<path d="M0 560H600"/>
+<path d="M70 390H370M425 390H530"/>
+<path d="M70 415H370M425 415H530"/>
+<path d="M95 260H165V330H95Z"/>
+<path d="M185 260H255V330H185Z"/>
+<path d="M275 260H345V330H275Z"/>
+<path d="M455 260H510V330H455Z"/>
+<path d="M370 260H425V470H370Z"/>
+<path d="M397.5 260V470"/>
+<path d="M522 440A10 10 0 1 1 502 440A10 10 0 1 1 522 440Z"/>
+<path d="M202 495A42 42 0 1 1 118 495A42 42 0 1 1 202 495Z"/>
+<path d="M176 495A16 16 0 1 1 144 495A16 16 0 1 1 176 495Z"/>
+<path d="M512 495A42 42 0 1 1 428 495A42 42 0 1 1 512 495Z"/>
+<path d="M486 495A16 16 0 1 1 454 495A16 16 0 1 1 486 495Z"/>
+</g>
+</svg>

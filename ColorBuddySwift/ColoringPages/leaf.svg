@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="leafleft" fill="#ffffff" stroke="none" d="M300.0 110.0C170.0 190.0 130.0 370.0 300.0 550.0Z"/>
+<path data-region="leafright" fill="#ffffff" stroke="none" d="M300.0 110.0C430.0 190.0 470.0 370.0 300.0 550.0Z"/>
+<path data-region="small1left" fill="#ffffff" stroke="none" d="M120.0 104.0C81.0 128.0 69.0 182.0 120.0 236.0Z"/>
+<path data-region="small1right" fill="#ffffff" stroke="none" d="M120.0 104.0C159.0 128.0 171.0 182.0 120.0 236.0Z"/>
+<path data-region="small2left" fill="#ffffff" stroke="none" d="M500.0 498.4C463.6 520.8 452.4 571.2 500.0 621.6Z"/>
+<path data-region="small2right" fill="#ffffff" stroke="none" d="M500.0 498.4C536.4 520.8 547.6 571.2 500.0 621.6Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M300.0 110.0C170.0 190.0 130.0 370.0 300.0 550.0Z"/>
+<path d="M300.0 110.0C430.0 190.0 470.0 370.0 300.0 550.0Z"/>
+<path d="M300 140.0V520.0M300 250.0L220.0 205.0M300 250.0L380.0 205.0M300 340.0L224.0 295.0M300 340.0L376.0 295.0M300 430.0L228.0 385.0M300 430.0L372.0 385.0"/>
+<path d="M300 550V650"/>
+<path d="M120.0 104.0C81.0 128.0 69.0 182.0 120.0 236.0Z"/>
+<path d="M120.0 104.0C159.0 128.0 171.0 182.0 120.0 236.0Z"/>
+<path d="M500.0 498.4C463.6 520.8 452.4 571.2 500.0 621.6Z"/>
+<path d="M500.0 498.4C536.4 520.8 547.6 571.2 500.0 621.6Z"/>
+</g>
+</svg>

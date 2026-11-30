@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="wing1" fill="#ffffff" stroke="none" d="M135.8 365.0C60.0 170.0 200.0 110.0 229.9 313.7A155 110 0 0 0 135.8 365.0Z"/>
+<path data-region="wing2" fill="#ffffff" stroke="none" d="M256.5 310.4C250.0 90.0 420.0 140.0 369.6 335.7A155 110 0 0 0 256.5 310.4Z"/>
+<path data-region="stinger" fill="#ffffff" stroke="none" d="M117.4 439.1L55 420L117.4 400.9A155 110 0 0 0 117.4 439.1Z"/>
+<path data-region="stripe1" fill="#ffffff" stroke="none" d="M115.0 420.0A155 110 0 0 1 166.7 338.0L166.7 502.0A155 110 0 0 1 115.0 420.0Z"/>
+<path data-region="stripe2" fill="#ffffff" stroke="none" d="M166.7 338.0A155 110 0 0 1 218.3 316.3L218.3 523.7A155 110 0 0 1 166.7 502.0Z"/>
+<path data-region="stripe3" fill="#ffffff" stroke="none" d="M218.3 316.3A155 110 0 0 1 270.0 310.0L270.0 530.0A155 110 0 0 1 218.3 523.7Z"/>
+<path data-region="stripe4" fill="#ffffff" stroke="none" d="M270.0 310.0A155 110 0 0 1 321.7 316.3L321.7 523.7A155 110 0 0 1 270.0 530.0Z"/>
+<path data-region="stripe5" fill="#ffffff" stroke="none" d="M321.7 316.3A155 110 0 0 1 373.3 338.0L373.3 502.0A155 110 0 0 1 321.7 523.7Z"/>
+<path data-region="stripe6" fill="#ffffff" stroke="none" d="M373.3 338.0A155 110 0 0 1 425.0 420.0L425.0 420.0A155 110 0 0 1 373.3 502.0Z"/>
+<path data-region="head" fill="#ffffff" stroke="none" d="M563 395A72 72 0 1 1 419 395A72 72 0 1 1 563 395Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M135.8 365.0C60.0 170.0 200.0 110.0 229.9 313.7"/>
+<path d="M256.5 310.4C250.0 90.0 420.0 140.0 369.6 335.7"/>
+<path d="M117.4 439.1L55 420L117.4 400.9"/>
+<path d="M425 420A155 110 0 1 1 115 420A155 110 0 1 1 425 420Z"/>
+<path d="M166.7 338.0V502.0"/>
+<path d="M218.3 316.3V523.7"/>
+<path d="M270.0 310.0V530.0"/>
+<path d="M321.7 316.3V523.7"/>
+<path d="M373.3 338.0V502.0"/>
+<path d="M563 395A72 72 0 1 1 419 395A72 72 0 1 1 563 395Z"/>
+<path d="M479 326C469 278 446 263 429 265"/>
+<path d="M509 328C519 278 536 261 549 261"/>
+<path d="M483 421Q503 437 523 417"/>
+</g>
+<circle cx="509" cy="385" r="12" fill="#111111"/>
+<circle cx="429" cy="265" r="10" fill="#111111"/>
+<circle cx="549" cy="261" r="10" fill="#111111"/>
+</svg>

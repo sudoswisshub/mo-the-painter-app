@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="grass" fill="#ffffff" stroke="none" d="M0 585C60 570 110 562 140 560H460C490 562 540 570 600 585V700H0Z"/>
+<path data-region="walk" fill="#ffffff" stroke="none" d="M265 560H335L375 700H225Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M516 112A48 48 0 1 1 420 112A48 48 0 1 1 516 112Z"/>
+<path data-region="cloud" fill="#ffffff" stroke="none" d="M80 190C55 190 45 160 70 148C68 120 105 108 125 125C140 95 195 98 200 132C230 128 245 165 222 190Z"/>
+<path data-region="chimney" fill="#ffffff" stroke="none" d="M370 175H418V270H370Z"/>
+<path data-region="walls" fill="#ffffff" stroke="none" d="M140 300H460V560H140Z"/>
+<path data-region="roof" fill="#ffffff" stroke="none" d="M300 160L495 312H105Z"/>
+<path data-region="door" fill="#ffffff" stroke="none" d="M265 560V468A35 35 0 0 1 335 468V560Z"/>
+<path data-region="window1" fill="#ffffff" stroke="none" d="M172 360H242V430H172Z"/>
+<path data-region="window2" fill="#ffffff" stroke="none" d="M358 360H428V430H358Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 585C60 570 110 562 140 560"/>
+<path d="M460 560C490 562 540 570 600 585"/>
+<path d="M265 560L225 700M335 560L375 700"/>
+<path d="M516 112A48 48 0 1 1 420 112A48 48 0 1 1 516 112Z"/>
+<path d="M530.0 112.0L552.0 112.0"/>
+<path d="M511.8 155.8L527.4 171.4"/>
+<path d="M468.0 174.0L468.0 196.0"/>
+<path d="M424.2 155.8L408.6 171.4"/>
+<path d="M406.0 112.0L384.0 112.0"/>
+<path d="M424.2 68.2L408.6 52.6"/>
+<path d="M468.0 50.0L468.0 28.0"/>
+<path d="M511.8 68.2L527.4 52.6"/>
+<path d="M80 190C55 190 45 160 70 148C68 120 105 108 125 125C140 95 195 98 200 132C230 128 245 165 222 190Z"/>
+<path d="M370 214.6V175H418V252"/>
+<path d="M140 312V560H460V312"/>
+<path d="M300 160L495 312H105Z"/>
+<path d="M265 560V468A35 35 0 0 1 335 468V560"/>
+<path d="M172 360H242V430H172Z"/>
+<path d="M207 360V430M172 395H242"/>
+<path d="M358 360H428V430H358Z"/>
+<path d="M393 360V430M358 395H428"/>
+</g>
+<circle cx="322" cy="515" r="6" fill="#111111"/>
+</svg>

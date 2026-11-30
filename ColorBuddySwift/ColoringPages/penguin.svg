@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="wing1" fill="#ffffff" stroke="none" d="M172.1 529.3C129.9 570.7 97.3 471.5 97.3 471.5C97.3 471.5 106.7 363.4 154.7 383.0A150 190 0 0 0 172.1 529.3Z"/>
+<path data-region="wing2" fill="#ffffff" stroke="none" d="M445.3 383.0C493.3 363.4 502.7 471.5 502.7 471.5C502.7 471.5 470.1 570.7 427.9 529.3A150 190 0 0 0 445.3 383.0Z"/>
+<path data-region="foot1" fill="#ffffff" stroke="none" d="M273.1 616.9C267.0 650.6 232.9 643.0 232.9 643.0C232.9 643.0 203.7 621.1 221.6 592.0A150 190 0 0 0 273.1 616.9Z"/>
+<path data-region="foot2" fill="#ffffff" stroke="none" d="M378.4 592.0C396.3 621.1 367.1 643.0 367.1 643.0C367.1 643.0 333.0 650.6 326.9 616.9A150 190 0 0 0 378.4 592.0Z"/>
+<path data-region="body" fill="#ffffff" stroke="none" d="M450 430A150 190 0 1 1 150 430A150 190 0 1 1 450 430Z"/>
+<path data-region="belly" fill="#ffffff" stroke="none" d="M395 465A95 140 0 1 1 205 465A95 140 0 1 1 395 465Z"/>
+<path data-region="head" fill="#ffffff" stroke="none" d="M405 205A105 105 0 1 1 195 205A105 105 0 1 1 405 205Z"/>
+<path data-region="face" fill="#ffffff" stroke="none" d="M300 185C330 140 385 160 375 215C368 260 330 280 300 280C270 280 232 260 225 215C215 160 270 140 300 185Z"/>
+<path data-region="beak" fill="#ffffff" stroke="none" d="M285 238L315 238L300 262Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M172.1 529.3C129.9 570.7 97.3 471.5 97.3 471.5C97.3 471.5 106.7 363.4 154.7 383.0"/>
+<path d="M445.3 383.0C493.3 363.4 502.7 471.5 502.7 471.5C502.7 471.5 470.1 570.7 427.9 529.3"/>
+<path d="M273.1 616.9C267.0 650.6 232.9 643.0 232.9 643.0C232.9 643.0 203.7 621.1 221.6 592.0"/>
+<path d="M378.4 592.0C396.3 621.1 367.1 643.0 367.1 643.0C367.1 643.0 333.0 650.6 326.9 616.9"/>
+<path d="M395 465A95 140 0 1 1 205 465A95 140 0 1 1 395 465Z"/>
+<path d="M381.8 270.8A150 190 0 1 1 218.2 270.8"/>
+<path d="M405 205A105 105 0 1 1 195 205A105 105 0 1 1 405 205Z"/>
+<path d="M300 185C330 140 385 160 375 215C368 260 330 280 300 280C270 280 232 260 225 215C215 160 270 140 300 185Z"/>
+<path d="M285 238L315 238L300 262Z"/>
+</g>
+<circle cx="272" cy="212" r="10" fill="#111111"/>
+<circle cx="328" cy="212" r="10" fill="#111111"/>
+</svg>

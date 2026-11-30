@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M535.0 120.0A55 55 0 1 1 425.0 120.0A55 55 0 1 1 535.0 120.0Z"/>
+<path data-region="boardleft" fill="#ffffff" stroke="none" d="M300 90C205 200 205 470 300 590Z"/>
+<path data-region="boardright" fill="#ffffff" stroke="none" d="M300 90C395 200 395 470 300 590Z"/>
+<path data-region="sea" fill="#ffffff" stroke="none" d="M0 600Q75 570 150 600T300 600T450 600T600 600V700H0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M535.0 120.0A55 55 0 1 1 425.0 120.0A55 55 0 1 1 535.0 120.0Z"/>
+<path d="M300 90C205 200 205 470 300 590Z"/>
+<path d="M300 90C395 200 395 470 300 590Z"/>
+<path d="M0 600Q75 570 150 600T300 600T450 600T600 600"/>
+<path d="M90 190Q110 165 130 190Q150 165 170 190M120 280Q135 262 150 280Q165 262 180 280"/>
+</g>
+</svg>

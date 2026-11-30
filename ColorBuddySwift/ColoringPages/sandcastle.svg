@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M150.0 110.0A50 50 0 1 1 50.0 110.0A50 50 0 1 1 150.0 110.0Z"/>
+<path data-region="sand" fill="#ffffff" stroke="none" d="M0 560H600V700H0Z"/>
+<path data-region="tower1" fill="#ffffff" stroke="none" d="M120.0 560V440H140.0V418H160.0V440H180.0V418H200.0V440H220.0V560Z"/>
+<path data-region="tower2" fill="#ffffff" stroke="none" d="M380.0 560V440H400.0V418H420.0V440H440.0V418H460.0V440H480.0V560Z"/>
+<path data-region="keep" fill="#ffffff" stroke="none" d="M220.0 560V390H252.0V368H284.0V390H316.0V368H348.0V390H380.0V560Z"/>
+<path data-region="door" fill="#ffffff" stroke="none" d="M275 560V505A25 25 0 0 1 325 505V560Z"/>
+<path data-region="flag" fill="#ffffff" stroke="none" d="M300 300L355 322L300 344Z"/>
+<path data-region="bucket" fill="#ffffff" stroke="none" d="M495 600H575L585 650H485Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150.0 110.0A50 50 0 1 1 50.0 110.0A50 50 0 1 1 150.0 110.0Z"/>
+<path d="M0 560H600"/>
+<path d="M120.0 560V440H140.0V418H160.0V440H180.0V418H200.0V440H220.0V560Z"/>
+<path d="M380.0 560V440H400.0V418H420.0V440H440.0V418H460.0V440H480.0V560Z"/>
+<path d="M220.0 560V390H252.0V368H284.0V390H316.0V368H348.0V390H380.0V560Z"/>
+<path d="M275 560V505A25 25 0 0 1 325 505V560Z"/>
+<path d="M300 300L355 322L300 344Z"/>
+<path d="M300 390V300"/>
+<path d="M495 600H575L585 650H485Z"/>
+<path d="M495 600A40 30 0 0 1 575 600"/>
+</g>
+</svg>

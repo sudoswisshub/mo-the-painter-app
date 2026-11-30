@@ -1,0 +1,522 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Color the ${picture} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${picture} in ${applicationName} ausmalen",
+              "${picture} in ${applicationName} öffnen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Color the ${picture} in ${applicationName}",
+              "Open the ${picture} in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorear ${picture} en ${applicationName}",
+              "Abrir ${picture} en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorier ${picture} dans ${applicationName}",
+              "Ouvrir ${picture} dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colora ${picture} in ${applicationName}",
+              "Apri ${picture} in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で${picture}をぬる",
+              "${applicationName}で${picture}を開く"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorir ${picture} no ${applicationName}",
+              "Abrir ${picture} no ${applicationName}"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorează ${picture} în ${applicationName}",
+              "Deschide ${picture} în ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}里给${picture}涂色",
+              "在${applicationName}里打开${picture}"
+            ]
+          }
+        }
+      }
+    },
+    "Color the picture of the day in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Das Bild des Tages in ${applicationName} ausmalen",
+              "Das heutige Bild in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Color the picture of the day in ${applicationName}",
+              "Today's picture in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorear el dibujo del día en ${applicationName}",
+              "El dibujo de hoy en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorier le dessin du jour dans ${applicationName}",
+              "Le dessin du jour dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colora il disegno del giorno in ${applicationName}",
+              "Il disegno di oggi in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}できょうの絵をぬる",
+              "${applicationName}のきょうの絵"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorir o desenho do dia no ${applicationName}",
+              "O desenho de hoje no ${applicationName}"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Colorează desenul zilei în ${applicationName}",
+              "Desenul de azi în ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}里给今日之画涂色",
+              "${applicationName}的今日图画"
+            ]
+          }
+        }
+      }
+    },
+    "Keep coloring in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "In ${applicationName} weitermalen",
+              "Meine Zeichnung in ${applicationName} fortsetzen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Keep coloring in ${applicationName}",
+              "Continue my drawing in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Seguir coloreando en ${applicationName}",
+              "Continuar mi dibujo en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Continuer à colorier dans ${applicationName}",
+              "Reprendre mon dessin dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Continua a colorare in ${applicationName}",
+              "Riprendi il mio disegno in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でぬりえのつづきをする",
+              "${applicationName}でわたしの絵のつづきをする"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Continuar colorindo no ${applicationName}",
+              "Continuar meu desenho no ${applicationName}"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Continuă să colorezi în ${applicationName}",
+              "Continuă desenul meu în ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}中继续涂色",
+              "在${applicationName}中继续我的画"
+            ]
+          }
+        }
+      }
+    },
+    "Open my sticker book in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mein Stickerheft in ${applicationName} öffnen",
+              "Meine Sticker in ${applicationName} zeigen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Open my sticker book in ${applicationName}",
+              "Show my stickers in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Abrir mi álbum de pegatinas en ${applicationName}",
+              "Mostrar mis pegatinas en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ouvrir mon album d’autocollants dans ${applicationName}",
+              "Montrer mes autocollants dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Apri il mio album di adesivi in ${applicationName}",
+              "Mostra i miei adesivi in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でシール帳を開く",
+              "${applicationName}でわたしのシールを見せて"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Abrir meu álbum de figurinhas no ${applicationName}",
+              "Mostrar minhas figurinhas no ${applicationName}"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Deschide albumul meu de abțibilduri în ${applicationName}",
+              "Arată-mi abțibildurile în ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}里打开我的贴纸册",
+              "在${applicationName}里显示我的贴纸"
+            ]
+          }
+        }
+      }
+    },
+    "Start the Art Show in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kunstschau in ${applicationName} starten",
+              "Meine Bilder in ${applicationName} zeigen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Start the Art Show in ${applicationName}",
+              "Show my pictures in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Empezar la exposición en ${applicationName}",
+              "Mostrar mis dibujos en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Lancer l’expo d’art dans ${applicationName}",
+              "Montrer mes dessins dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Avvia la mostra d’arte in ${applicationName}",
+              "Mostra i miei disegni in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で作品ショーをはじめる",
+              "${applicationName}でわたしの絵を見せて"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Iniciar a exposição no ${applicationName}",
+              "Mostrar meus desenhos no ${applicationName}"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pornește expoziția în ${applicationName}",
+              "Arată-mi desenele în ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}里开始画展",
+              "在${applicationName}里展示我的画"
+            ]
+          }
+        }
+      }
+    },
+    "Surprise me in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Überrasch mich in ${applicationName}",
+              "Ein Überraschungsbild in ${applicationName} ausmalen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Surprise me in ${applicationName}",
+              "Color a surprise picture in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Sorpréndeme en ${applicationName}",
+              "Colorear un dibujo sorpresa en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Surprends-moi dans ${applicationName}",
+              "Colorier un dessin surprise dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Sorprendimi in ${applicationName}",
+              "Colora un disegno a sorpresa in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でサプライズ",
+              "${applicationName}でサプライズの絵をぬる"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Me surpreenda no ${applicationName}",
+              "Colorir um desenho surpresa no ${applicationName}"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Surprinde-mă în ${applicationName}",
+              "Colorează un desen surpriză în ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}里给我惊喜",
+              "在${applicationName}里给惊喜图画涂色"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

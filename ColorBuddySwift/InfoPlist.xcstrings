@@ -1,0 +1,212 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mo"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ColorBuddySwift"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Mo the Painter" : {
+      "shouldTranslate" : false
+    },
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter nutzt die Kamera, um mit dem Farbenfänger Farben zu fangen und die Zeichnungen deines Kindes zu scannen. Es werden keine Fotos gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter uses the camera to catch colors with Color Catcher and to scan your child's drawings. No photos are sent anywhere."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter usa la cámara para atrapar colores con el Cazacolores y para escanear los dibujos de tu hijo. No se envía ninguna foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter utilise l’appareil photo pour attraper des couleurs avec l’Attrape-couleurs et pour scanner les dessins de votre enfant. Aucune photo n’est envoyée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter usa la fotocamera per catturare i colori con l’Acchiappacolori e per scansionare i disegni di tuo figlio. Nessuna foto viene inviata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painterは、カラーキャッチャーで色をつかまえたり、お子さまの絵をスキャンしたりするためにカメラを使います。写真がどこかに送られることはありません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Mo the Painter usa a câmera para pegar cores com o Pega-Cores e para escanear os desenhos do seu filho. Nenhuma foto é enviada."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter folosește camera pentru a prinde culori cu Prinde-culori și pentru a scana desenele copilului. Nicio fotografie nu este trimisă."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter 使用相机通过“颜色捕手”捕捉颜色，以及扫描孩子的画。不会发送任何照片。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit „Sprechende Bilder“ kann dein Kind ein paar Worte zu seinem Bild aufnehmen. Die Aufnahmen bleiben auf diesem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talking Pictures lets your child record a few words about their picture. Recordings stay on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con Dibujos que hablan, tu hijo puede grabar unas palabras sobre su dibujo. Las grabaciones se quedan en este dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec Dessins qui parlent, votre enfant peut enregistrer quelques mots sur son dessin. Les enregistrements restent sur cet appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con Disegni parlanti tuo figlio può registrare qualche parola sul suo disegno. Le registrazioni restano su questo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おしゃべりピクチャーでは、お子さまが自分の絵について話した声を録音できます。録音はこのデバイスに保存されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com Desenhos falantes, seu filho pode gravar algumas palavras sobre o desenho. As gravações ficam neste aparelho."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu Desene care vorbesc, copilul poate înregistra câteva cuvinte despre desenul său. Înregistrările rămân pe acest dispozitiv."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用“会说话的画”，孩子可以为自己的画录几句话。录音只保存在这台设备上。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter sichert das fertige Ausmalbild deines Kindes in Fotos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter saves your child's finished coloring page to Photos."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter guarda en Fotos el dibujo terminado de tu hijo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter enregistre le coloriage terminé de votre enfant dans Photos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter salva in Foto il disegno completato da tuo figlio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter はお子さまが完成させたぬりえを「写真」に保存します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Mo the Painter salva em Fotos o desenho concluído da criança."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter salvează în Poze desenul terminat al copilului tău."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter 会把孩子完成的涂色画保存到“照片”。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="23.0 15.2 132.2 155.2">
+<rect x="23.0" y="15.2" width="132.2" height="155.2" fill="#ffffff"/>
+<path data-region="r1" fill="#ffffff" stroke="none" d="M137.7 60.0 134.5 57.5 130.7 55.6 125.7 54.4 121.4 54.1 117.9 54.4 114.2 55.0 107.5 57.0 99.4 60.7 91.2 65.5 90.4 65.5 89.4 64.6 87.8 64.6 80.3 60.8 72.7 57.9 66.6 56.4 61.8 55.7 56.4 55.7 53.5 56.1 50.1 57.0 45.5 59.0 41.4 61.9 38.5 65.0 36.1 68.3 34.1 72.1 32.6 75.7 30.9 81.6 29.9 87.4 29.5 91.9 29.5 99.3 30.1 105.4 30.9 110.9 32.6 117.9 34.4 123.3 36.5 128.5 39.0 133.4 41.6 137.5 44.6 141.4 48.2 145.0 52.2 147.9 52.8 148.5 53.5 149.8 54.2 150.2 55.9 150.2 66.1 149.1 79.2 148.6 80.8 147.7 80.9 147.0 81.7 146.0 85.4 143.4 90.5 138.9 91.2 138.8 95.6 143.1 99.5 146.1 100.2 146.9 100.4 147.9 101.8 148.8 112.6 149.4 122.6 150.5 124.5 150.5 125.0 150.3 125.6 149.0 129.5 146.1 133.6 142.1 136.2 138.6 139.1 134.0 142.1 128.0 145.2 119.3 146.7 113.5 148.0 106.5 148.9 97.5 148.9 89.9 148.4 84.2 147.5 79.0 145.8 73.1 143.6 67.8 141.4 64.2Z"/>
+<path data-region="r2" fill="#ffffff" stroke="none" d="M23.1 15.2 23.1 170.3 155.2 170.3 155.2 15.2Z"/>
+<path data-region="r3" fill="#ffffff" stroke="none" d="M135.6 27.4 135.0 27.0 124.8 26.5 117.8 27.0 111.3 28.3 105.2 30.4 99.9 33.1 95.7 35.8 90.7 39.8 89.0 40.7 90.0 41.4 91.8 41.8 102.4 42.3 109.5 41.8 116.9 40.3 122.1 38.4 125.5 36.6 128.4 34.7 130.5 33.1 134.1 29.7 135.3 28.2Z"/>
+<path data-region="r4" fill="#ffffff" stroke="none" d="M100.3 147.5 99.5 146.2 95.6 143.2 91.2 138.9 90.8 138.9 85.4 143.6 81.7 146.1 81.1 147.0 80.9 147.9 81.8 148.5 99.4 148.6 100.3 148.0Z"/>
+<svg x="0.0" y="0.0" width="177.17" height="177.17" viewBox="0.0 0.0 177.17 177.17" fill="#000">
+  <defs id="defs5">
+    <filter id="filter3893">
+      <feGaussianBlur id="feGaussianBlur3895" stdDeviation="0.28062664" />
+    </filter>
+    <filter id="filter3949">
+      <feGaussianBlur id="feGaussianBlur3951" stdDeviation="0.33181477" />
+    </filter>
+    <filter id="filter3957">
+      <feGaussianBlur id="feGaussianBlur3959" stdDeviation="0.32452519" />
+    </filter>
+    <filter id="filter4092" height="1.8802" width="1.2858" y="-.44009" x="-.14289">
+      <feGaussianBlur id="feGaussianBlur4094" stdDeviation="3.1787621" />
+    </filter>
+    <linearGradient id="linearGradient4157" y2="19.838" gradientUnits="userSpaceOnUse" x2="159.39" y1="115.81" x1="81.386">
+      <stop id="stop4153" offset="0" />
+      <stop id="stop4155" offset="1" />
+    </linearGradient>
+    <filter id="filter4304" height="1.1736" width="1.374" y="-.086825" x="-.18699">
+      <feGaussianBlur id="feGaussianBlur4306" stdDeviation="3.4042883" />
+    </filter>
+  </defs>
+  <path id="path3998" d="m122.73 160.18a26.696 8.6676 0 1 1 -53.389 0 26.696 8.6676 0 1 1 53.389 0z" transform="matrix(2.0844 0 0 1 -112.64 -4.5071)" fill="#000" fill-rule="evenodd" />
+  <g id="g3969" transform="matrix(1.0087 0 0 .94284 -.94961 -2.4088)" fill="#000">
+    <g id="g3816" fill="#000">
+      <g id="g3810" fill="#000">
+        <path id="path2391" d="m90.582 72.403c-7.631-15.721-1.161-43.438 10.788-46.825" fill="none" stroke="#000" stroke-width="2" />
+        <g id="g3806" fill="#000">
+          <path id="path2386" d="m90.486 72.501c-95.425-59.479-64.217 144.62 0.532 76.839 60.092 69.15 91.752-141.97-0.532-76.839z" fill="none" stroke="#000" stroke-width="1.274" fill-rule="evenodd" />
+          <path id="path3404" d="m145.94 112.85a19.914 42.745 0 1 1 -39.83 0 19.914 42.745 0 1 1 39.83 0z" transform="matrix(.97476 .23256 -.20867 .94912 26.043 -15.845)" fill="none" fill-rule="evenodd" />
+        </g>
+      </g>
+      <g id="g3791" fill="#000">
+        <path id="path2393" d="m124.56 30.594c-11.42 0.172-23.16 3.408-35.81 15.875 18.77 2.537 35.74 0.589 47.16-15.25-3.77-0.396-7.54-0.683-11.35-0.625z" fill="none" stroke="#000" stroke-width="1.2" fill-rule="evenodd" />
+        <g id="g3778" fill="#000">
+          <path id="path3754" d="m94.65 45.245c21.13-10.748 35.27-11.441 35.36-11.441" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3756" d="m97.77 42.991c1.56-3.293 3.12-3.987 3.12-3.987" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3760" d="m99.33 44.205s2.95 1.56 4.68 1.56h1.56" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3762" d="m102.97 42.644s2.95 1.561 4.68 1.561h1.56" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3764" d="m108.69 40.911s2.95 1.56 4.68 1.56h1.56" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3766" d="m113.55 38.831s2.94 1.56 4.68 1.56h1.56" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3768" d="m119.44 36.924s2.95 1.56 4.68 1.56h1.56" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3770" d="m102.8 40.738c1.56-3.294 3.12-3.987 3.12-3.987" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3772" d="m107.82 38.311c1.56-3.294 3.13-3.987 3.13-3.987" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3774" d="m112.51 37.097c1.56-3.293 3.81-3.987 3.81-3.987" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+          <path id="path3776" d="m116.67 35.884c1.56-3.294 4.16-3.121 4.16-3.121" fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+    <g id="g3965" transform="matrix(.90996 .41469 -.41469 .90996 47.087 -48.271)" fill="#000">
+      <path id="path3961" d="m127.93 142.5a9.361 3.467 0 1 1 -18.72 0 9.361 3.467 0 1 1 18.72 0z" transform="translate(5.2005 -70.034)" fill="none" fill-rule="evenodd" />
+      <path id="path3963" d="m127.93 145.79a4.6805 1.9069 0 1 1 -9.36 0 4.6805 1.9069 0 1 1 9.36 0z" transform="translate(2.4269 -73.154)" fill="none" fill-rule="evenodd" />
+    </g>
+  </g>
+  </svg>
+</svg>

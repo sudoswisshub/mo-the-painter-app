@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="balloon1" fill="#ffffff" stroke="none" d="M240 230A90 110 0 1 1 60 230A90 110 0 1 1 240 230Z"/>
+<path data-region="balloon2" fill="#ffffff" stroke="none" d="M415 170A85 105 0 1 1 245 170A85 105 0 1 1 415 170Z"/>
+<path data-region="balloon3" fill="#ffffff" stroke="none" d="M565 270A80 105 0 1 1 405 270A80 105 0 1 1 565 270Z"/>
+<path data-region="knot1" fill="#ffffff" stroke="none" d="M150 340L137 362H163Z"/>
+<path data-region="knot2" fill="#ffffff" stroke="none" d="M330 275L317 297H343Z"/>
+<path data-region="knot3" fill="#ffffff" stroke="none" d="M485 375L472 397H498Z"/>
+<path data-region="bowleft" fill="#ffffff" stroke="none" d="M300 612C250 575 228 650 300 626Z"/>
+<path data-region="bowright" fill="#ffffff" stroke="none" d="M300 612C350 575 372 650 300 626Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M240 230A90 110 0 1 1 60 230A90 110 0 1 1 240 230Z"/>
+<path d="M415 170A85 105 0 1 1 245 170A85 105 0 1 1 415 170Z"/>
+<path d="M565 270A80 105 0 1 1 405 270A80 105 0 1 1 565 270Z"/>
+<path d="M150 340L137 362H163Z"/>
+<path d="M330 275L317 297H343Z"/>
+<path d="M485 375L472 397H498Z"/>
+<path d="M150 362C160 460 250 520 300 610"/>
+<path d="M330 297C300 400 340 500 300 610"/>
+<path d="M485 397C470 480 360 540 300 610"/>
+<path d="M300 612C250 575 228 650 300 626Z"/>
+<path d="M300 612C350 575 372 650 300 626Z"/>
+<path d="M296 628L282 668M304 628L318 668"/>
+<path d="M100 205C104 175 118 155 140 145"/>
+<path d="M285 140C290 115 302 100 320 92"/>
+<path d="M440 240C444 212 456 196 474 188"/>
+</g>
+<circle cx="300" cy="619" r="11" fill="#111111"/>
+</svg>

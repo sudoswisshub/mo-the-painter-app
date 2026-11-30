@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "thumbnail-teapot.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

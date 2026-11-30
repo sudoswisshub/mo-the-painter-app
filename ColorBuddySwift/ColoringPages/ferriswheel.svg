@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 640H600V700H0Z"/>
+<path data-region="hub" fill="#ffffff" stroke="none" d="M322.0 320.0A22 22 0 1 1 278.0 320.0A22 22 0 1 1 322.0 320.0Z"/>
+<path data-region="section1" fill="#ffffff" stroke="none" d="M320.3 311.6L457.1 254.9A170 170 0 0 1 457.1 385.1L320.3 328.4A22 22 0 0 0 320.3 311.6Z"/>
+<path data-region="car1" fill="#ffffff" stroke="none" d="M526.0 320.0A28 28 0 1 1 470.0 320.0A28 28 0 1 1 526.0 320.0Z"/>
+<path data-region="section2" fill="#ffffff" stroke="none" d="M320.3 328.4L457.1 385.1A170 170 0 0 1 365.1 477.1L308.4 340.3A22 22 0 0 0 320.3 328.4Z"/>
+<path data-region="car2" fill="#ffffff" stroke="none" d="M468.0 460.0A28 28 0 1 1 412.0 460.0A28 28 0 1 1 468.0 460.0Z"/>
+<path data-region="section3" fill="#ffffff" stroke="none" d="M308.4 340.3L365.1 477.1A170 170 0 0 1 234.9 477.1L291.6 340.3A22 22 0 0 0 308.4 340.3Z"/>
+<path data-region="car3" fill="#ffffff" stroke="none" d="M328.0 518.0A28 28 0 1 1 272.0 518.0A28 28 0 1 1 328.0 518.0Z"/>
+<path data-region="section4" fill="#ffffff" stroke="none" d="M291.6 340.3L234.9 477.1A170 170 0 0 1 142.9 385.1L279.7 328.4A22 22 0 0 0 291.6 340.3Z"/>
+<path data-region="car4" fill="#ffffff" stroke="none" d="M188.0 460.0A28 28 0 1 1 132.0 460.0A28 28 0 1 1 188.0 460.0Z"/>
+<path data-region="section5" fill="#ffffff" stroke="none" d="M279.7 328.4L142.9 385.1A170 170 0 0 1 142.9 254.9L279.7 311.6A22 22 0 0 0 279.7 328.4Z"/>
+<path data-region="car5" fill="#ffffff" stroke="none" d="M130.0 320.0A28 28 0 1 1 74.0 320.0A28 28 0 1 1 130.0 320.0Z"/>
+<path data-region="section6" fill="#ffffff" stroke="none" d="M279.7 311.6L142.9 254.9A170 170 0 0 1 234.9 162.9L291.6 299.7A22 22 0 0 0 279.7 311.6Z"/>
+<path data-region="car6" fill="#ffffff" stroke="none" d="M188.0 180.0A28 28 0 1 1 132.0 180.0A28 28 0 1 1 188.0 180.0Z"/>
+<path data-region="section7" fill="#ffffff" stroke="none" d="M291.6 299.7L234.9 162.9A170 170 0 0 1 365.1 162.9L308.4 299.7A22 22 0 0 0 291.6 299.7Z"/>
+<path data-region="car7" fill="#ffffff" stroke="none" d="M328.0 122.0A28 28 0 1 1 272.0 122.0A28 28 0 1 1 328.0 122.0Z"/>
+<path data-region="section8" fill="#ffffff" stroke="none" d="M308.4 299.7L365.1 162.9A170 170 0 0 1 457.1 254.9L320.3 311.6A22 22 0 0 0 308.4 299.7Z"/>
+<path data-region="car8" fill="#ffffff" stroke="none" d="M468.0 180.0A28 28 0 1 1 412.0 180.0A28 28 0 1 1 468.0 180.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 640H600"/>
+<path d="M300 320L190 640M300 320L410 640"/>
+<path d="M322.0 320.0A22 22 0 1 1 278.0 320.0A22 22 0 1 1 322.0 320.0Z"/>
+<path d="M320.3 311.6L457.1 254.9A170 170 0 0 1 457.1 385.1L320.3 328.4A22 22 0 0 0 320.3 311.6Z"/>
+<path d="M526.0 320.0A28 28 0 1 1 470.0 320.0A28 28 0 1 1 526.0 320.0Z"/>
+<path d="M320.3 328.4L457.1 385.1A170 170 0 0 1 365.1 477.1L308.4 340.3A22 22 0 0 0 320.3 328.4Z"/>
+<path d="M468.0 460.0A28 28 0 1 1 412.0 460.0A28 28 0 1 1 468.0 460.0Z"/>
+<path d="M308.4 340.3L365.1 477.1A170 170 0 0 1 234.9 477.1L291.6 340.3A22 22 0 0 0 308.4 340.3Z"/>
+<path d="M328.0 518.0A28 28 0 1 1 272.0 518.0A28 28 0 1 1 328.0 518.0Z"/>
+<path d="M291.6 340.3L234.9 477.1A170 170 0 0 1 142.9 385.1L279.7 328.4A22 22 0 0 0 291.6 340.3Z"/>
+<path d="M188.0 460.0A28 28 0 1 1 132.0 460.0A28 28 0 1 1 188.0 460.0Z"/>
+<path d="M279.7 328.4L142.9 385.1A170 170 0 0 1 142.9 254.9L279.7 311.6A22 22 0 0 0 279.7 328.4Z"/>
+<path d="M130.0 320.0A28 28 0 1 1 74.0 320.0A28 28 0 1 1 130.0 320.0Z"/>
+<path d="M279.7 311.6L142.9 254.9A170 170 0 0 1 234.9 162.9L291.6 299.7A22 22 0 0 0 279.7 311.6Z"/>
+<path d="M188.0 180.0A28 28 0 1 1 132.0 180.0A28 28 0 1 1 188.0 180.0Z"/>
+<path d="M291.6 299.7L234.9 162.9A170 170 0 0 1 365.1 162.9L308.4 299.7A22 22 0 0 0 291.6 299.7Z"/>
+<path d="M328.0 122.0A28 28 0 1 1 272.0 122.0A28 28 0 1 1 328.0 122.0Z"/>
+<path d="M308.4 299.7L365.1 162.9A170 170 0 0 1 457.1 254.9L320.3 311.6A22 22 0 0 0 308.4 299.7Z"/>
+<path d="M468.0 180.0A28 28 0 1 1 412.0 180.0A28 28 0 1 1 468.0 180.0Z"/>
+</g>
+</svg>

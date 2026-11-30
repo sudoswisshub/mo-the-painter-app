@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M143.0 105.0A48 48 0 1 1 47.0 105.0A48 48 0 1 1 143.0 105.0Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 610H600V700H0Z"/>
+<path data-region="post" fill="#ffffff" stroke="none" d="M235 350H285V610H235Z"/>
+<path data-region="box" fill="#ffffff" stroke="none" d="M150 350V290A110 110 0 0 1 370 290V350Z"/>
+<path data-region="slot" fill="#ffffff" stroke="none" d="M200 300H320V318H200Z"/>
+<path data-region="flagpole" fill="#ffffff" stroke="none" d="M385 240H405V350H385Z"/>
+<path data-region="flag" fill="#ffffff" stroke="none" d="M405 240H465V285H405Z"/>
+<path data-region="letter" fill="#ffffff" stroke="none" d="M400 430H520V500H400Z"/>
+<path data-region="flap" fill="#ffffff" stroke="none" d="M400 430L460 475L520 430Z"/>
+<path data-region="stamp" fill="#ffffff" stroke="none" d="M488 445H508V465H488Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M143.0 105.0A48 48 0 1 1 47.0 105.0A48 48 0 1 1 143.0 105.0Z"/>
+<path d="M0 610H600"/>
+<path d="M235 350H285V610H235Z"/>
+<path d="M150 350V290A110 110 0 0 1 370 290V350Z"/>
+<path d="M200 300H320V318H200Z"/>
+<path d="M385 240H405V350H385Z"/>
+<path d="M405 240H465V285H405Z"/>
+<path d="M400 430H520V500H400Z"/>
+<path d="M400 430L460 475L520 430Z"/>
+<path d="M488 445H508V465H488Z"/>
+</g>
+</svg>

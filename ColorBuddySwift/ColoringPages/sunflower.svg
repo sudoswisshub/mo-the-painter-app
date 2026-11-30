@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M115.0 80.0A40 40 0 1 1 35.0 80.0A40 40 0 1 1 115.0 80.0Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 620H600V700H0Z"/>
+<path data-region="stem" fill="#ffffff" stroke="none" d="M285 424H315V620H285Z"/>
+<path data-region="leaf1" fill="#ffffff" stroke="none" d="M285 540C230 520 190 540 170 580C230 600 270 585 285 560Z"/>
+<path data-region="leaf2" fill="#ffffff" stroke="none" d="M315 520C370 500 410 520 430 560C370 580 330 565 315 540Z"/>
+<path data-region="petal1" fill="#ffffff" stroke="none" d="M371.6 259.5L427.2 268.2L466.1 304.5L414.3 316.5L361.7 296.2Z"/>
+<path data-region="petal2" fill="#ffffff" stroke="none" d="M362.2 295.4L406.1 330.7L421.6 381.6L370.7 366.1L335.4 322.2Z"/>
+<path data-region="petal3" fill="#ffffff" stroke="none" d="M336.2 321.7L356.5 374.3L344.5 426.1L308.2 387.2L299.5 331.6Z"/>
+<path data-region="petal4" fill="#ffffff" stroke="none" d="M300.5 331.6L291.8 387.2L255.5 426.1L243.5 374.3L263.8 321.7Z"/>
+<path data-region="petal5" fill="#ffffff" stroke="none" d="M264.6 322.2L229.3 366.1L178.4 381.6L193.9 330.7L237.8 295.4Z"/>
+<path data-region="petal6" fill="#ffffff" stroke="none" d="M238.3 296.2L185.7 316.5L133.9 304.5L172.8 268.2L228.4 259.5Z"/>
+<path data-region="petal7" fill="#ffffff" stroke="none" d="M228.4 260.5L172.8 251.8L133.9 215.5L185.7 203.5L238.3 223.8Z"/>
+<path data-region="petal8" fill="#ffffff" stroke="none" d="M237.8 224.6L193.9 189.3L178.4 138.4L229.3 153.9L264.6 197.8Z"/>
+<path data-region="petal9" fill="#ffffff" stroke="none" d="M263.8 198.3L243.5 145.7L255.5 93.9L291.8 132.8L300.5 188.4Z"/>
+<path data-region="petal10" fill="#ffffff" stroke="none" d="M299.5 188.4L308.2 132.8L344.5 93.9L356.5 145.7L336.2 198.3Z"/>
+<path data-region="petal11" fill="#ffffff" stroke="none" d="M335.4 197.8L370.7 153.9L421.6 138.4L406.1 189.3L362.2 224.6Z"/>
+<path data-region="petal12" fill="#ffffff" stroke="none" d="M361.7 223.8L414.3 203.5L466.1 215.5L427.2 251.8L371.6 260.5Z"/>
+<path data-region="middle" fill="#ffffff" stroke="none" d="M368.0 260.0A68 68 0 1 1 232.0 260.0A68 68 0 1 1 368.0 260.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M115.0 80.0A40 40 0 1 1 35.0 80.0A40 40 0 1 1 115.0 80.0Z"/>
+<path d="M0 620H600"/>
+<path d="M285 424H315V620H285Z"/>
+<path d="M285 540C230 520 190 540 170 580C230 600 270 585 285 560Z"/>
+<path d="M315 520C370 500 410 520 430 560C370 580 330 565 315 540Z"/>
+<path d="M371.6 259.5L427.2 268.2L466.1 304.5L414.3 316.5L361.7 296.2Z"/>
+<path d="M362.2 295.4L406.1 330.7L421.6 381.6L370.7 366.1L335.4 322.2Z"/>
+<path d="M336.2 321.7L356.5 374.3L344.5 426.1L308.2 387.2L299.5 331.6Z"/>
+<path d="M300.5 331.6L291.8 387.2L255.5 426.1L243.5 374.3L263.8 321.7Z"/>
+<path d="M264.6 322.2L229.3 366.1L178.4 381.6L193.9 330.7L237.8 295.4Z"/>
+<path d="M238.3 296.2L185.7 316.5L133.9 304.5L172.8 268.2L228.4 259.5Z"/>
+<path d="M228.4 260.5L172.8 251.8L133.9 215.5L185.7 203.5L238.3 223.8Z"/>
+<path d="M237.8 224.6L193.9 189.3L178.4 138.4L229.3 153.9L264.6 197.8Z"/>
+<path d="M263.8 198.3L243.5 145.7L255.5 93.9L291.8 132.8L300.5 188.4Z"/>
+<path d="M299.5 188.4L308.2 132.8L344.5 93.9L356.5 145.7L336.2 198.3Z"/>
+<path d="M335.4 197.8L370.7 153.9L421.6 138.4L406.1 189.3L362.2 224.6Z"/>
+<path d="M361.7 223.8L414.3 203.5L466.1 215.5L427.2 251.8L371.6 260.5Z"/>
+<path d="M368.0 260.0A68 68 0 1 1 232.0 260.0A68 68 0 1 1 368.0 260.0Z"/>
+</g>
+</svg>

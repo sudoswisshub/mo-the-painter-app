@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="box" fill="#ffffff" stroke="none" d="M110 330H490V620H110Z"/>
+<path data-region="ribbon" fill="#ffffff" stroke="none" d="M270 335H330V620H270Z"/>
+<path data-region="lid" fill="#ffffff" stroke="none" d="M85 255H515V335H85Z"/>
+<path data-region="lidribbon" fill="#ffffff" stroke="none" d="M270 255H330V335H270Z"/>
+<path data-region="bowleft" fill="#ffffff" stroke="none" d="M300 255C240 160 160 200 220 245C245 257 280 256 300 255Z"/>
+<path data-region="bowright" fill="#ffffff" stroke="none" d="M300 255C360 160 440 200 380 245C355 257 320 256 300 255Z"/>
+<path data-region="bowknot" fill="#ffffff" stroke="none" d="M322 245A22 22 0 1 1 278 245A22 22 0 1 1 322 245Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M110 335V620H490V335"/>
+<path d="M270 335V620M330 335V620"/>
+<path d="M85 335V255H278M322 255H515V335H85"/>
+<path d="M270 266V335M330 266V335"/>
+<path d="M300 255C240 160 160 200 220 245C245 257 280 256 300 255"/>
+<path d="M300 255C360 160 440 200 380 245C355 257 320 256 300 255"/>
+<path d="M322 245A22 22 0 1 1 278 245A22 22 0 1 1 322 245Z"/>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="grass" fill="#ffffff" stroke="none" d="M0 620H600V700H0Z"/>
+<path data-region="cloud" fill="#ffffff" stroke="none" d="M440 110C415 110 405 80 430 68C428 40 465 28 485 45C500 15 555 18 560 52C590 48 600 85 582 110Z"/>
+<path data-region="flag1" fill="#ffffff" stroke="none" d="M140 150L192 170L140 190Z"/>
+<path data-region="flag2" fill="#ffffff" stroke="none" d="M460 150L512 170L460 190Z"/>
+<path data-region="tower1" fill="#ffffff" stroke="none" d="M80 620V230H104.0V255H128.0V230H152.0V255H176.0V230H200V620Z"/>
+<path data-region="tower2" fill="#ffffff" stroke="none" d="M400 620V230H424.0V255H448.0V230H472.0V255H496.0V230H520V620Z"/>
+<path data-region="wall" fill="#ffffff" stroke="none" d="M200 620V315H228.6V340H257.1V315H285.7V340H314.3V315H342.9V340H371.4V315H400V620Z"/>
+<path data-region="door" fill="#ffffff" stroke="none" d="M260 620V560A40 40 0 0 1 340 560V620Z"/>
+<path data-region="window1" fill="#ffffff" stroke="none" d="M124 370V336A16 16 0 0 1 156 336V370Z"/>
+<path data-region="window2" fill="#ffffff" stroke="none" d="M124 490V456A16 16 0 0 1 156 456V490Z"/>
+<path data-region="window3" fill="#ffffff" stroke="none" d="M444 370V336A16 16 0 0 1 476 336V370Z"/>
+<path data-region="window4" fill="#ffffff" stroke="none" d="M444 490V456A16 16 0 0 1 476 456V490Z"/>
+<path data-region="window5" fill="#ffffff" stroke="none" d="M234 450V416A16 16 0 0 1 266 416V450Z"/>
+<path data-region="window6" fill="#ffffff" stroke="none" d="M334 450V416A16 16 0 0 1 366 416V450Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 620H80M520 620H600"/>
+<path d="M440 110C415 110 405 80 430 68C428 40 465 28 485 45C500 15 555 18 560 52C590 48 600 85 582 110Z"/>
+<path d="M140 150L192 170L140 190Z"/>
+<path d="M460 150L512 170L460 190Z"/>
+<path d="M80 620V230H104.0V255H128.0V230H152.0V255H176.0V230H200V620Z"/>
+<path d="M400 620V230H424.0V255H448.0V230H472.0V255H496.0V230H520V620Z"/>
+<path d="M200 620V315H228.6V340H257.1V315H285.7V340H314.3V315H342.9V340H371.4V315H400V620Z"/>
+<path d="M260 620V560A40 40 0 0 1 340 560V620Z"/>
+<path d="M124 370V336A16 16 0 0 1 156 336V370Z"/>
+<path d="M124 490V456A16 16 0 0 1 156 456V490Z"/>
+<path d="M444 370V336A16 16 0 0 1 476 336V370Z"/>
+<path d="M444 490V456A16 16 0 0 1 476 456V490Z"/>
+<path d="M234 450V416A16 16 0 0 1 266 416V450Z"/>
+<path d="M334 450V416A16 16 0 0 1 366 416V450Z"/>
+<path d="M140 230V150"/>
+<path d="M460 230V150"/>
+<path d="M300 525V620"/>
+</g>
+</svg>

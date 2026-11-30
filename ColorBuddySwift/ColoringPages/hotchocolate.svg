@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="drink" fill="#ffffff" stroke="none" d="M170 330A125 30 0 1 1 420 330A125 30 0 1 1 170 330Z"/>
+<path data-region="mug" fill="#ffffff" stroke="none" d="M170 330A125 30 0 0 0 420 330V520A40 40 0 0 1 380 560H210A40 40 0 0 1 170 520Z"/>
+<path data-region="handle" fill="#ffffff" stroke="none" d="M420 385C525 370 525 520 420 505V472C478 480 478 412 420 418Z"/>
+<path data-region="marshmallow1" fill="#ffffff" stroke="none" d="M266.0 322.0A18 18 0 1 1 230.0 322.0A18 18 0 1 1 266.0 322.0Z"/>
+<path data-region="marshmallow2" fill="#ffffff" stroke="none" d="M316.0 330.0A18 18 0 1 1 280.0 330.0A18 18 0 1 1 316.0 330.0Z"/>
+<path data-region="marshmallow3" fill="#ffffff" stroke="none" d="M365.0 319.0A17 17 0 1 1 331.0 319.0A17 17 0 1 1 365.0 319.0Z"/>
+<path data-region="heart" fill="#ffffff" stroke="none" d="M295.0 487.8C280.3 476.0 253.0 457.6 253.0 437.4C253.0 419.8 266.4 410.1 279.0 410.1C287.4 410.1 292.9 414.7 295.0 420.6C297.1 414.7 302.6 410.1 311.0 410.1C323.6 410.1 337.0 419.8 337.0 437.4C337.0 457.6 309.7 476.0 295.0 487.8Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M170 330A125 30 0 1 1 420 330A125 30 0 1 1 170 330Z"/>
+<path d="M170 330A125 30 0 0 0 420 330V520A40 40 0 0 1 380 560H210A40 40 0 0 1 170 520Z"/>
+<path d="M420 385C525 370 525 520 420 505V472C478 480 478 412 420 418Z"/>
+<path d="M266.0 322.0A18 18 0 1 1 230.0 322.0A18 18 0 1 1 266.0 322.0Z"/>
+<path d="M316.0 330.0A18 18 0 1 1 280.0 330.0A18 18 0 1 1 316.0 330.0Z"/>
+<path d="M365.0 319.0A17 17 0 1 1 331.0 319.0A17 17 0 1 1 365.0 319.0Z"/>
+<path d="M295.0 487.8C280.3 476.0 253.0 457.6 253.0 437.4C253.0 419.8 266.4 410.1 279.0 410.1C287.4 410.1 292.9 414.7 295.0 420.6C297.1 414.7 302.6 410.1 311.0 410.1C323.6 410.1 337.0 419.8 337.0 437.4C337.0 457.6 309.7 476.0 295.0 487.8Z"/>
+<path d="M230 250Q205 215 230 185T230 130M295 250Q270 215 295 185T295 130M360 250Q335 215 360 185T360 130"/>
+</g>
+</svg>

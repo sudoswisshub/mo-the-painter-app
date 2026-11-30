@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M550.0 130.0A50 50 0 1 1 450.0 130.0A50 50 0 1 1 550.0 130.0Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 470H600V700H0Z"/>
+<path data-region="deck" fill="#ffffff" stroke="none" d="M110 320H490A20 20 0 0 1 490 360H110A20 20 0 0 1 110 320Z"/>
+<path data-region="star" fill="#ffffff" stroke="none" d="M300.0 325.0L304.0 334.5L314.3 335.4L306.4 342.1L308.8 352.1L300.0 346.8L291.2 352.1L293.6 342.1L285.7 335.4L296.0 334.5Z"/>
+<path data-region="truck1" fill="#ffffff" stroke="none" d="M172 360H208V400H172Z"/>
+<path data-region="truck2" fill="#ffffff" stroke="none" d="M392 360H428V400H392Z"/>
+<path data-region="wheel1" fill="#ffffff" stroke="none" d="M222.0 438.0A32 32 0 1 1 158.0 438.0A32 32 0 1 1 222.0 438.0Z"/>
+<path data-region="hub1" fill="#ffffff" stroke="none" d="M200.0 438.0A10 10 0 1 1 180.0 438.0A10 10 0 1 1 200.0 438.0Z"/>
+<path data-region="wheel2" fill="#ffffff" stroke="none" d="M442.0 438.0A32 32 0 1 1 378.0 438.0A32 32 0 1 1 442.0 438.0Z"/>
+<path data-region="hub2" fill="#ffffff" stroke="none" d="M420.0 438.0A10 10 0 1 1 400.0 438.0A10 10 0 1 1 420.0 438.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M550.0 130.0A50 50 0 1 1 450.0 130.0A50 50 0 1 1 550.0 130.0Z"/>
+<path d="M0 470H600"/>
+<path d="M110 320H490A20 20 0 0 1 490 360H110A20 20 0 0 1 110 320Z"/>
+<path d="M300.0 325.0L304.0 334.5L314.3 335.4L306.4 342.1L308.8 352.1L300.0 346.8L291.2 352.1L293.6 342.1L285.7 335.4L296.0 334.5Z"/>
+<path d="M172 360H208V400H172Z"/>
+<path d="M392 360H428V400H392Z"/>
+<path d="M222.0 438.0A32 32 0 1 1 158.0 438.0A32 32 0 1 1 222.0 438.0Z"/>
+<path d="M200.0 438.0A10 10 0 1 1 180.0 438.0A10 10 0 1 1 200.0 438.0Z"/>
+<path d="M442.0 438.0A32 32 0 1 1 378.0 438.0A32 32 0 1 1 442.0 438.0Z"/>
+<path d="M420.0 438.0A10 10 0 1 1 400.0 438.0A10 10 0 1 1 420.0 438.0Z"/>
+<path d="M25 325H65M15 340H60M25 355H65"/>
+</g>
+</svg>

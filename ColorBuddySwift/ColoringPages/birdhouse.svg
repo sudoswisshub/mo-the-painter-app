@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M143.0 105.0A48 48 0 1 1 47.0 105.0A48 48 0 1 1 143.0 105.0Z"/>
+<path data-region="cloud" fill="#ffffff" stroke="none" d="M400 150A25 25 0 0 1 392 103A35 35 0 0 1 458 89A30 30 0 0 1 507 121A25 25 0 0 1 497 150Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 640H600V700H0Z"/>
+<path data-region="pole" fill="#ffffff" stroke="none" d="M285 520H315V640H285Z"/>
+<path data-region="roof" fill="#ffffff" stroke="none" d="M175 300L425 300L300 190Z"/>
+<path data-region="house" fill="#ffffff" stroke="none" d="M205 300H395V520H205Z"/>
+<path data-region="door" fill="#ffffff" stroke="none" d="M338.0 390.0A38 38 0 1 1 262.0 390.0A38 38 0 1 1 338.0 390.0Z"/>
+<path data-region="perch" fill="#ffffff" stroke="none" d="M270 440H330V456H270Z"/>
+<path data-region="body" fill="#ffffff" stroke="none" d="M505.0 595.0A35 35 0 1 1 435.0 595.0A35 35 0 1 1 505.0 595.0Z"/>
+<path data-region="head" fill="#ffffff" stroke="none" d="M522.0 550.0A22 22 0 1 1 478.0 550.0A22 22 0 1 1 522.0 550.0Z"/>
+<path data-region="beak" fill="#ffffff" stroke="none" d="M522 543L546 552L522 560Z"/>
+<path data-region="eye" fill="#ffffff" stroke="none" d="M508.0 546.0A4 4 0 1 1 500.0 546.0A4 4 0 1 1 508.0 546.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M143.0 105.0A48 48 0 1 1 47.0 105.0A48 48 0 1 1 143.0 105.0Z"/>
+<path d="M400 150A25 25 0 0 1 392 103A35 35 0 0 1 458 89A30 30 0 0 1 507 121A25 25 0 0 1 497 150Z"/>
+<path d="M0 640H600"/>
+<path d="M285 520H315V640H285Z"/>
+<path d="M175 300L425 300L300 190Z"/>
+<path d="M205 300H395V520H205Z"/>
+<path d="M338.0 390.0A38 38 0 1 1 262.0 390.0A38 38 0 1 1 338.0 390.0Z"/>
+<path d="M270 440H330V456H270Z"/>
+<path d="M505.0 595.0A35 35 0 1 1 435.0 595.0A35 35 0 1 1 505.0 595.0Z"/>
+<path d="M522.0 550.0A22 22 0 1 1 478.0 550.0A22 22 0 1 1 522.0 550.0Z"/>
+<path d="M522 543L546 552L522 560Z"/>
+<path d="M508.0 546.0A4 4 0 1 1 500.0 546.0A4 4 0 1 1 508.0 546.0Z"/>
+</g>
+</svg>

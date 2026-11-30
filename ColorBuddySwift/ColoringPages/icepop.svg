@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="top" fill="#ffffff" stroke="none" d="M200 250V220A100 100 0 0 1 400 220V250Z"/>
+<path data-region="middle" fill="#ffffff" stroke="none" d="M200 250H400V380H200Z"/>
+<path data-region="bottom" fill="#ffffff" stroke="none" d="M200 380H400V460A40 40 0 0 1 360 500H240A40 40 0 0 1 200 460Z"/>
+<path data-region="stick" fill="#ffffff" stroke="none" d="M275 500H325V620A25 25 0 0 1 275 620Z"/>
+<path data-region="sparkle1" fill="#ffffff" stroke="none" d="M110.0 125.0L119.5 160.5L155.0 170.0L119.5 179.5L110.0 215.0L100.5 179.5L65.0 170.0L100.5 160.5Z"/>
+<path data-region="sparkle2" fill="#ffffff" stroke="none" d="M505.0 245.0L516.7 288.3L560.0 300.0L516.7 311.7L505.0 355.0L493.3 311.7L450.0 300.0L493.3 288.3Z"/>
+<path data-region="sparkle3" fill="#ffffff" stroke="none" d="M125.0 440.0L133.5 471.5L165.0 480.0L133.5 488.5L125.0 520.0L116.5 488.5L85.0 480.0L116.5 471.5Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M200 250V220A100 100 0 0 1 400 220V250Z"/>
+<path d="M200 250H400V380H200Z"/>
+<path d="M200 380H400V460A40 40 0 0 1 360 500H240A40 40 0 0 1 200 460Z"/>
+<path d="M275 500H325V620A25 25 0 0 1 275 620Z"/>
+<path d="M110.0 125.0L119.5 160.5L155.0 170.0L119.5 179.5L110.0 215.0L100.5 179.5L65.0 170.0L100.5 160.5Z"/>
+<path d="M505.0 245.0L516.7 288.3L560.0 300.0L516.7 311.7L505.0 355.0L493.3 311.7L450.0 300.0L493.3 288.3Z"/>
+<path d="M125.0 440.0L133.5 471.5L165.0 480.0L133.5 488.5L125.0 520.0L116.5 488.5L85.0 480.0L116.5 471.5Z"/>
+</g>
+</svg>

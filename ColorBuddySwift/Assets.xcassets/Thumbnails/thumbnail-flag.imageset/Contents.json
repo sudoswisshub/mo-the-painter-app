@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "thumbnail-flag.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

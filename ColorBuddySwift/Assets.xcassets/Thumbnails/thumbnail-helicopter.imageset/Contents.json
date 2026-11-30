@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "thumbnail-helicopter.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

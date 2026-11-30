@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="abdomen" fill="#ffffff" stroke="none" d="M400.0 405.0A100 100 0 1 1 200.0 405.0A100 100 0 1 1 400.0 405.0Z"/>
+<path data-region="head" fill="#ffffff" stroke="none" d="M348.0 250.0A48 48 0 1 1 252.0 250.0A48 48 0 1 1 348.0 250.0Z"/>
+<path data-region="eye1" fill="#ffffff" stroke="none" d="M292.0 245.0A9 9 0 1 1 274.0 245.0A9 9 0 1 1 292.0 245.0Z"/>
+<path data-region="eye2" fill="#ffffff" stroke="none" d="M326.0 245.0A9 9 0 1 1 308.0 245.0A9 9 0 1 1 326.0 245.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M400.0 405.0A100 100 0 1 1 200.0 405.0A100 100 0 1 1 400.0 405.0Z"/>
+<path d="M348.0 250.0A48 48 0 1 1 252.0 250.0A48 48 0 1 1 348.0 250.0Z"/>
+<path d="M292.0 245.0A9 9 0 1 1 274.0 245.0A9 9 0 1 1 292.0 245.0Z"/>
+<path d="M326.0 245.0A9 9 0 1 1 308.0 245.0A9 9 0 1 1 326.0 245.0Z"/>
+<path d="M228 360Q150 290 95 345M372 360Q450 290 505 345M216 400Q125 355 70 425M384 400Q475 355 530 425M218 440Q125 445 80 520M382 440Q475 445 520 520M236 478Q150 535 115 615M364 478Q450 535 485 615"/>
+<path d="M300 0V202"/>
+<path d="M283 270Q300 285 317 270"/>
+</g>
+</svg>

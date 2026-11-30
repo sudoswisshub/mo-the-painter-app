@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="hill" fill="#ffffff" stroke="none" d="M0 560C150 520 300 520 600 570V700H0Z"/>
+<path data-region="plank1" fill="#ffffff" stroke="none" d="M160 380H460V415H160Z"/>
+<path data-region="plank2" fill="#ffffff" stroke="none" d="M160 415H460V450H160Z"/>
+<path data-region="plank3" fill="#ffffff" stroke="none" d="M160 450H460V485H160Z"/>
+<path data-region="runner1" fill="#ffffff" stroke="none" d="M100 505C100 470 150 465 150 505H470V535H150C115 535 100 525 100 505Z"/>
+<path data-region="snow1" fill="#ffffff" stroke="none" d="M134.0 120.0A24 24 0 1 1 86.0 120.0A24 24 0 1 1 134.0 120.0Z"/>
+<path data-region="snow2" fill="#ffffff" stroke="none" d="M318.0 90.0A18 18 0 1 1 282.0 90.0A18 18 0 1 1 318.0 90.0Z"/>
+<path data-region="snow3" fill="#ffffff" stroke="none" d="M508.0 150.0A28 28 0 1 1 452.0 150.0A28 28 0 1 1 508.0 150.0Z"/>
+<path data-region="snow4" fill="#ffffff" stroke="none" d="M216.0 230.0A16 16 0 1 1 184.0 230.0A16 16 0 1 1 216.0 230.0Z"/>
+<path data-region="snow5" fill="#ffffff" stroke="none" d="M460.0 260.0A20 20 0 1 1 420.0 260.0A20 20 0 1 1 460.0 260.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 560C150 520 300 520 600 570"/>
+<path d="M160 380H460V415H160Z"/>
+<path d="M160 415H460V450H160Z"/>
+<path d="M160 450H460V485H160Z"/>
+<path d="M100 505C100 470 150 465 150 505H470V535H150C115 535 100 525 100 505Z"/>
+<path d="M110 495C60 440 90 330 160 300"/>
+<path d="M134.0 120.0A24 24 0 1 1 86.0 120.0A24 24 0 1 1 134.0 120.0Z"/>
+<path d="M318.0 90.0A18 18 0 1 1 282.0 90.0A18 18 0 1 1 318.0 90.0Z"/>
+<path d="M508.0 150.0A28 28 0 1 1 452.0 150.0A28 28 0 1 1 508.0 150.0Z"/>
+<path d="M216.0 230.0A16 16 0 1 1 184.0 230.0A16 16 0 1 1 216.0 230.0Z"/>
+<path d="M460.0 260.0A20 20 0 1 1 420.0 260.0A20 20 0 1 1 460.0 260.0Z"/>
+</g>
+</svg>

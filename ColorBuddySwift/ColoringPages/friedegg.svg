@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="handle" fill="#ffffff" stroke="none" d="M440 378H590V422H440Z"/>
+<path data-region="pan" fill="#ffffff" stroke="none" d="M440.0 400.0A200 200 0 1 1 40.0 400.0A200 200 0 1 1 440.0 400.0Z"/>
+<path data-region="egg" fill="#ffffff" stroke="none" d="M165 330C195 260 305 250 345 310C395 360 355 470 285 490C215 510 145 480 135 430C115 390 135 350 165 330Z"/>
+<path data-region="yolk" fill="#ffffff" stroke="none" d="M310.0 395.0A55 55 0 1 1 200.0 395.0A55 55 0 1 1 310.0 395.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M440 378H590V422H440Z"/>
+<path d="M440.0 400.0A200 200 0 1 1 40.0 400.0A200 200 0 1 1 440.0 400.0Z"/>
+<path d="M165 330C195 260 305 250 345 310C395 360 355 470 285 490C215 510 145 480 135 430C115 390 135 350 165 330Z"/>
+<path d="M310.0 395.0A55 55 0 1 1 200.0 395.0A55 55 0 1 1 310.0 395.0Z"/>
+<path d="M150 175Q125 140 150 110T150 55M240 175Q215 140 240 110T240 55M330 175Q305 140 330 110T330 55"/>
+</g>
+</svg>

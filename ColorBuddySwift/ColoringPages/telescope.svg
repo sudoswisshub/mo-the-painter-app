@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="moon" fill="#ffffff" stroke="none" d="M540.0 130.0A60 60 0 1 1 420.0 130.0A60 60 0 1 1 540.0 130.0Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 640H600V700H0Z"/>
+<path data-region="eyepiece" fill="#ffffff" stroke="none" d="M102.7 403.6L166.6 375.1L181.3 408.0L117.3 436.4Z"/>
+<path data-region="middle" fill="#ffffff" stroke="none" d="M162.2 365.0L299.2 304.0L322.8 357.0L185.7 418.0Z"/>
+<path data-region="front" fill="#ffffff" stroke="none" d="M294.7 294.0L431.7 233.0L464.3 306.0L327.2 367.1Z"/>
+<path data-region="sparkle1" fill="#ffffff" stroke="none" d="M120.0 98.0L128.9 131.1L162.0 140.0L128.9 148.9L120.0 182.0L111.1 148.9L78.0 140.0L111.1 131.1Z"/>
+<path data-region="sparkle2" fill="#ffffff" stroke="none" d="M300.0 56.0L307.2 82.8L334.0 90.0L307.2 97.2L300.0 124.0L292.8 97.2L266.0 90.0L292.8 82.8Z"/>
+<path data-region="sparkle3" fill="#ffffff" stroke="none" d="M530.0 306.0L537.2 332.8L564.0 340.0L537.2 347.2L530.0 374.0L522.8 347.2L496.0 340.0L522.8 332.8Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M540.0 130.0A60 60 0 1 1 420.0 130.0A60 60 0 1 1 540.0 130.0Z"/>
+<path d="M0 640H600"/>
+<path d="M102.7 403.6L166.6 375.1L181.3 408.0L117.3 436.4Z"/>
+<path d="M162.2 365.0L299.2 304.0L322.8 357.0L185.7 418.0Z"/>
+<path d="M294.7 294.0L431.7 233.0L464.3 306.0L327.2 367.1Z"/>
+<path d="M295.8 370.1L185.8 640M295.8 370.1L300.8 640M295.8 370.1L415.8 640"/>
+<path d="M120.0 98.0L128.9 131.1L162.0 140.0L128.9 148.9L120.0 182.0L111.1 148.9L78.0 140.0L111.1 131.1Z"/>
+<path d="M300.0 56.0L307.2 82.8L334.0 90.0L307.2 97.2L300.0 124.0L292.8 97.2L266.0 90.0L292.8 82.8Z"/>
+<path d="M530.0 306.0L537.2 332.8L564.0 340.0L537.2 347.2L530.0 374.0L522.8 347.2L496.0 340.0L522.8 332.8Z"/>
+</g>
+</svg>

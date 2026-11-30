@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="ear1" fill="#ffffff" stroke="none" d="M150.0 300.0L140.0 150.0L255.0 266.0Z"/>
+<path data-region="ear2" fill="#ffffff" stroke="none" d="M450.0 300.0L460.0 150.0L345.0 266.0Z"/>
+<path data-region="head" fill="#ffffff" stroke="none" d="M150.0 300.0L300.0 250.0L450.0 300.0L400.0 480.0L300.0 560.0L200.0 480.0Z"/>
+<path data-region="eye1" fill="#ffffff" stroke="none" d="M255 340A20 28 0 1 1 215 340A20 28 0 1 1 255 340Z"/>
+<path data-region="eye2" fill="#ffffff" stroke="none" d="M385 340A20 28 0 1 1 345 340A20 28 0 1 1 385 340Z"/>
+<path data-region="nose" fill="#ffffff" stroke="none" d="M318.0 540.0A18 18 0 1 1 282.0 540.0A18 18 0 1 1 318.0 540.0Z"/>
+<path data-region="leaf1" fill="#ffffff" stroke="none" d="M60.0 640.0C90.0 590.0 140.0 590.0 160.0 630.0C120.0 670.0 80.0 660.0 60.0 640.0Z"/>
+<path data-region="leaf2" fill="#ffffff" stroke="none" d="M540.0 650.0C510.0 600.0 460.0 600.0 440.0 640.0C480.0 680.0 520.0 670.0 540.0 650.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150.0 300.0L140.0 150.0L255.0 266.0Z"/>
+<path d="M450.0 300.0L460.0 150.0L345.0 266.0Z"/>
+<path d="M150.0 300.0L300.0 250.0L450.0 300.0L400.0 480.0L300.0 560.0L200.0 480.0Z"/>
+<path d="M255 340A20 28 0 1 1 215 340A20 28 0 1 1 255 340Z"/>
+<path d="M385 340A20 28 0 1 1 345 340A20 28 0 1 1 385 340Z"/>
+<path d="M318.0 540.0A18 18 0 1 1 282.0 540.0A18 18 0 1 1 318.0 540.0Z"/>
+<path d="M250 480Q300 515 350 480"/>
+<path d="M60.0 640.0C90.0 590.0 140.0 590.0 160.0 630.0C120.0 670.0 80.0 660.0 60.0 640.0Z"/>
+<path d="M540.0 650.0C510.0 600.0 460.0 600.0 440.0 640.0C480.0 680.0 520.0 670.0 540.0 650.0Z"/>
+</g>
+</svg>

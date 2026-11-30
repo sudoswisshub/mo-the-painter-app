@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="cloud1" fill="#ffffff" stroke="none" d="M50 160C25 160 15 130 40 118C38 90 75 78 95 95C110 65 165 68 170 102C200 98 215 135 192 160Z"/>
+<path data-region="cloud2" fill="#ffffff" stroke="none" d="M420 600C400 600 392 576 412 566C410 544 440 534 456 548C468 524 512 526 516 554C540 550 552 580 534 600Z"/>
+<path data-region="kite1" fill="#ffffff" stroke="none" d="M300 60L300 250L130 250Z"/>
+<path data-region="kite2" fill="#ffffff" stroke="none" d="M300 60L470 250L300 250Z"/>
+<path data-region="kite3" fill="#ffffff" stroke="none" d="M300 250L470 250L300 470Z"/>
+<path data-region="kite4" fill="#ffffff" stroke="none" d="M130 250L300 250L300 470Z"/>
+<path data-region="bow1a" fill="#ffffff" stroke="none" d="M250 540L220 522L220 558Z"/>
+<path data-region="bow1b" fill="#ffffff" stroke="none" d="M250 540L280 522L280 558Z"/>
+<path data-region="bow2a" fill="#ffffff" stroke="none" d="M330 600L300 582L300 618Z"/>
+<path data-region="bow2b" fill="#ffffff" stroke="none" d="M330 600L360 582L360 618Z"/>
+<path data-region="bow3a" fill="#ffffff" stroke="none" d="M255 660L225 642L225 678Z"/>
+<path data-region="bow3b" fill="#ffffff" stroke="none" d="M255 660L285 642L285 678Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M300 60L470 250L300 470L130 250Z"/>
+<path d="M300 60V470"/>
+<path d="M130 250H470"/>
+<path d="M50 160C25 160 15 130 40 118C38 90 75 78 95 95C110 65 165 68 170 102C200 98 215 135 192 160Z"/>
+<path d="M420 600C400 600 392 576 412 566C410 544 440 534 456 548C468 524 512 526 516 554C540 550 552 580 534 600Z"/>
+<path d="M300 470C260 500 300 520 250 540C200 560 360 580 330 600C300 620 220 640 255 660"/>
+<path d="M250 540L220 522L220 558Z"/>
+<path d="M250 540L280 522L280 558Z"/>
+<path d="M330 600L300 582L300 618Z"/>
+<path d="M330 600L360 582L360 618Z"/>
+<path d="M255 660L225 642L225 678Z"/>
+<path d="M255 660L285 642L285 678Z"/>
+</g>
+</svg>

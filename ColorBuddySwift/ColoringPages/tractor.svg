@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 555H600V700H0Z"/>
+<path data-region="cab" fill="#ffffff" stroke="none" d="M110 230H280V440H110Z"/>
+<path data-region="window" fill="#ffffff" stroke="none" d="M135 255H255V350H135Z"/>
+<path data-region="hood" fill="#ffffff" stroke="none" d="M280 330H500V440H280Z"/>
+<path data-region="pipe" fill="#ffffff" stroke="none" d="M440 255H465V330H440Z"/>
+<path data-region="light" fill="#ffffff" stroke="none" d="M495 370A13 13 0 1 1 469 370A13 13 0 1 1 495 370Z"/>
+<path data-region="wheel1" fill="#ffffff" stroke="none" d="M280 460A95 95 0 1 1 90 460A95 95 0 1 1 280 460Z"/>
+<path data-region="hub1" fill="#ffffff" stroke="none" d="M223 460A38 38 0 1 1 147 460A38 38 0 1 1 223 460Z"/>
+<path data-region="wheel2" fill="#ffffff" stroke="none" d="M500 495A60 60 0 1 1 380 495A60 60 0 1 1 500 495Z"/>
+<path data-region="hub2" fill="#ffffff" stroke="none" d="M464 495A24 24 0 1 1 416 495A24 24 0 1 1 464 495Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M110 401.7V230H280V330"/>
+<path d="M135 255H255V350H135Z"/>
+<path d="M280 330H500V440"/>
+<path d="M277.9 440H416.0"/>
+<path d="M464.0 440H500"/>
+<path d="M440 330V255H465V330"/>
+<path d="M495 370A13 13 0 1 1 469 370A13 13 0 1 1 495 370Z"/>
+<path d="M0 555H600"/>
+<path d="M280 460A95 95 0 1 1 90 460A95 95 0 1 1 280 460Z"/>
+<path d="M223 460A38 38 0 1 1 147 460A38 38 0 1 1 223 460Z"/>
+<path d="M500 495A60 60 0 1 1 380 495A60 60 0 1 1 500 495Z"/>
+<path d="M464 495A24 24 0 1 1 416 495A24 24 0 1 1 464 495Z"/>
+<path d="M470 225C485 205 470 190 490 175"/>
+<path d="M500 200C515 180 500 165 520 150"/>
+</g>
+</svg>

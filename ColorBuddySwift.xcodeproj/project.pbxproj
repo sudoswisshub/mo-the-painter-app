@@ -1,0 +1,1799 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01EECE59D489258DA8ED7B06 /* tiger.svg in Resources */ = {isa = PBXBuildFile; fileRef = 742139BF330D7BA9089929A7 /* tiger.svg */; };
+		02CCEC81068FC4EC3D26280B /* foxface.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3636F04D3D2E3286472A1018 /* foxface.svg */; };
+		0594FFF2E2745F2ED6390ED6 /* strawberry.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4D2BFF26304C84960F49ABE8 /* strawberry.svg */; };
+		07B3A3D95E33B9C1F29C65BC /* cat.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0537F3BC8608A9B796DE9EA4 /* cat.svg */; };
+		09007401AFB54239032322AC /* planets.svg in Resources */ = {isa = PBXBuildFile; fileRef = 6AFB6FF87C72245867FF947B /* planets.svg */; };
+		0B44FCD76742597360556732 /* mitten.svg in Resources */ = {isa = PBXBuildFile; fileRef = 912A02D37DD28A0F1D916D90 /* mitten.svg */; };
+		0C1F5F18E48511BFB82481BD /* ufo.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1FEC710F6B0E6F3F12FAA84C /* ufo.svg */; };
+		0CCE0A8989AA5483D35B8AC5 /* PuzzleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985AF3CFFCB7E4C1EC7C9D7D /* PuzzleView.swift */; };
+		0D73968169AC15D8ADF10B99 /* LibraryMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF823BF57ABBC1BB339C76C /* LibraryMenu.swift */; };
+		0F4DC83E6496D3810D6E1AD9 /* rainbow.svg in Resources */ = {isa = PBXBuildFile; fileRef = BE88E720F7C2EFA1F61F4847 /* rainbow.svg */; };
+		11B3DDAEEA229C94EBB3A619 /* firetruck.svg in Resources */ = {isa = PBXBuildFile; fileRef = 49D9042A21B87DCF266BC53B /* firetruck.svg */; };
+		12E664267E03C27FBC501127 /* flower.svg in Resources */ = {isa = PBXBuildFile; fileRef = ADC3E0DE3C27296CA5624AE4 /* flower.svg */; };
+		14024E3A8E67D0F811C1C2C8 /* ColoringIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51430DA76C2A6CAAE2861EFD /* ColoringIntents.swift */; };
+		14AFDD7410989A0EB66B4945 /* StickerBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96C0CA7B5BDA36AD674E2FC8 /* StickerBookView.swift */; };
+		14C1896FFE2BE2A97E08FAC2 /* trafficcone.svg in Resources */ = {isa = PBXBuildFile; fileRef = FB655A3321D81F935C8EE569 /* trafficcone.svg */; };
+		175E40D203B4D28D7DF70690 /* giraffe.svg in Resources */ = {isa = PBXBuildFile; fileRef = EC73EC69AECB2695D3226469 /* giraffe.svg */; };
+		17ABA0DFBD679D00538126CB /* lunchbox.svg in Resources */ = {isa = PBXBuildFile; fileRef = B33994CE3801BCA498337168 /* lunchbox.svg */; };
+		195D2F7D83D9DCA9ACC6DCBF /* sled.svg in Resources */ = {isa = PBXBuildFile; fileRef = 21A0215F55DA839D879E286D /* sled.svg */; };
+		19776DCFEDA3B696EA0FD0EB /* leaf.svg in Resources */ = {isa = PBXBuildFile; fileRef = B2D5DDF93469060A0A26F021 /* leaf.svg */; };
+		1CD0311432832B6DAEBBF46C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5097D46C1BF149815DB37654 /* RootView.swift */; };
+		1E645B078BC9DF3B399D1B3B /* mountains.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3C85BC5FBBF9A5111DDBCAF8 /* mountains.svg */; };
+		1EBFA953964289DD74AEA89F /* friedegg.svg in Resources */ = {isa = PBXBuildFile; fileRef = 9DD8AB8871EB0C51FC4082BB /* friedegg.svg */; };
+		1F277B38BEBB1DF8E9E5F9B8 /* ferriswheel.svg in Resources */ = {isa = PBXBuildFile; fileRef = F04DC50B74BE6294385AFA7A /* ferriswheel.svg */; };
+		1F28DCECE6EE3D51D7887072 /* starfish.svg in Resources */ = {isa = PBXBuildFile; fileRef = B5C53407B204E0D355CBEEB8 /* starfish.svg */; };
+		20132D5B46FB21B42C18182F /* SoundEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE804F6956D83EFD621C0EF1 /* SoundEffects.swift */; };
+		20AD77F2E0B925C9F3C8E073 /* skateboard.svg in Resources */ = {isa = PBXBuildFile; fileRef = D1B01D8E2D6D312B1EC2334E /* skateboard.svg */; };
+		2232A157703140CF07B20711 /* fish.svg in Resources */ = {isa = PBXBuildFile; fileRef = B867B96CEA7429EEDD51835C /* fish.svg */; };
+		2245D81960B521F6F1B4E58A /* seahorse.svg in Resources */ = {isa = PBXBuildFile; fileRef = AFB2B8FF80B50461F157E4BD /* seahorse.svg */; };
+		2295B1D852FBF3281C98F3AD /* night.svg in Resources */ = {isa = PBXBuildFile; fileRef = CA1695D112357D8E63C4F80A /* night.svg */; };
+		2431C468BC3F58C231A4ACFB /* trophycup.svg in Resources */ = {isa = PBXBuildFile; fileRef = E31B6D582C63F992A155D467 /* trophycup.svg */; };
+		2453D55761B01F21783C1F12 /* penguin.svg in Resources */ = {isa = PBXBuildFile; fileRef = 6AC0382651EF651CF16CA6D9 /* penguin.svg */; };
+		24B6773151E06A23116E9463 /* cheese.svg in Resources */ = {isa = PBXBuildFile; fileRef = 920D67516B364DB6ABECA751 /* cheese.svg */; };
+		25012F1B478CB296228A9B31 /* heartspattern.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1906AD83288BD3F4F5C30073 /* heartspattern.svg */; };
+		28AC4DDD672583390334DDC7 /* ladybug.svg in Resources */ = {isa = PBXBuildFile; fileRef = E81115F5DCB727EF8E0DF686 /* ladybug.svg */; };
+		2948E38A41CC7792C03B3986 /* TalkingPictures.swift in Sources */ = {isa = PBXBuildFile; fileRef = F986FB12DDB192F63971D7C0 /* TalkingPictures.swift */; };
+		2A1AA0C957174C5F83187B2E /* partyhat.svg in Resources */ = {isa = PBXBuildFile; fileRef = 2D583545CDDA4234DF41CF14 /* partyhat.svg */; };
+		2D289CEA000C673E047EA492 /* mouse.svg in Resources */ = {isa = PBXBuildFile; fileRef = 14497F855221265C88A08C24 /* mouse.svg */; };
+		2ED3C8DBA5DA3A57B2310107 /* sheep.svg in Resources */ = {isa = PBXBuildFile; fileRef = 283FE1318798054CA7D5E705 /* sheep.svg */; };
+		2F9E914C7708136B3AC2C1BE /* PictureBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47ECFFCE50F8DE571A0A2BC3 /* PictureBook.swift */; };
+		313BADE021FB9D4A8908F448 /* PageGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217941938B0EE215FB237B31 /* PageGalleryView.swift */; };
+		31FB2459AAF650AAB8A6DF71 /* stainedglass.svg in Resources */ = {isa = PBXBuildFile; fileRef = D92DBE63CF6C1E4E63ADBA2D /* stainedglass.svg */; };
+		3248EA5F456B268E283E305B /* easterbasket.svg in Resources */ = {isa = PBXBuildFile; fileRef = 144B05E4A8E0BEA5710B9568 /* easterbasket.svg */; };
+		3276C6862A61032CD9692630 /* numbers.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7431A44FBD4A1F785304E25A /* numbers.svg */; };
+		32DFF9E8166122B59DB1CA5F /* dinoegg.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1A5BE7A62FA62C741FD0415E /* dinoegg.svg */; };
+		3407C4B06F70A427447F69AF /* PaintPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E40DEC761A631DAB6F6D85 /* PaintPalette.swift */; };
+		3475B3C596827F3CA53D3325 /* turtle.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1DB9CEA3B630FB5D2AD68A4F /* turtle.svg */; };
+		34F68EEACE53B68464FBC0DF /* slide.svg in Resources */ = {isa = PBXBuildFile; fileRef = 56F4DEBA44353D14E1467387 /* slide.svg */; };
+		35715766D50F33A955C5ED9F /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E72376DDE14BBE076F02F5EB /* InfoPlist.xcstrings */; };
+		35896F3F9EB3C4B70322E595 /* monkey.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8CEF6F97977BBB947C55F47D /* monkey.svg */; };
+		35E5767B8674C47FFEABD41F /* camera.svg in Resources */ = {isa = PBXBuildFile; fileRef = ECCEDB7F019CB3A13DB8EA4B /* camera.svg */; };
+		36521E8F22F9E7F78BF1A3BB /* hotdog.svg in Resources */ = {isa = PBXBuildFile; fileRef = 20B3A89F338170DAA9601368 /* hotdog.svg */; };
+		37601B7B8D94008FE008D751 /* boat.svg in Resources */ = {isa = PBXBuildFile; fileRef = F1EEF449E4043E4364E655B6 /* boat.svg */; };
+		3D5E9A60880091C27AD301BF /* sundae.svg in Resources */ = {isa = PBXBuildFile; fileRef = 03680DD829967408EFA1E1C8 /* sundae.svg */; };
+		3EED833D0EF845269A179736 /* whale.svg in Resources */ = {isa = PBXBuildFile; fileRef = 96D0FBD74BD8504E5F30E82B /* whale.svg */; };
+		3F1B6279A76EA0C62CCB7B61 /* ColorWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AD0F3403DB9FE03311B7F85 /* ColorWorldView.swift */; };
+		40C4A16FE58738708F56506D /* garden.svg in Resources */ = {isa = PBXBuildFile; fileRef = 95674E69D963508345B6D268 /* garden.svg */; };
+		4177F28F1212B434BDFC24E8 /* hedgehog.svg in Resources */ = {isa = PBXBuildFile; fileRef = 59A4E174FD575896B46C7249 /* hedgehog.svg */; };
+		47218948D0E308909DF271F1 /* soccerball.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3A09B1921CDCB3372D021DBE /* soccerball.svg */; };
+		48D2DAC912011664DC9EB474 /* shapes.svg in Resources */ = {isa = PBXBuildFile; fileRef = EBB56F73D06A2CA528679EB0 /* shapes.svg */; };
+		4943F13F575A7D9146C101F8 /* mailbox.svg in Resources */ = {isa = PBXBuildFile; fileRef = 527D895F0BFE61FB1489FD32 /* mailbox.svg */; };
+		4C98CCB9BFAB702C13CFCC7A /* chick.svg in Resources */ = {isa = PBXBuildFile; fileRef = 497E8384F6261270F8085E8D /* chick.svg */; };
+		4D461A8817B0604ADF910EE9 /* ambulance.svg in Resources */ = {isa = PBXBuildFile; fileRef = 66A795E493DE48BCE2BA45A5 /* ambulance.svg */; };
+		4F3717781DA51DB88F78640C /* sun.svg in Resources */ = {isa = PBXBuildFile; fileRef = 87CD784806E988C093F09F09 /* sun.svg */; };
+		4FE57147A5A153548CB2E12B /* StickerCertificates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C9C364516BBC8DF1A82C2A3 /* StickerCertificates.swift */; };
+		503204C261F831881DFC2B39 /* clover.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1E8988BFD3CEB73634558334 /* clover.svg */; };
+		505EE0A9984873D9BDFC084A /* truck.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4DBA664CC0EB6CFDD08ED09C /* truck.svg */; };
+		5070B2D57FFDB97ED1C5AE29 /* bubbles.svg in Resources */ = {isa = PBXBuildFile; fileRef = 341E3A9A4C7BBB20257883CC /* bubbles.svg */; };
+		51F286309108EEA8F8ADEC45 /* taxi.svg in Resources */ = {isa = PBXBuildFile; fileRef = 255B089A6CB6FECB160F5E18 /* taxi.svg */; };
+		51F6BA49F0F1785CCD61ADE2 /* train.svg in Resources */ = {isa = PBXBuildFile; fileRef = FE4512FF7AF7027007A38101 /* train.svg */; };
+		529DA30119E936C4E4EE3AF1 /* umbrella.svg in Resources */ = {isa = PBXBuildFile; fileRef = DBE98E59CF1A2BA6937C09CB /* umbrella.svg */; };
+		538AD4D8A28B689ADD2485A8 /* envelope.svg in Resources */ = {isa = PBXBuildFile; fileRef = 10636E99B210E27CC1271F0E /* envelope.svg */; };
+		5468FA7D1C7ED7FB1479F890 /* digger.svg in Resources */ = {isa = PBXBuildFile; fileRef = A46292065AF0819968B2A86C /* digger.svg */; };
+		5621298A5C3547E48DFCBF1D /* bowtie.svg in Resources */ = {isa = PBXBuildFile; fileRef = ED17F652561DA771F8BAED8D /* bowtie.svg */; };
+		575D901C221CED41EE258E23 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B26F758AC3A25D318B791ECD /* AppShortcuts.xcstrings */; };
+		5951CA6C802CFE9044B9AE2F /* farm.svg in Resources */ = {isa = PBXBuildFile; fileRef = 28E55036C9D510FA4E3B72AD /* farm.svg */; };
+		5A1BBC661D3DAC363FE71B1F /* CelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 084302B27901C39819D32C9C /* CelebrationView.swift */; };
+		5B0A4C7E1D2F3A4B5C6D7E81 /* SparkleBurst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C1B5D8F2E304B5C6D7E8F92 /* SparkleBurst.swift */; };
+		5A70AF9AABF631AD3BD04B3D /* StickerBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71596F9C1BB4F767A2E90CC5 /* StickerBook.swift */; };
+		5BBA49C2DED62C96339774BE /* car.svg in Resources */ = {isa = PBXBuildFile; fileRef = 267178602F6888C727DCCF54 /* car.svg */; };
+		5DA9AE96172191F9FF6942CD /* grapes.svg in Resources */ = {isa = PBXBuildFile; fileRef = 721F9733EDE0F0438CAC9982 /* grapes.svg */; };
+		5F59F2D14E6554F41922187C /* FridgeDoor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F85CB40EE77EFA058EF52BE3 /* FridgeDoor.swift */; };
+		60624962A90440FDBADC6C60 /* PictureFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634B8D0AD02E3F2878AFAEA4 /* PictureFrame.swift */; };
+		611C7ABE109E45FDD4C0874D /* cupcake.svg in Resources */ = {isa = PBXBuildFile; fileRef = FC953DE4712028D4B2232E2F /* cupcake.svg */; };
+		612C7E213C7C6BF3CF868955 /* dolphin.svg in Resources */ = {isa = PBXBuildFile; fileRef = F990CFB5AB0D1ED753A4AA2A /* dolphin.svg */; };
+		6367C35777A01131AB101609 /* rainyday.svg in Resources */ = {isa = PBXBuildFile; fileRef = A3738C41BDFEA85460A58078 /* rainyday.svg */; };
+		64F2D76B7AAF4876F5B5ADB7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FB1666458D8C3B6EEA3EC86 /* Assets.xcassets */; };
+		64F5A8174FF0A37C2A574357 /* paintpot.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8A2F7501348E2C1B45F40298 /* paintpot.svg */; };
+		6549319E8CE18657D7FE22DB /* christmastree.svg in Resources */ = {isa = PBXBuildFile; fileRef = F15AC1A1D6BE55A9441292A1 /* christmastree.svg */; };
+		66447C6109EED0CDB58A7942 /* crab.svg in Resources */ = {isa = PBXBuildFile; fileRef = BCD1E4EE5D92D3D33CA52603 /* crab.svg */; };
+		688C2E049D0AAE0CD76218AA /* sunflower.svg in Resources */ = {isa = PBXBuildFile; fileRef = E22BC591204529F7123E088F /* sunflower.svg */; };
+		68C69A47B93D0158C65B9FEE /* meadow.svg in Resources */ = {isa = PBXBuildFile; fileRef = D035E58B9ECEA957A4A61379 /* meadow.svg */; };
+		68D24947528EEAC3B5E8C9AE /* sea.svg in Resources */ = {isa = PBXBuildFile; fileRef = 538416A97C665D1CD845F8E6 /* sea.svg */; };
+		69AD25D0E1D5EB1556CF491E /* banana.svg in Resources */ = {isa = PBXBuildFile; fileRef = FABA76F88E6C0626846C3CC9 /* banana.svg */; };
+		6AB714FA112F807F68DB0390 /* dinosaur.svg in Resources */ = {isa = PBXBuildFile; fileRef = DB14E3D8B5B0A29CE50B599A /* dinosaur.svg */; };
+		6AC7C9FCC39F318EA048F4C8 /* gnome.svg in Resources */ = {isa = PBXBuildFile; fileRef = 64EB0F8E6D0AA012F78FD5F2 /* gnome.svg */; };
+		6B49432F30F875B15D3A365A /* smoothie.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0A53E337B5D203CD0BB571D6 /* smoothie.svg */; };
+		6B7163EEFF8F5448CA9C9172 /* robot.svg in Resources */ = {isa = PBXBuildFile; fileRef = D8745791A58CEB14CBBA5175 /* robot.svg */; };
+		6BE3541D2304C3D509557C4D /* ChoosePicturesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234800A31DE92DA7943CCE0A /* ChoosePicturesView.swift */; };
+		6BF65D9B173084E79F46E9E0 /* crown.svg in Resources */ = {isa = PBXBuildFile; fileRef = E21A878546417942DC36E894 /* crown.svg */; };
+		6CBAC21E4790E7D2E051EA91 /* bat.svg in Resources */ = {isa = PBXBuildFile; fileRef = 6D34786D973E643EBB22F61D /* bat.svg */; };
+		6E00EF544A6CB812373ACD61 /* guitar.svg in Resources */ = {isa = PBXBuildFile; fileRef = 74EC78703FF80036D5F9136F /* guitar.svg */; };
+		6F242257E20850484B98D732 /* pencil.svg in Resources */ = {isa = PBXBuildFile; fileRef = C0E7EF26175F73830B249917 /* pencil.svg */; };
+		70DD5F501B0C810FAB6F967C /* hammer.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7033F0387A5E25E49789E0B4 /* hammer.svg */; };
+		710C0BC8556A42B80C9A5226 /* flowerpot.svg in Resources */ = {isa = PBXBuildFile; fileRef = C49105AEC46744893851E97F /* flowerpot.svg */; };
+		72AEF404A047D29511873319 /* caterpillar.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1343CF60241C92569D686238 /* caterpillar.svg */; };
+		737436B91C5A43B4A6DBC794 /* quilt.svg in Resources */ = {isa = PBXBuildFile; fileRef = A74214A34F475A57D4113687 /* quilt.svg */; };
+		76526DE647E5F54F893BF302 /* toothbrush.svg in Resources */ = {isa = PBXBuildFile; fileRef = C0698E0971EF748E6DBE1EDA /* toothbrush.svg */; };
+		77633BA59CF359356FA80BCD /* beachball.svg in Resources */ = {isa = PBXBuildFile; fileRef = 894709933347965052288528 /* beachball.svg */; };
+		780C00909E504821D0C0C41A /* dragonfly.svg in Resources */ = {isa = PBXBuildFile; fileRef = C3C2C526A06B11FDA0A4463F /* dragonfly.svg */; };
+		78E0300A2DC8A1C965D2CFBB /* canvas.js in Resources */ = {isa = PBXBuildFile; fileRef = FBCE0B5684B3C8460CFBD525 /* canvas.js */; };
+		79810FE833913CDEBBADA90F /* fireworks.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1EA6E5865DB598C0766CA46B /* fireworks.svg */; };
+		79C2B29D11865C5771DEC1E8 /* ColoringWeekChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1211542910A42127269A0A43 /* ColoringWeekChart.swift */; };
+		79E2A158818D989359318503 /* candycorn.svg in Resources */ = {isa = PBXBuildFile; fileRef = 265FAAC4D11AD492C1C3A89E /* candycorn.svg */; };
+		79FDB11112253D92DEC6CB19 /* surfboard.svg in Resources */ = {isa = PBXBuildFile; fileRef = EBDE57432FBE754E15426F90 /* surfboard.svg */; };
+		7F5B10C783E9F50A66707DE4 /* ColorCatcherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 548B63057273EB427FB129D0 /* ColorCatcherView.swift */; };
+		7F61A09BC4DAC8BDD1724759 /* mandala.svg in Resources */ = {isa = PBXBuildFile; fileRef = D09B6F73E04B397A0694A9A3 /* mandala.svg */; };
+		7F93098EC4DED40292995476 /* butterfly.svg in Resources */ = {isa = PBXBuildFile; fileRef = 039C758FBBE80A89939EC99E /* butterfly.svg */; };
+		8022510C089A634B0BCA5A8F /* teapot.svg in Resources */ = {isa = PBXBuildFile; fileRef = 851EF4441341A2F7CABD753F /* teapot.svg */; };
+		20C7BF935CE6FA807FF88024 /* horse.svg in Resources */ = {isa = PBXBuildFile; fileRef = CF88543EA33F3C7C5031F796 /* horse.svg */; };
+		6D3E5E39BE4EDDA86F050ED5 /* zebra.svg in Resources */ = {isa = PBXBuildFile; fileRef = 6B84BA3719379C318C3D4136 /* zebra.svg */; };
+		1AFCB6776B2B362F21CC015A /* hippo.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1069434BE54E322C55B4FE32 /* hippo.svg */; };
+		B38468F00715C847BA33C92F /* crocodile.svg in Resources */ = {isa = PBXBuildFile; fileRef = C3218D6BCD5B5F54CD795BFE /* crocodile.svg */; };
+		BEF24D61C26ACCA7C20EBCDA /* parrot.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1DDC2B7F5DA80E169902A1F1 /* parrot.svg */; };
+		E77100B7688F7418FF36BEA7 /* flamingo.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7257F2EBAF62AE0F22DF23D1 /* flamingo.svg */; };
+		9EA04EE96FD23EFA84C29050 /* swan.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8F66755E2B853CA968931FED /* swan.svg */; };
+		D7A401D5280E2C41551A70FA /* acorn.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4E0046D4E5EC2FCB74C17527 /* acorn.svg */; };
+		7D3854020073BB4E60AEDF50 /* sandwich.svg in Resources */ = {isa = PBXBuildFile; fileRef = 35648354A70074D609173F18 /* sandwich.svg */; };
+		DADA5FB594BD684BF2CD28B4 /* ship.svg in Resources */ = {isa = PBXBuildFile; fileRef = B899133B31B846D389D6023F /* ship.svg */; };
+		1B3770F9D05FE2B3F63D3D8C /* bulldozer.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8E8180C7152673646AA86F8A /* bulldozer.svg */; };
+		9DC059761BEA982562D3CE85 /* spaceship.svg in Resources */ = {isa = PBXBuildFile; fileRef = E702003A94B56BD3F99C973D /* spaceship.svg */; };
+		412124A4A8D4CEBF41B331FB /* santa.svg in Resources */ = {isa = PBXBuildFile; fileRef = 690B42CE59D9F8D06DB18DCF /* santa.svg */; };
+		AC7812B9D2006EA98FDF35CF /* witch.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0A337048386AF42A1563037C /* witch.svg */; };
+		908FC51D91F62E1318950B79 /* dreidel.svg in Resources */ = {isa = PBXBuildFile; fileRef = FD6233624DFFE71BD82347D0 /* dreidel.svg */; };
+		F5EF3B0251DA30CEECA5313D /* feather.svg in Resources */ = {isa = PBXBuildFile; fileRef = 12866AE3A27C70705952406E /* feather.svg */; };
+		ACC72B60123E7F5CF46FC576 /* waves.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0983298DA41EA2D14A40E10F /* waves.svg */; };
+		2FC0ED1B91D5B68110F202D8 /* pottedplant.svg in Resources */ = {isa = PBXBuildFile; fileRef = 37A32B977DDAB302BA93CFCE /* pottedplant.svg */; };
+		D8825EF8916352FE8F991B26 /* croissant.svg in Resources */ = {isa = PBXBuildFile; fileRef = F2DB8D3C7B100DE060D0246D /* croissant.svg */; };
+		D8F401B50AB85EF7EF880E85 /* plum.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1092F3929E82D8DC0BEFAE61 /* plum.svg */; };
+		54DAC5F1F8A54F143645D0B6 /* peas.svg in Resources */ = {isa = PBXBuildFile; fileRef = 824B3DF54D3D6896B80FA393 /* peas.svg */; };
+		AF14C7AEE233830A8AA88AE6 /* walrus.svg in Resources */ = {isa = PBXBuildFile; fileRef = 599FFEE3FA0D7D034542D0E9 /* walrus.svg */; };
+		9C900BC092868978D226A4E8 /* triceratops.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4D25DCEB2216CFB6AC405235 /* triceratops.svg */; };
+		4F1E95E574FA48EE8C64C721 /* squirrel.svg in Resources */ = {isa = PBXBuildFile; fileRef = 369748071E93F85B15F83871 /* squirrel.svg */; };
+		AF292515240841C658CB42B2 /* camel.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3F39B3ED56FFD6C0102EC108 /* camel.svg */; };
+		A08F79F0E941CDD10B7B47F5 /* deer.svg in Resources */ = {isa = PBXBuildFile; fileRef = 6A8A8DFDB7DC71D6B55D418E /* deer.svg */; };
+		69E839537B3DD2E94E7EFE12 /* wolf.svg in Resources */ = {isa = PBXBuildFile; fileRef = E34E4A5382F4A33B64AC4E44 /* wolf.svg */; };
+		2D8D0EFF3591F133768A3038 /* llama.svg in Resources */ = {isa = PBXBuildFile; fileRef = C66B7A840729CEC53905A35E /* llama.svg */; };
+		8E4CA5BA639A2F8987155C61 /* donkey.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0D92872D4E1525E9571268C4 /* donkey.svg */; };
+		D66311CCB9B7F57FB33560BD /* dragon.svg in Resources */ = {isa = PBXBuildFile; fileRef = CF571A54F52C6C4B58EF913A /* dragon.svg */; };
+		71C930C1E9F6F00B47E553F4 /* pirate.svg in Resources */ = {isa = PBXBuildFile; fileRef = 52D25D87F90C72CDCA72D187 /* pirate.svg */; };
+		CA05EC0DBB3EB420B302D6C2 /* trumpet.svg in Resources */ = {isa = PBXBuildFile; fileRef = 49AA8E9BD70DC02970D46A90 /* trumpet.svg */; };
+		91796F50B1ECDC658DA4D5A6 /* book.svg in Resources */ = {isa = PBXBuildFile; fileRef = C1DA846069BAEE1ABF48371C /* book.svg */; };
+		3F9EE059F9E9A78C96F5F417 /* seesaw.svg in Resources */ = {isa = PBXBuildFile; fileRef = 2B5E28DDF8CA9B363EB3E70F /* seesaw.svg */; };
+		FA38AB340B5CF1AD8DEA7B13 /* suitcase.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8564DCA26E7F566D9817210A /* suitcase.svg */; };
+		80AC43BFFA5DDB9FD7EAFA1A /* rocket.svg in Resources */ = {isa = PBXBuildFile; fileRef = 46FDA6B74FBCF52BD57F0247 /* rocket.svg */; };
+		80BE58C0B5EEA78AF7F6F1F1 /* bee.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1BAFAC0178AD11888B13BC01 /* bee.svg */; };
+		813DE082A08B04BE9B7A2989 /* tulip.svg in Resources */ = {isa = PBXBuildFile; fileRef = 46A5599F2FA36F225131F700 /* tulip.svg */; };
+		85C36BCA697C8D745AED1620 /* key.svg in Resources */ = {isa = PBXBuildFile; fileRef = F42873F4D1EDE99C488F69B1 /* key.svg */; };
+		8651BC93694BFBD0BFD602A4 /* lemon.svg in Resources */ = {isa = PBXBuildFile; fileRef = B14ACDFE69ACD31E02B01625 /* lemon.svg */; };
+		87095CB51D2A57B9CEC58779 /* cactus.svg in Resources */ = {isa = PBXBuildFile; fileRef = 5394116683714F6221350D60 /* cactus.svg */; };
+		873F05C58F1784291403F840 /* carrot.svg in Resources */ = {isa = PBXBuildFile; fileRef = 9F2A5940E245C46E53C7527A /* carrot.svg */; };
+		87D0817636F2EF23F41E777C /* crayons.svg in Resources */ = {isa = PBXBuildFile; fileRef = A11DFA8DACB94F9EB35B033E /* crayons.svg */; };
+		8916758752E1728C3E70E10F /* scooter.svg in Resources */ = {isa = PBXBuildFile; fileRef = B69923E351BE066FFA692A93 /* scooter.svg */; };
+		8A308912C23E0F3999117CAE /* windmill.svg in Resources */ = {isa = PBXBuildFile; fileRef = 14DDF0B870A4D2EF932FC4EE /* windmill.svg */; };
+		8A53582CFC1CFB6423CF3CFA /* PageSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 807EDDEE69BAC1135262CABB /* PageSearchView.swift */; };
+		8A74831A4D2E2671E37C20F5 /* icepop.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0464D56CD4AB421373CFBAD9 /* icepop.svg */; };
+		8C5ED348DD4A65295B9A253C /* flag.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7DFF43F0E9FAFDA4494DB9E9 /* flag.svg */; };
+		8CCDFDA02FF41FDFD4EDAE60 /* ColorMixerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C949783532F8BC83B164FA2E /* ColorMixerView.swift */; };
+		8D061329EB2211F6DE04A554 /* tree.svg in Resources */ = {isa = PBXBuildFile; fileRef = 40F91B5D3CFA3DBC8BEF8B62 /* tree.svg */; };
+		8D3171A91CDF77FDE07545E5 /* drum.svg in Resources */ = {isa = PBXBuildFile; fileRef = 05A05039CA3E468E66231DA7 /* drum.svg */; };
+		8E0422BDDE38E4B396216340 /* sandcastle.svg in Resources */ = {isa = PBXBuildFile; fileRef = F814F33F074C4CB582218EEE /* sandcastle.svg */; };
+		8E4A232BFD903093BD191007 /* plane.svg in Resources */ = {isa = PBXBuildFile; fileRef = E58825A71641EEC4AF983056 /* plane.svg */; };
+		8FDDC13746C90C1E251B1B92 /* hi.svg in Resources */ = {isa = PBXBuildFile; fileRef = 38883FB3692CB98210A4E3D6 /* hi.svg */; };
+		91C81C7A5D87DD43E0A7C7F2 /* blank.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7D131F8C3D8FC3A06140E5D4 /* blank.svg */; };
+		931E9B4EA69B08885A33932A /* BreakTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADD10F9D7FE07564339566F /* BreakTimeView.swift */; };
+		952CA299C5AC0DA0055A7450 /* helicopter.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8D5B87A34C7E2847727D8223 /* helicopter.svg */; };
+		96082C57F386A91A7B254D09 /* AppIconPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF508897ACB19645D2728C40 /* AppIconPicker.swift */; };
+		972559B6875DC4E7F28EFE2F /* anchor.svg in Resources */ = {isa = PBXBuildFile; fileRef = 321D2E495F8C991BD28138F8 /* anchor.svg */; };
+		98001E15BC4B8E5AE783EAD7 /* ArtworkStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6371EDBF72994D5F2FC4392 /* ArtworkStoreTests.swift */; };
+		98D0C70C4E6EDEADE6A7EC9D /* ArtworkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EB6ADE09212C0AF811A1928 /* ArtworkStore.swift */; };
+		9911C7D9279AB2333C6C698D /* bicycle.svg in Resources */ = {isa = PBXBuildFile; fileRef = C1D9C8E1B8194C3C5CB8885C /* bicycle.svg */; };
+		99F9A5CED0895AD9D6B110AA /* hotairballoon.svg in Resources */ = {isa = PBXBuildFile; fileRef = 23951173108079D88B781258 /* hotairballoon.svg */; };
+		99FC6C33534638EB152364A0 /* PagePrinter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA4B339369B9967614F1BF5 /* PagePrinter.swift */; };
+		9C63A2CB1FE75D6EACC76D70 /* trafficlight.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3A097D680F4677373AEAD6E7 /* trafficlight.svg */; };
+		9DA15AEAD7FDC77EDE06003A /* backpack.svg in Resources */ = {isa = PBXBuildFile; fileRef = E1C9B12440B318765EC3B5F5 /* backpack.svg */; };
+		9E6FC10CA5753BD7D8D93D48 /* dog.svg in Resources */ = {isa = PBXBuildFile; fileRef = BF4367C13481ADAAA741806C /* dog.svg */; };
+		9F5EE17F6E21302929365E72 /* candy.svg in Resources */ = {isa = PBXBuildFile; fileRef = 32B5D6B3ED84CF8267294872 /* candy.svg */; };
+		9F9997B1954176D74AC29276 /* ColorTogether.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BBB2FEC1098AADA14B6D389 /* ColorTogether.swift */; };
+		9FFD15D36EFA7B6C0C90E187 /* icecreamtruck.svg in Resources */ = {isa = PBXBuildFile; fileRef = A301D413F85076F3F9FF14D0 /* icecreamtruck.svg */; };
+		A03491C10EBD6450AED1D5F6 /* pancakes.svg in Resources */ = {isa = PBXBuildFile; fileRef = E654E88B99CFDBCDE3FB3120 /* pancakes.svg */; };
+		A15A4BAB5A1909BAFFFE5F90 /* owl.svg in Resources */ = {isa = PBXBuildFile; fileRef = EA3E4505FB0B48FF0C121707 /* owl.svg */; };
+		A1B7B391EBE7C474A1705B32 /* NamePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6CBDD8771DAF792B38BC9DE /* NamePage.swift */; };
+		A2180B7C0E3A7048D931BBD0 /* motorbike.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4C623CDCF98A3B7463DC54EF /* motorbike.svg */; };
+		A28897B4F24BB5C15741F7CA /* RecentlyDeletedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956424DB282E2C124D160059 /* RecentlyDeletedView.swift */; };
+		A2AC04F1A23389911DF89B6B /* burger.svg in Resources */ = {isa = PBXBuildFile; fileRef = 5C595448040634002F6A1145 /* burger.svg */; };
+		A39696216D7B1E28DA306563 /* lion.svg in Resources */ = {isa = PBXBuildFile; fileRef = B324B9090E7AC9BC6F04FC63 /* lion.svg */; };
+		A6A1AED72B536F8ACA4333E2 /* lollipops.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8A89B633555BCEEC2E119FD9 /* lollipops.svg */; };
+		A6CAAB7BBCA4ACF2C17B207C /* city.svg in Resources */ = {isa = PBXBuildFile; fileRef = EFE9AB49019BED1D0AD124AF /* city.svg */; };
+		A79472C3BBEEDD60C7B93B13 /* sunglasses.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0029C8F297D7320F8F0D5E69 /* sunglasses.svg */; };
+		A7B0DC73DA1132518C9E6736 /* gingerbread.svg in Resources */ = {isa = PBXBuildFile; fileRef = AECE1F7BFB0B0E6562BE2FE8 /* gingerbread.svg */; };
+		A804B1B98B35B2388656552D /* police.svg in Resources */ = {isa = PBXBuildFile; fileRef = C991087D9358E5F9398FDC40 /* police.svg */; };
+		A9F1868A9E81C22E7365B194 /* honeycomb.svg in Resources */ = {isa = PBXBuildFile; fileRef = 18B8E54AFE33E1E989FA43F4 /* honeycomb.svg */; };
+		AC18BA21D848958B2173AC2B /* telescope.svg in Resources */ = {isa = PBXBuildFile; fileRef = BC484D431F1813B04A205BFE /* telescope.svg */; };
+		AD62A7E26AF98BA2BFA17FA8 /* ColorBuddySwiftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1AFBCDC336B13226AC1B51 /* ColorBuddySwiftApp.swift */; };
+		AE153925B775069B56239A41 /* ghost.svg in Resources */ = {isa = PBXBuildFile; fileRef = 90AAE547C9BA2A7D6B23DEF4 /* ghost.svg */; };
+		B07576936249AD56785858EC /* pumpkin.svg in Resources */ = {isa = PBXBuildFile; fileRef = 42337DE5A0349CE491D8B216 /* pumpkin.svg */; };
+		B0D0A2D1C6D0F08D9E696220 /* piano.svg in Resources */ = {isa = PBXBuildFile; fileRef = 2F2694CAB856B2CE63172103 /* piano.svg */; };
+		B3230B63E241F662FD9E8A61 /* cookies.svg in Resources */ = {isa = PBXBuildFile; fileRef = 69372987986EE13463E05B6E /* cookies.svg */; };
+		B3F634E5B62BEAD991F5DC76 /* birdhouse.svg in Resources */ = {isa = PBXBuildFile; fileRef = EC10659605590DC7233C0FC8 /* birdhouse.svg */; };
+		B515E8C05E3215F0E5629A9D /* apple.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8063BCEEA2875061FA54C912 /* apple.svg */; };
+		B54B192DCAF347C99BE07152 /* ColorBuddyWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1E5F6923430B75395E3B4CE /* ColorBuddyWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B6032C00DFA08AD9A5E0D185 /* unicorn.svg in Resources */ = {isa = PBXBuildFile; fileRef = 210201CF893B58904120A8A9 /* unicorn.svg */; };
+		B62AC70C5D53B319D65A4BBE /* SVGThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD7912BDDF9FA5F44F0722A /* SVGThumbnailView.swift */; };
+		B7F6B03AF84535D85A86FC94 /* gift.svg in Resources */ = {isa = PBXBuildFile; fileRef = 318417DBF9CAF0A48E4B87E9 /* gift.svg */; };
+		B8262A0BCB1F0BC972A879CA /* SVGColoringCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39115B518011BAD0CA73755B /* SVGColoringCanvas.swift */; };
+		B83199BECDB8795B2C09C1A3 /* xylophone.svg in Resources */ = {isa = PBXBuildFile; fileRef = F66B8EEFDF306B28A1BD985E /* xylophone.svg */; };
+		B8B4058975BB775002158C18 /* peach.svg in Resources */ = {isa = PBXBuildFile; fileRef = C2435C35068935897C10E0AC /* peach.svg */; };
+		BB46C62A62251265EBB52BEF /* alien.svg in Resources */ = {isa = PBXBuildFile; fileRef = 081AF53C123E8F72B499D3D6 /* alien.svg */; };
+		BBA102FBD7B1DC8947091DBC /* WhatsNewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A03F41D358BD06D8033CC4FF /* WhatsNewView.swift */; };
+		BBDA8B762070D3E5BD184400 /* bear.svg in Resources */ = {isa = PBXBuildFile; fileRef = 640164CB8C05EE9A45E9BD20 /* bear.svg */; };
+		BC7115021618A3C23D91A955 /* ColoringModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA2F8148EFFC5BDBC5DEE92 /* ColoringModels.swift */; };
+		BCA23789514350752FEC33A8 /* pizza.svg in Resources */ = {isa = PBXBuildFile; fileRef = F770CC0208914DE8FD943030 /* pizza.svg */; };
+		BDFDD3F6274C969F22665944 /* bus.svg in Resources */ = {isa = PBXBuildFile; fileRef = FF6906AC583CACE9A07393FE /* bus.svg */; };
+		BE848443953CF5C4EFDA37B2 /* house.svg in Resources */ = {isa = PBXBuildFile; fileRef = 24BD3EC68CD266DE07D96218 /* house.svg */; };
+		BF277B40112FDF40EFB58A42 /* canvas.css in Resources */ = {isa = PBXBuildFile; fileRef = A6AA9BCA23B29DC5727F3CDC /* canvas.css */; };
+		C15209EBD26BE06C8DB35A2A /* beach.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8E5A7AE09B68B03594B4467B /* beach.svg */; };
+		C1C41AA4C1E484A31C74A03E /* boots.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4A95DAF2410891FBA9DBEB9D /* boots.svg */; };
+		C1CCEFC38D4253DFC442D12E /* balloons.svg in Resources */ = {isa = PBXBuildFile; fileRef = 00EDD8BD3C8C8ECE68F5D197 /* balloons.svg */; };
+		C431A9FAB9D9FF3F18925D74 /* wreath.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8BD950817BB6177BD3E2CC75 /* wreath.svg */; };
+		C5647476ABEBED39FAAD5BC6 /* hotchocolate.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3E5DBBE9B0751AD3A3FC55F5 /* hotchocolate.svg */; };
+		C683B09D6D092D9467A81036 /* moon.svg in Resources */ = {isa = PBXBuildFile; fileRef = 81354A1F366D1E787672AA81 /* moon.svg */; };
+		C8EDB97EB95AC29CC5686935 /* space.svg in Resources */ = {isa = PBXBuildFile; fileRef = CB3A6266A02C0E546946614C /* space.svg */; };
+		C8FFD5980F39EC996836F1D1 /* mushroom.svg in Resources */ = {isa = PBXBuildFile; fileRef = F63C090A833EDD80DDDED232 /* mushroom.svg */; };
+		C9231119B800A39F37AD2F28 /* lighthouse.svg in Resources */ = {isa = PBXBuildFile; fileRef = 80E81E7326881991EA2D4B65 /* lighthouse.svg */; };
+		C9D93F577DCF393C11FBE83B /* panda.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4E72F368EA88F0616C0B7318 /* panda.svg */; };
+		C9FAEB51DBBBDBA2B60E327D /* camping.svg in Resources */ = {isa = PBXBuildFile; fileRef = 2B92319FD032A783DAE4E067 /* camping.svg */; };
+		CA0C2E5734B1CB0633FADFF6 /* snowman.svg in Resources */ = {isa = PBXBuildFile; fileRef = 605105CC1C94BDA15828937A /* snowman.svg */; };
+		CA6A532C60890447FC6903D9 /* icecream.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4E65CAA4D778B3C941B925C0 /* icecream.svg */; };
+		CA8F6BADDFF138B0C6E15C04 /* cherries.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4F2C34406D9B5022275A600D /* cherries.svg */; };
+		CB67DD5B993D00F52DB2FABC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7FA0E68D55F67A9C3D56A670 /* PrivacyInfo.xcprivacy */; };
+		CB7388ECA02811391A45A3E1 /* submarine.svg in Resources */ = {isa = PBXBuildFile; fileRef = 233864FDCFB46A5ADF4F8A02 /* submarine.svg */; };
+		CD99FDB48EE8DC2F2C89D1CC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0F3370AA097DA818ED780DCC /* Localizable.xcstrings */; };
+		CED5F960F566EA6BA5EFD326 /* castle.svg in Resources */ = {isa = PBXBuildFile; fileRef = 54E0272143BBCB66F461E8F4 /* castle.svg */; };
+		D0DBBB38B5BC7A63B58A08F7 /* ColoringMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE5621C14D5AEDF4B48B7C0 /* ColoringMenu.swift */; };
+		D2783E154A511D3C0AAFB26C /* donut.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7F0954BAA58F22407E897B60 /* donut.svg */; };
+		D2BEBC35532EEB5BB541F628 /* bird.svg in Resources */ = {isa = PBXBuildFile; fileRef = 034D510A948A4329DB6DD80F /* bird.svg */; };
+		D36BAB1AD0CA61B02B327223 /* treasure.svg in Resources */ = {isa = PBXBuildFile; fileRef = DE61D0C2E3766DB60A0C3ACE /* treasure.svg */; };
+		D383A22D53C09277C87D42D9 /* koala.svg in Resources */ = {isa = PBXBuildFile; fileRef = 180F4358187CF49AC6E8377A /* koala.svg */; };
+		D4A096F3F9A52F938DCF722D /* snowflake.svg in Resources */ = {isa = PBXBuildFile; fileRef = B154687F4CF14818DEAD8F6F /* snowflake.svg */; };
+		D4F065CAABF0249DDA71F7F6 /* eastereggs.svg in Resources */ = {isa = PBXBuildFile; fileRef = 332AADBD6CCDDC9407C88764 /* eastereggs.svg */; };
+		D53DD5BC8D4C2E9A006110A2 /* ColoringLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED1826CE0857AD7E0140BA4 /* ColoringLibraryView.swift */; };
+		D563F756EA17FDB1FC17D9B1 /* daisy.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3B570BB8E07FE30278B40ABF /* daisy.svg */; };
+		D5ACBA210A0068F293BE696E /* watermelon.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1F5F5F7F80E8346372164B83 /* watermelon.svg */; };
+		D7A75680C29BF016D7B75D21 /* fox.svg in Resources */ = {isa = PBXBuildFile; fileRef = 5FC007C236E82A50C1EEF2BD /* fox.svg */; };
+		D7C79D79CF562B892721114D /* wizardhat.svg in Resources */ = {isa = PBXBuildFile; fileRef = C01775F195F30C60DA6F3835 /* wizardhat.svg */; };
+		D7E60588857016BA3D1DA1CB /* parachute.svg in Resources */ = {isa = PBXBuildFile; fileRef = E9BDE146697DB2B23D1222DC /* parachute.svg */; };
+		D82044AA6E3C20835A0CBF9E /* pie.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0E4F97519A8718403072A4EF /* pie.svg */; };
+		D8ABA1A0DD6675B150C51805 /* pineapple.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8D5AB0E7EA3920DC1BD53322 /* pineapple.svg */; };
+		D8DB607D7E0BCF0350622315 /* GrownUpsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F85C2BE32FCAA0EE9636CF2 /* GrownUpsView.swift */; };
+		D9DBC97FBCB1BF78D0ACA2BA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6AEF7E401BA4E46C80085555 /* Localizable.xcstrings */; };
+		DA5C601F94545EDE2FB35712 /* pig.svg in Resources */ = {isa = PBXBuildFile; fileRef = 49118CDB5F566553031178C2 /* pig.svg */; };
+		DAAD5FB660900718B9BE394B /* beehive.svg in Resources */ = {isa = PBXBuildFile; fileRef = 12D3AAB641FED1899FB9ACAA /* beehive.svg */; };
+		DCF6FA272D44B00A1B73E190 /* avocado.svg in Resources */ = {isa = PBXBuildFile; fileRef = 64D2425DF801DA7E45B557CD /* avocado.svg */; };
+		DE19A329FC6A5CD2BBBEB585 /* cow.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1757105CA299DA2E1D794693 /* cow.svg */; };
+		DE4A44F67C61B0F1B80EF61D /* cake.svg in Resources */ = {isa = PBXBuildFile; fileRef = C21082BD0EEB71951A3ED4A1 /* cake.svg */; };
+		E0093F8DCCE06E967ABE42DB /* FridgeDoorWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDA301731F0F926148836D6 /* FridgeDoorWidget.swift */; };
+		E0A2ACA8D9B7E233662E17C2 /* frog.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0D88BDDD433EC48ADC6F2DE7 /* frog.svg */; };
+		E1FE3BA047F9E409FA74D624 /* elephant.svg in Resources */ = {isa = PBXBuildFile; fileRef = B57D70A91910F399028BD27F /* elephant.svg */; };
+		E2F4D573413331FFD1D6DB29 /* ArtShowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0843A681F01165CB248B2 /* ArtShowView.swift */; };
+		E368A4E7B8DC749398A50482 /* kite.svg in Resources */ = {isa = PBXBuildFile; fileRef = E2CCEF3165F354B75D6BBACE /* kite.svg */; };
+		E40E489415940096FED2FB24 /* ColoringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D369735A8629B45432FFF99 /* ColoringView.swift */; };
+		E479F45F189E345D068C25F2 /* snail.svg in Resources */ = {isa = PBXBuildFile; fileRef = D725F3AF7DB23ECD667ED300 /* snail.svg */; };
+		E69C23D3EE29D0727FE61195 /* tractor.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8581C0680B17DD61A3E60CDE /* tractor.svg */; };
+		EA62721B7E43BB1045011433 /* stocking.svg in Resources */ = {isa = PBXBuildFile; fileRef = EFD5B81D75FCB1DED658B109 /* stocking.svg */; };
+		EAC8932F6A7E35B5D3E919B6 /* crescent.svg in Resources */ = {isa = PBXBuildFile; fileRef = 590B95C2955BBF7FBB66B75E /* crescent.svg */; };
+		EBD18ACD343DC7114B7E7751 /* rabbit.svg in Resources */ = {isa = PBXBuildFile; fileRef = AFFA42BCDE1703949E577E12 /* rabbit.svg */; };
+		ECB4C3EED7945724A94FAB9C /* DailyColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DDCDF4D328AEF557CBA0828 /* DailyColor.swift */; };
+		ECE0B9F2A5C62BD0260608C0 /* duck.svg in Resources */ = {isa = PBXBuildFile; fileRef = C493FC336A3F7BD887A7775B /* duck.svg */; };
+		EE6CAF3FD38F4B2C032D9986 /* fishbowl.svg in Resources */ = {isa = PBXBuildFile; fileRef = 5DFE265F76E6E3DCE343248B /* fishbowl.svg */; };
+		F01E8DC32D8C47147E14CC47 /* compass.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4B5AA03127F5F25F5B615551 /* compass.svg */; };
+		F07DA49E5D3093AB350040CB /* SharePicturesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61C3A6847DDA58D6CD9F9669 /* SharePicturesView.swift */; };
+		F08F6DE1F39879BD236F2221 /* octopus.svg in Resources */ = {isa = PBXBuildFile; fileRef = D63AB336D5DD167BEA178695 /* octopus.svg */; };
+		F2063A5A86FAF46302C03D70 /* snow.svg in Resources */ = {isa = PBXBuildFile; fileRef = F96405C88800C65047C92814 /* snow.svg */; };
+		F48C571DD33F054C2790D113 /* jellyfish.svg in Resources */ = {isa = PBXBuildFile; fileRef = 80D92317BFF07D487C4A849E /* jellyfish.svg */; };
+		F51B9E7AA837FC092A659E6E /* pear.svg in Resources */ = {isa = PBXBuildFile; fileRef = 986260530041643CE5CC77FA /* pear.svg */; };
+		F53571D822D3E920052EC3C0 /* clock.svg in Resources */ = {isa = PBXBuildFile; fileRef = B9276F5859144FB09FB88389 /* clock.svg */; };
+		F594F9A627A512B76ACA41FC /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27CBD866B84A4DA51F9E1B4 /* AppSettings.swift */; };
+		F84DECF51F42F31FCD7BD908 /* ScanDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62E85DD2DAEDAB0CE9FC2E4D /* ScanDrawing.swift */; };
+		F978C092CE215D15B48CEC69 /* volcano.svg in Resources */ = {isa = PBXBuildFile; fileRef = 9D272485C680954F7A8C0477 /* volcano.svg */; };
+		FAA4EF8A507A9D44796DE5F1 /* snake.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1164FE56338D426443953220 /* snake.svg */; };
+		FB3336463026EA538A6E1312 /* igloo.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4D6D8277E83A29D8E3916B4E /* igloo.svg */; };
+		FBBB309CAFADE26535CBD9E6 /* spider.svg in Resources */ = {isa = PBXBuildFile; fileRef = F0DDBF65EC6F05CC7556365F /* spider.svg */; };
+		FD3A6644C77CC4D2FD2F99B8 /* LibraryDecorations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361C611C8430D389D7991906 /* LibraryDecorations.swift */; };
+		FF7F1994E10E6AAEB07F6A4E /* valentine.svg in Resources */ = {isa = PBXBuildFile; fileRef = 952081381B8F83762DF6BDFB /* valentine.svg */; };
+		8B708B0D30B6D76000B2A349 /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 8B708B0830B6D74200B2A349 /* SimpleToast */; };
+		8B708B0F30B6D76000B2A349 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 8B708B0C30B6D75700B2A349 /* Lottie */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A96B2ECB06F387785149F71F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FAEBB10604027F3CBF8BCD0B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A2D174A8A2B3143C298434C;
+			remoteInfo = ColorBuddySwift;
+		};
+		EE15B0AA508D3137B60FC001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FAEBB10604027F3CBF8BCD0B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5166A43BD3336C279695AAFF;
+			remoteInfo = ColorBuddyWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D6DEAF4501D3EE33D952A0DD /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B54B192DCAF347C99BE07152 /* ColorBuddyWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0029C8F297D7320F8F0D5E69 /* sunglasses.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sunglasses.svg; sourceTree = "<group>"; };
+		00EDD8BD3C8C8ECE68F5D197 /* balloons.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = balloons.svg; sourceTree = "<group>"; };
+		034D510A948A4329DB6DD80F /* bird.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bird.svg; sourceTree = "<group>"; };
+		03680DD829967408EFA1E1C8 /* sundae.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sundae.svg; sourceTree = "<group>"; };
+		039C758FBBE80A89939EC99E /* butterfly.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = butterfly.svg; sourceTree = "<group>"; };
+		0464D56CD4AB421373CFBAD9 /* icepop.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = icepop.svg; sourceTree = "<group>"; };
+		0537F3BC8608A9B796DE9EA4 /* cat.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cat.svg; sourceTree = "<group>"; };
+		05A05039CA3E468E66231DA7 /* drum.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = drum.svg; sourceTree = "<group>"; };
+		081AF53C123E8F72B499D3D6 /* alien.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = alien.svg; sourceTree = "<group>"; };
+		084302B27901C39819D32C9C /* CelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationView.swift; sourceTree = "<group>"; };
+		6C1B5D8F2E304B5C6D7E8F92 /* SparkleBurst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkleBurst.swift; sourceTree = "<group>"; };
+		0A53E337B5D203CD0BB571D6 /* smoothie.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = smoothie.svg; sourceTree = "<group>"; };
+		0D88BDDD433EC48ADC6F2DE7 /* frog.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = frog.svg; sourceTree = "<group>"; };
+		0DDCDF4D328AEF557CBA0828 /* DailyColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyColor.swift; sourceTree = "<group>"; };
+		0E4F97519A8718403072A4EF /* pie.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pie.svg; sourceTree = "<group>"; };
+		0EAF4A7688A393F67A77AC8D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0F3370AA097DA818ED780DCC /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		0FB1666458D8C3B6EEA3EC86 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		10636E99B210E27CC1271F0E /* envelope.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = envelope.svg; sourceTree = "<group>"; };
+		1164FE56338D426443953220 /* snake.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = snake.svg; sourceTree = "<group>"; };
+		1211542910A42127269A0A43 /* ColoringWeekChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColoringWeekChart.swift; sourceTree = "<group>"; };
+		12D3AAB641FED1899FB9ACAA /* beehive.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = beehive.svg; sourceTree = "<group>"; };
+		1343CF60241C92569D686238 /* caterpillar.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = caterpillar.svg; sourceTree = "<group>"; };
+		14497F855221265C88A08C24 /* mouse.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = mouse.svg; sourceTree = "<group>"; };
+		144B05E4A8E0BEA5710B9568 /* easterbasket.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = easterbasket.svg; sourceTree = "<group>"; };
+		14DDF0B870A4D2EF932FC4EE /* windmill.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = windmill.svg; sourceTree = "<group>"; };
+		1757105CA299DA2E1D794693 /* cow.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cow.svg; sourceTree = "<group>"; };
+		180F4358187CF49AC6E8377A /* koala.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = koala.svg; sourceTree = "<group>"; };
+		18B8E54AFE33E1E989FA43F4 /* honeycomb.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = honeycomb.svg; sourceTree = "<group>"; };
+		1906AD83288BD3F4F5C30073 /* heartspattern.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = heartspattern.svg; sourceTree = "<group>"; };
+		1A5BE7A62FA62C741FD0415E /* dinoegg.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = dinoegg.svg; sourceTree = "<group>"; };
+		1BAFAC0178AD11888B13BC01 /* bee.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bee.svg; sourceTree = "<group>"; };
+		1CC0843A681F01165CB248B2 /* ArtShowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtShowView.swift; sourceTree = "<group>"; };
+		1DB9CEA3B630FB5D2AD68A4F /* turtle.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = turtle.svg; sourceTree = "<group>"; };
+		1E8988BFD3CEB73634558334 /* clover.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = clover.svg; sourceTree = "<group>"; };
+		1EA6E5865DB598C0766CA46B /* fireworks.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = fireworks.svg; sourceTree = "<group>"; };
+		1EB6ADE09212C0AF811A1928 /* ArtworkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkStore.swift; sourceTree = "<group>"; };
+		1F5F5F7F80E8346372164B83 /* watermelon.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = watermelon.svg; sourceTree = "<group>"; };
+		1FEC710F6B0E6F3F12FAA84C /* ufo.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = ufo.svg; sourceTree = "<group>"; };
+		20B3A89F338170DAA9601368 /* hotdog.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = hotdog.svg; sourceTree = "<group>"; };
+		210201CF893B58904120A8A9 /* unicorn.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = unicorn.svg; sourceTree = "<group>"; };
+		217941938B0EE215FB237B31 /* PageGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageGalleryView.swift; sourceTree = "<group>"; };
+		21A0215F55DA839D879E286D /* sled.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sled.svg; sourceTree = "<group>"; };
+		233864FDCFB46A5ADF4F8A02 /* submarine.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = submarine.svg; sourceTree = "<group>"; };
+		234800A31DE92DA7943CCE0A /* ChoosePicturesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoosePicturesView.swift; sourceTree = "<group>"; };
+		23951173108079D88B781258 /* hotairballoon.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = hotairballoon.svg; sourceTree = "<group>"; };
+		24BD3EC68CD266DE07D96218 /* house.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = house.svg; sourceTree = "<group>"; };
+		255B089A6CB6FECB160F5E18 /* taxi.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = taxi.svg; sourceTree = "<group>"; };
+		265FAAC4D11AD492C1C3A89E /* candycorn.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = candycorn.svg; sourceTree = "<group>"; };
+		267178602F6888C727DCCF54 /* car.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = car.svg; sourceTree = "<group>"; };
+		283FE1318798054CA7D5E705 /* sheep.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sheep.svg; sourceTree = "<group>"; };
+		28E55036C9D510FA4E3B72AD /* farm.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = farm.svg; sourceTree = "<group>"; };
+		2B92319FD032A783DAE4E067 /* camping.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = camping.svg; sourceTree = "<group>"; };
+		2BBB2FEC1098AADA14B6D389 /* ColorTogether.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorTogether.swift; sourceTree = "<group>"; };
+		2D583545CDDA4234DF41CF14 /* partyhat.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = partyhat.svg; sourceTree = "<group>"; };
+		2E1AFBCDC336B13226AC1B51 /* ColorBuddySwiftApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorBuddySwiftApp.swift; sourceTree = "<group>"; };
+		2F2694CAB856B2CE63172103 /* piano.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = piano.svg; sourceTree = "<group>"; };
+		318417DBF9CAF0A48E4B87E9 /* gift.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = gift.svg; sourceTree = "<group>"; };
+		321D2E495F8C991BD28138F8 /* anchor.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = anchor.svg; sourceTree = "<group>"; };
+		32B5D6B3ED84CF8267294872 /* candy.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = candy.svg; sourceTree = "<group>"; };
+		332AADBD6CCDDC9407C88764 /* eastereggs.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = eastereggs.svg; sourceTree = "<group>"; };
+		341E3A9A4C7BBB20257883CC /* bubbles.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bubbles.svg; sourceTree = "<group>"; };
+		361C611C8430D389D7991906 /* LibraryDecorations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryDecorations.swift; sourceTree = "<group>"; };
+		3636F04D3D2E3286472A1018 /* foxface.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = foxface.svg; sourceTree = "<group>"; };
+		38883FB3692CB98210A4E3D6 /* hi.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = hi.svg; sourceTree = "<group>"; };
+		39115B518011BAD0CA73755B /* SVGColoringCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGColoringCanvas.swift; sourceTree = "<group>"; };
+		3A097D680F4677373AEAD6E7 /* trafficlight.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = trafficlight.svg; sourceTree = "<group>"; };
+		3A09B1921CDCB3372D021DBE /* soccerball.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = soccerball.svg; sourceTree = "<group>"; };
+		3AD7912BDDF9FA5F44F0722A /* SVGThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGThumbnailView.swift; sourceTree = "<group>"; };
+		3B570BB8E07FE30278B40ABF /* daisy.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = daisy.svg; sourceTree = "<group>"; };
+		3C85BC5FBBF9A5111DDBCAF8 /* mountains.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = mountains.svg; sourceTree = "<group>"; };
+		3E5DBBE9B0751AD3A3FC55F5 /* hotchocolate.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = hotchocolate.svg; sourceTree = "<group>"; };
+		3F85C2BE32FCAA0EE9636CF2 /* GrownUpsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrownUpsView.swift; sourceTree = "<group>"; };
+		3FCDDABD2843DD6E5E5BD370 /* ColorBuddySwift.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ColorBuddySwift.entitlements; sourceTree = "<group>"; };
+		40F91B5D3CFA3DBC8BEF8B62 /* tree.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = tree.svg; sourceTree = "<group>"; };
+		42337DE5A0349CE491D8B216 /* pumpkin.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pumpkin.svg; sourceTree = "<group>"; };
+		46A5599F2FA36F225131F700 /* tulip.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = tulip.svg; sourceTree = "<group>"; };
+		46FDA6B74FBCF52BD57F0247 /* rocket.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = rocket.svg; sourceTree = "<group>"; };
+		47ECFFCE50F8DE571A0A2BC3 /* PictureBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureBook.swift; sourceTree = "<group>"; };
+		49118CDB5F566553031178C2 /* pig.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pig.svg; sourceTree = "<group>"; };
+		497E8384F6261270F8085E8D /* chick.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = chick.svg; sourceTree = "<group>"; };
+		49D9042A21B87DCF266BC53B /* firetruck.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = firetruck.svg; sourceTree = "<group>"; };
+		4A95DAF2410891FBA9DBEB9D /* boots.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = boots.svg; sourceTree = "<group>"; };
+		4B5AA03127F5F25F5B615551 /* compass.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = compass.svg; sourceTree = "<group>"; };
+		4C623CDCF98A3B7463DC54EF /* motorbike.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = motorbike.svg; sourceTree = "<group>"; };
+		4D2BFF26304C84960F49ABE8 /* strawberry.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = strawberry.svg; sourceTree = "<group>"; };
+		4D6D8277E83A29D8E3916B4E /* igloo.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = igloo.svg; sourceTree = "<group>"; };
+		4DBA664CC0EB6CFDD08ED09C /* truck.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = truck.svg; sourceTree = "<group>"; };
+		4DE5621C14D5AEDF4B48B7C0 /* ColoringMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColoringMenu.swift; sourceTree = "<group>"; };
+		4E65CAA4D778B3C941B925C0 /* icecream.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = icecream.svg; sourceTree = "<group>"; };
+		4E72F368EA88F0616C0B7318 /* panda.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = panda.svg; sourceTree = "<group>"; };
+		4F2C34406D9B5022275A600D /* cherries.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cherries.svg; sourceTree = "<group>"; };
+		4FDC53985049F1086B52CE58 /* ColorBuddySwiftTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ColorBuddySwiftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5097D46C1BF149815DB37654 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		51430DA76C2A6CAAE2861EFD /* ColoringIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColoringIntents.swift; sourceTree = "<group>"; };
+		527D895F0BFE61FB1489FD32 /* mailbox.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = mailbox.svg; sourceTree = "<group>"; };
+		538416A97C665D1CD845F8E6 /* sea.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sea.svg; sourceTree = "<group>"; };
+		5394116683714F6221350D60 /* cactus.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cactus.svg; sourceTree = "<group>"; };
+		548B63057273EB427FB129D0 /* ColorCatcherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorCatcherView.swift; sourceTree = "<group>"; };
+		54E0272143BBCB66F461E8F4 /* castle.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = castle.svg; sourceTree = "<group>"; };
+		56F4DEBA44353D14E1467387 /* slide.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = slide.svg; sourceTree = "<group>"; };
+		590B95C2955BBF7FBB66B75E /* crescent.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = crescent.svg; sourceTree = "<group>"; };
+		59A4E174FD575896B46C7249 /* hedgehog.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = hedgehog.svg; sourceTree = "<group>"; };
+		59B5DD4074A81197894CA894 /* ColorBuddySwift.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ColorBuddySwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		59E40DEC761A631DAB6F6D85 /* PaintPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaintPalette.swift; sourceTree = "<group>"; };
+		5AD0F3403DB9FE03311B7F85 /* ColorWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorWorldView.swift; sourceTree = "<group>"; };
+		5C595448040634002F6A1145 /* burger.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = burger.svg; sourceTree = "<group>"; };
+		5DFE265F76E6E3DCE343248B /* fishbowl.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = fishbowl.svg; sourceTree = "<group>"; };
+		5FC007C236E82A50C1EEF2BD /* fox.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = fox.svg; sourceTree = "<group>"; };
+		605105CC1C94BDA15828937A /* snowman.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = snowman.svg; sourceTree = "<group>"; };
+		61C3A6847DDA58D6CD9F9669 /* SharePicturesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePicturesView.swift; sourceTree = "<group>"; };
+		62E85DD2DAEDAB0CE9FC2E4D /* ScanDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanDrawing.swift; sourceTree = "<group>"; };
+		634B8D0AD02E3F2878AFAEA4 /* PictureFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureFrame.swift; sourceTree = "<group>"; };
+		640164CB8C05EE9A45E9BD20 /* bear.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bear.svg; sourceTree = "<group>"; };
+		64D2425DF801DA7E45B557CD /* avocado.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = avocado.svg; sourceTree = "<group>"; };
+		64EB0F8E6D0AA012F78FD5F2 /* gnome.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = gnome.svg; sourceTree = "<group>"; };
+		66A795E493DE48BCE2BA45A5 /* ambulance.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = ambulance.svg; sourceTree = "<group>"; };
+		66FCEE782F60578FF9BBC154 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		69372987986EE13463E05B6E /* cookies.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cookies.svg; sourceTree = "<group>"; };
+		6AC0382651EF651CF16CA6D9 /* penguin.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = penguin.svg; sourceTree = "<group>"; };
+		6AEF7E401BA4E46C80085555 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		6AFB6FF87C72245867FF947B /* planets.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = planets.svg; sourceTree = "<group>"; };
+		6C9C364516BBC8DF1A82C2A3 /* StickerCertificates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerCertificates.swift; sourceTree = "<group>"; };
+		6D34786D973E643EBB22F61D /* bat.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bat.svg; sourceTree = "<group>"; };
+		6ED1826CE0857AD7E0140BA4 /* ColoringLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColoringLibraryView.swift; sourceTree = "<group>"; };
+		7033F0387A5E25E49789E0B4 /* hammer.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = hammer.svg; sourceTree = "<group>"; };
+		71596F9C1BB4F767A2E90CC5 /* StickerBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerBook.swift; sourceTree = "<group>"; };
+		721F9733EDE0F0438CAC9982 /* grapes.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = grapes.svg; sourceTree = "<group>"; };
+		742139BF330D7BA9089929A7 /* tiger.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = tiger.svg; sourceTree = "<group>"; };
+		7431A44FBD4A1F785304E25A /* numbers.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = numbers.svg; sourceTree = "<group>"; };
+		74EC78703FF80036D5F9136F /* guitar.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = guitar.svg; sourceTree = "<group>"; };
+		7D131F8C3D8FC3A06140E5D4 /* blank.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = blank.svg; sourceTree = "<group>"; };
+		7DFF43F0E9FAFDA4494DB9E9 /* flag.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = flag.svg; sourceTree = "<group>"; };
+		7EA4B339369B9967614F1BF5 /* PagePrinter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PagePrinter.swift; sourceTree = "<group>"; };
+		7F0954BAA58F22407E897B60 /* donut.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = donut.svg; sourceTree = "<group>"; };
+		7FA0E68D55F67A9C3D56A670 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8063BCEEA2875061FA54C912 /* apple.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = apple.svg; sourceTree = "<group>"; };
+		807EDDEE69BAC1135262CABB /* PageSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageSearchView.swift; sourceTree = "<group>"; };
+		80D92317BFF07D487C4A849E /* jellyfish.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = jellyfish.svg; sourceTree = "<group>"; };
+		80E81E7326881991EA2D4B65 /* lighthouse.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = lighthouse.svg; sourceTree = "<group>"; };
+		81354A1F366D1E787672AA81 /* moon.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = moon.svg; sourceTree = "<group>"; };
+		851EF4441341A2F7CABD753F /* teapot.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = teapot.svg; sourceTree = "<group>"; };
+		CF88543EA33F3C7C5031F796 /* horse.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = horse.svg; sourceTree = "<group>"; };
+		6B84BA3719379C318C3D4136 /* zebra.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = zebra.svg; sourceTree = "<group>"; };
+		1069434BE54E322C55B4FE32 /* hippo.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = hippo.svg; sourceTree = "<group>"; };
+		C3218D6BCD5B5F54CD795BFE /* crocodile.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = crocodile.svg; sourceTree = "<group>"; };
+		1DDC2B7F5DA80E169902A1F1 /* parrot.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = parrot.svg; sourceTree = "<group>"; };
+		7257F2EBAF62AE0F22DF23D1 /* flamingo.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = flamingo.svg; sourceTree = "<group>"; };
+		8F66755E2B853CA968931FED /* swan.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = swan.svg; sourceTree = "<group>"; };
+		4E0046D4E5EC2FCB74C17527 /* acorn.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = acorn.svg; sourceTree = "<group>"; };
+		35648354A70074D609173F18 /* sandwich.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sandwich.svg; sourceTree = "<group>"; };
+		B899133B31B846D389D6023F /* ship.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = ship.svg; sourceTree = "<group>"; };
+		8E8180C7152673646AA86F8A /* bulldozer.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bulldozer.svg; sourceTree = "<group>"; };
+		E702003A94B56BD3F99C973D /* spaceship.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = spaceship.svg; sourceTree = "<group>"; };
+		690B42CE59D9F8D06DB18DCF /* santa.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = santa.svg; sourceTree = "<group>"; };
+		0A337048386AF42A1563037C /* witch.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = witch.svg; sourceTree = "<group>"; };
+		FD6233624DFFE71BD82347D0 /* dreidel.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = dreidel.svg; sourceTree = "<group>"; };
+		12866AE3A27C70705952406E /* feather.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = feather.svg; sourceTree = "<group>"; };
+		0983298DA41EA2D14A40E10F /* waves.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = waves.svg; sourceTree = "<group>"; };
+		37A32B977DDAB302BA93CFCE /* pottedplant.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pottedplant.svg; sourceTree = "<group>"; };
+		F2DB8D3C7B100DE060D0246D /* croissant.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = croissant.svg; sourceTree = "<group>"; };
+		1092F3929E82D8DC0BEFAE61 /* plum.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = plum.svg; sourceTree = "<group>"; };
+		824B3DF54D3D6896B80FA393 /* peas.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = peas.svg; sourceTree = "<group>"; };
+		599FFEE3FA0D7D034542D0E9 /* walrus.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = walrus.svg; sourceTree = "<group>"; };
+		4D25DCEB2216CFB6AC405235 /* triceratops.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = triceratops.svg; sourceTree = "<group>"; };
+		369748071E93F85B15F83871 /* squirrel.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = squirrel.svg; sourceTree = "<group>"; };
+		3F39B3ED56FFD6C0102EC108 /* camel.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = camel.svg; sourceTree = "<group>"; };
+		6A8A8DFDB7DC71D6B55D418E /* deer.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = deer.svg; sourceTree = "<group>"; };
+		E34E4A5382F4A33B64AC4E44 /* wolf.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = wolf.svg; sourceTree = "<group>"; };
+		C66B7A840729CEC53905A35E /* llama.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = llama.svg; sourceTree = "<group>"; };
+		0D92872D4E1525E9571268C4 /* donkey.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = donkey.svg; sourceTree = "<group>"; };
+		CF571A54F52C6C4B58EF913A /* dragon.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = dragon.svg; sourceTree = "<group>"; };
+		52D25D87F90C72CDCA72D187 /* pirate.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pirate.svg; sourceTree = "<group>"; };
+		49AA8E9BD70DC02970D46A90 /* trumpet.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = trumpet.svg; sourceTree = "<group>"; };
+		C1DA846069BAEE1ABF48371C /* book.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = book.svg; sourceTree = "<group>"; };
+		2B5E28DDF8CA9B363EB3E70F /* seesaw.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = seesaw.svg; sourceTree = "<group>"; };
+		8564DCA26E7F566D9817210A /* suitcase.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = suitcase.svg; sourceTree = "<group>"; };
+		8581C0680B17DD61A3E60CDE /* tractor.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = tractor.svg; sourceTree = "<group>"; };
+		87CD784806E988C093F09F09 /* sun.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sun.svg; sourceTree = "<group>"; };
+		894709933347965052288528 /* beachball.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = beachball.svg; sourceTree = "<group>"; };
+		8A2F7501348E2C1B45F40298 /* paintpot.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = paintpot.svg; sourceTree = "<group>"; };
+		8A89B633555BCEEC2E119FD9 /* lollipops.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = lollipops.svg; sourceTree = "<group>"; };
+		8ADD10F9D7FE07564339566F /* BreakTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakTimeView.swift; sourceTree = "<group>"; };
+		8BD950817BB6177BD3E2CC75 /* wreath.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = wreath.svg; sourceTree = "<group>"; };
+		8CEF6F97977BBB947C55F47D /* monkey.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = monkey.svg; sourceTree = "<group>"; };
+		8D369735A8629B45432FFF99 /* ColoringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColoringView.swift; sourceTree = "<group>"; };
+		8D5AB0E7EA3920DC1BD53322 /* pineapple.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pineapple.svg; sourceTree = "<group>"; };
+		8D5B87A34C7E2847727D8223 /* helicopter.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = helicopter.svg; sourceTree = "<group>"; };
+		8E5A7AE09B68B03594B4467B /* beach.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = beach.svg; sourceTree = "<group>"; };
+		90AAE547C9BA2A7D6B23DEF4 /* ghost.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = ghost.svg; sourceTree = "<group>"; };
+		912A02D37DD28A0F1D916D90 /* mitten.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = mitten.svg; sourceTree = "<group>"; };
+		920D67516B364DB6ABECA751 /* cheese.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cheese.svg; sourceTree = "<group>"; };
+		952081381B8F83762DF6BDFB /* valentine.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = valentine.svg; sourceTree = "<group>"; };
+		956424DB282E2C124D160059 /* RecentlyDeletedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyDeletedView.swift; sourceTree = "<group>"; };
+		95674E69D963508345B6D268 /* garden.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = garden.svg; sourceTree = "<group>"; };
+		96C0CA7B5BDA36AD674E2FC8 /* StickerBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerBookView.swift; sourceTree = "<group>"; };
+		96D0FBD74BD8504E5F30E82B /* whale.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = whale.svg; sourceTree = "<group>"; };
+		985AF3CFFCB7E4C1EC7C9D7D /* PuzzleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleView.swift; sourceTree = "<group>"; };
+		986260530041643CE5CC77FA /* pear.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pear.svg; sourceTree = "<group>"; };
+		9D272485C680954F7A8C0477 /* volcano.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = volcano.svg; sourceTree = "<group>"; };
+		9DD8AB8871EB0C51FC4082BB /* friedegg.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = friedegg.svg; sourceTree = "<group>"; };
+		9F2A5940E245C46E53C7527A /* carrot.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = carrot.svg; sourceTree = "<group>"; };
+		A03F41D358BD06D8033CC4FF /* WhatsNewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewView.swift; sourceTree = "<group>"; };
+		A11DFA8DACB94F9EB35B033E /* crayons.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = crayons.svg; sourceTree = "<group>"; };
+		A1E5F6923430B75395E3B4CE /* ColorBuddyWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ColorBuddyWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A301D413F85076F3F9FF14D0 /* icecreamtruck.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = icecreamtruck.svg; sourceTree = "<group>"; };
+		A3738C41BDFEA85460A58078 /* rainyday.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = rainyday.svg; sourceTree = "<group>"; };
+		A46292065AF0819968B2A86C /* digger.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = digger.svg; sourceTree = "<group>"; };
+		A6371EDBF72994D5F2FC4392 /* ArtworkStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkStoreTests.swift; sourceTree = "<group>"; };
+		A6AA9BCA23B29DC5727F3CDC /* canvas.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = canvas.css; sourceTree = "<group>"; };
+		A6CBDD8771DAF792B38BC9DE /* NamePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NamePage.swift; sourceTree = "<group>"; };
+		A74214A34F475A57D4113687 /* quilt.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = quilt.svg; sourceTree = "<group>"; };
+		AAA2F8148EFFC5BDBC5DEE92 /* ColoringModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColoringModels.swift; sourceTree = "<group>"; };
+		ADC3E0DE3C27296CA5624AE4 /* flower.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = flower.svg; sourceTree = "<group>"; };
+		AECE1F7BFB0B0E6562BE2FE8 /* gingerbread.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = gingerbread.svg; sourceTree = "<group>"; };
+		AF508897ACB19645D2728C40 /* AppIconPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconPicker.swift; sourceTree = "<group>"; };
+		AFB2B8FF80B50461F157E4BD /* seahorse.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = seahorse.svg; sourceTree = "<group>"; };
+		AFFA42BCDE1703949E577E12 /* rabbit.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = rabbit.svg; sourceTree = "<group>"; };
+		B14ACDFE69ACD31E02B01625 /* lemon.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = lemon.svg; sourceTree = "<group>"; };
+		B154687F4CF14818DEAD8F6F /* snowflake.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = snowflake.svg; sourceTree = "<group>"; };
+		B26F758AC3A25D318B791ECD /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		B27CBD866B84A4DA51F9E1B4 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		B2D5DDF93469060A0A26F021 /* leaf.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = leaf.svg; sourceTree = "<group>"; };
+		B324B9090E7AC9BC6F04FC63 /* lion.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = lion.svg; sourceTree = "<group>"; };
+		B33994CE3801BCA498337168 /* lunchbox.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = lunchbox.svg; sourceTree = "<group>"; };
+		B57D70A91910F399028BD27F /* elephant.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = elephant.svg; sourceTree = "<group>"; };
+		B5C53407B204E0D355CBEEB8 /* starfish.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = starfish.svg; sourceTree = "<group>"; };
+		B69923E351BE066FFA692A93 /* scooter.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = scooter.svg; sourceTree = "<group>"; };
+		B867B96CEA7429EEDD51835C /* fish.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = fish.svg; sourceTree = "<group>"; };
+		B9276F5859144FB09FB88389 /* clock.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = clock.svg; sourceTree = "<group>"; };
+		BC484D431F1813B04A205BFE /* telescope.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = telescope.svg; sourceTree = "<group>"; };
+		BCD1E4EE5D92D3D33CA52603 /* crab.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = crab.svg; sourceTree = "<group>"; };
+		BE88E720F7C2EFA1F61F4847 /* rainbow.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = rainbow.svg; sourceTree = "<group>"; };
+		BF4367C13481ADAAA741806C /* dog.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = dog.svg; sourceTree = "<group>"; };
+		C01775F195F30C60DA6F3835 /* wizardhat.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = wizardhat.svg; sourceTree = "<group>"; };
+		C0698E0971EF748E6DBE1EDA /* toothbrush.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = toothbrush.svg; sourceTree = "<group>"; };
+		C0E7EF26175F73830B249917 /* pencil.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pencil.svg; sourceTree = "<group>"; };
+		C1D9C8E1B8194C3C5CB8885C /* bicycle.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bicycle.svg; sourceTree = "<group>"; };
+		C21082BD0EEB71951A3ED4A1 /* cake.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cake.svg; sourceTree = "<group>"; };
+		C2435C35068935897C10E0AC /* peach.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = peach.svg; sourceTree = "<group>"; };
+		C3C2C526A06B11FDA0A4463F /* dragonfly.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = dragonfly.svg; sourceTree = "<group>"; };
+		C49105AEC46744893851E97F /* flowerpot.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = flowerpot.svg; sourceTree = "<group>"; };
+		C493FC336A3F7BD887A7775B /* duck.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = duck.svg; sourceTree = "<group>"; };
+		C949783532F8BC83B164FA2E /* ColorMixerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorMixerView.swift; sourceTree = "<group>"; };
+		C991087D9358E5F9398FDC40 /* police.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = police.svg; sourceTree = "<group>"; };
+		CA1695D112357D8E63C4F80A /* night.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = night.svg; sourceTree = "<group>"; };
+		CB3A6266A02C0E546946614C /* space.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = space.svg; sourceTree = "<group>"; };
+		D035E58B9ECEA957A4A61379 /* meadow.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = meadow.svg; sourceTree = "<group>"; };
+		D055A2F2BFCCDE26D290D59E /* ColorBuddyWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ColorBuddyWidget.entitlements; sourceTree = "<group>"; };
+		D09B6F73E04B397A0694A9A3 /* mandala.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = mandala.svg; sourceTree = "<group>"; };
+		D1B01D8E2D6D312B1EC2334E /* skateboard.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = skateboard.svg; sourceTree = "<group>"; };
+		D63AB336D5DD167BEA178695 /* octopus.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = octopus.svg; sourceTree = "<group>"; };
+		D725F3AF7DB23ECD667ED300 /* snail.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = snail.svg; sourceTree = "<group>"; };
+		D8745791A58CEB14CBBA5175 /* robot.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = robot.svg; sourceTree = "<group>"; };
+		D92DBE63CF6C1E4E63ADBA2D /* stainedglass.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = stainedglass.svg; sourceTree = "<group>"; };
+		DB14E3D8B5B0A29CE50B599A /* dinosaur.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = dinosaur.svg; sourceTree = "<group>"; };
+		DBE98E59CF1A2BA6937C09CB /* umbrella.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = umbrella.svg; sourceTree = "<group>"; };
+		DE61D0C2E3766DB60A0C3ACE /* treasure.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = treasure.svg; sourceTree = "<group>"; };
+		DFDA301731F0F926148836D6 /* FridgeDoorWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FridgeDoorWidget.swift; sourceTree = "<group>"; };
+		E1C9B12440B318765EC3B5F5 /* backpack.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = backpack.svg; sourceTree = "<group>"; };
+		E21A878546417942DC36E894 /* crown.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = crown.svg; sourceTree = "<group>"; };
+		E22BC591204529F7123E088F /* sunflower.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sunflower.svg; sourceTree = "<group>"; };
+		E2CCEF3165F354B75D6BBACE /* kite.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = kite.svg; sourceTree = "<group>"; };
+		E31B6D582C63F992A155D467 /* trophycup.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = trophycup.svg; sourceTree = "<group>"; };
+		E58825A71641EEC4AF983056 /* plane.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = plane.svg; sourceTree = "<group>"; };
+		E654E88B99CFDBCDE3FB3120 /* pancakes.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pancakes.svg; sourceTree = "<group>"; };
+		E72376DDE14BBE076F02F5EB /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		E81115F5DCB727EF8E0DF686 /* ladybug.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = ladybug.svg; sourceTree = "<group>"; };
+		E9BDE146697DB2B23D1222DC /* parachute.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = parachute.svg; sourceTree = "<group>"; };
+		EA3E4505FB0B48FF0C121707 /* owl.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = owl.svg; sourceTree = "<group>"; };
+		EBB56F73D06A2CA528679EB0 /* shapes.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = shapes.svg; sourceTree = "<group>"; };
+		EBDE57432FBE754E15426F90 /* surfboard.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = surfboard.svg; sourceTree = "<group>"; };
+		EC10659605590DC7233C0FC8 /* birdhouse.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = birdhouse.svg; sourceTree = "<group>"; };
+		EC73EC69AECB2695D3226469 /* giraffe.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = giraffe.svg; sourceTree = "<group>"; };
+		ECCEDB7F019CB3A13DB8EA4B /* camera.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = camera.svg; sourceTree = "<group>"; };
+		ECF823BF57ABBC1BB339C76C /* LibraryMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryMenu.swift; sourceTree = "<group>"; };
+		ED17F652561DA771F8BAED8D /* bowtie.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bowtie.svg; sourceTree = "<group>"; };
+		EFD5B81D75FCB1DED658B109 /* stocking.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = stocking.svg; sourceTree = "<group>"; };
+		EFE9AB49019BED1D0AD124AF /* city.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = city.svg; sourceTree = "<group>"; };
+		F04DC50B74BE6294385AFA7A /* ferriswheel.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = ferriswheel.svg; sourceTree = "<group>"; };
+		F0DDBF65EC6F05CC7556365F /* spider.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = spider.svg; sourceTree = "<group>"; };
+		F15AC1A1D6BE55A9441292A1 /* christmastree.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = christmastree.svg; sourceTree = "<group>"; };
+		F1EEF449E4043E4364E655B6 /* boat.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = boat.svg; sourceTree = "<group>"; };
+		F42873F4D1EDE99C488F69B1 /* key.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = key.svg; sourceTree = "<group>"; };
+		F63C090A833EDD80DDDED232 /* mushroom.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = mushroom.svg; sourceTree = "<group>"; };
+		F66B8EEFDF306B28A1BD985E /* xylophone.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = xylophone.svg; sourceTree = "<group>"; };
+		F770CC0208914DE8FD943030 /* pizza.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = pizza.svg; sourceTree = "<group>"; };
+		F814F33F074C4CB582218EEE /* sandcastle.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = sandcastle.svg; sourceTree = "<group>"; };
+		F85CB40EE77EFA058EF52BE3 /* FridgeDoor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FridgeDoor.swift; sourceTree = "<group>"; };
+		F96405C88800C65047C92814 /* snow.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = snow.svg; sourceTree = "<group>"; };
+		F986FB12DDB192F63971D7C0 /* TalkingPictures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkingPictures.swift; sourceTree = "<group>"; };
+		F990CFB5AB0D1ED753A4AA2A /* dolphin.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = dolphin.svg; sourceTree = "<group>"; };
+		FABA76F88E6C0626846C3CC9 /* banana.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = banana.svg; sourceTree = "<group>"; };
+		FB655A3321D81F935C8EE569 /* trafficcone.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = trafficcone.svg; sourceTree = "<group>"; };
+		FBCE0B5684B3C8460CFBD525 /* canvas.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = canvas.js; sourceTree = "<group>"; };
+		FC953DE4712028D4B2232E2F /* cupcake.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = cupcake.svg; sourceTree = "<group>"; };
+		FE4512FF7AF7027007A38101 /* train.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = train.svg; sourceTree = "<group>"; };
+		FE804F6956D83EFD621C0EF1 /* SoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEffects.swift; sourceTree = "<group>"; };
+		FF6906AC583CACE9A07393FE /* bus.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = bus.svg; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8B708B1030B6D76000B2A349 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B708B0D30B6D76000B2A349 /* SimpleToast in Frameworks */,
+				8B708B0F30B6D76000B2A349 /* Lottie in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08881E6D923336A0206A757E /* ColoringPages */ = {
+			isa = PBXGroup;
+			children = (
+				081AF53C123E8F72B499D3D6 /* alien.svg */,
+				66A795E493DE48BCE2BA45A5 /* ambulance.svg */,
+				321D2E495F8C991BD28138F8 /* anchor.svg */,
+				8063BCEEA2875061FA54C912 /* apple.svg */,
+				64D2425DF801DA7E45B557CD /* avocado.svg */,
+				E1C9B12440B318765EC3B5F5 /* backpack.svg */,
+				00EDD8BD3C8C8ECE68F5D197 /* balloons.svg */,
+				FABA76F88E6C0626846C3CC9 /* banana.svg */,
+				6D34786D973E643EBB22F61D /* bat.svg */,
+				8E5A7AE09B68B03594B4467B /* beach.svg */,
+				894709933347965052288528 /* beachball.svg */,
+				640164CB8C05EE9A45E9BD20 /* bear.svg */,
+				1BAFAC0178AD11888B13BC01 /* bee.svg */,
+				12D3AAB641FED1899FB9ACAA /* beehive.svg */,
+				C1D9C8E1B8194C3C5CB8885C /* bicycle.svg */,
+				034D510A948A4329DB6DD80F /* bird.svg */,
+				EC10659605590DC7233C0FC8 /* birdhouse.svg */,
+				7D131F8C3D8FC3A06140E5D4 /* blank.svg */,
+				F1EEF449E4043E4364E655B6 /* boat.svg */,
+				4A95DAF2410891FBA9DBEB9D /* boots.svg */,
+				ED17F652561DA771F8BAED8D /* bowtie.svg */,
+				341E3A9A4C7BBB20257883CC /* bubbles.svg */,
+				5C595448040634002F6A1145 /* burger.svg */,
+				FF6906AC583CACE9A07393FE /* bus.svg */,
+				039C758FBBE80A89939EC99E /* butterfly.svg */,
+				5394116683714F6221350D60 /* cactus.svg */,
+				C21082BD0EEB71951A3ED4A1 /* cake.svg */,
+				ECCEDB7F019CB3A13DB8EA4B /* camera.svg */,
+				2B92319FD032A783DAE4E067 /* camping.svg */,
+				32B5D6B3ED84CF8267294872 /* candy.svg */,
+				265FAAC4D11AD492C1C3A89E /* candycorn.svg */,
+				267178602F6888C727DCCF54 /* car.svg */,
+				9F2A5940E245C46E53C7527A /* carrot.svg */,
+				54E0272143BBCB66F461E8F4 /* castle.svg */,
+				0537F3BC8608A9B796DE9EA4 /* cat.svg */,
+				1343CF60241C92569D686238 /* caterpillar.svg */,
+				920D67516B364DB6ABECA751 /* cheese.svg */,
+				4F2C34406D9B5022275A600D /* cherries.svg */,
+				497E8384F6261270F8085E8D /* chick.svg */,
+				F15AC1A1D6BE55A9441292A1 /* christmastree.svg */,
+				EFE9AB49019BED1D0AD124AF /* city.svg */,
+				B9276F5859144FB09FB88389 /* clock.svg */,
+				1E8988BFD3CEB73634558334 /* clover.svg */,
+				4B5AA03127F5F25F5B615551 /* compass.svg */,
+				69372987986EE13463E05B6E /* cookies.svg */,
+				1757105CA299DA2E1D794693 /* cow.svg */,
+				BCD1E4EE5D92D3D33CA52603 /* crab.svg */,
+				A11DFA8DACB94F9EB35B033E /* crayons.svg */,
+				590B95C2955BBF7FBB66B75E /* crescent.svg */,
+				E21A878546417942DC36E894 /* crown.svg */,
+				FC953DE4712028D4B2232E2F /* cupcake.svg */,
+				3B570BB8E07FE30278B40ABF /* daisy.svg */,
+				A46292065AF0819968B2A86C /* digger.svg */,
+				1A5BE7A62FA62C741FD0415E /* dinoegg.svg */,
+				DB14E3D8B5B0A29CE50B599A /* dinosaur.svg */,
+				BF4367C13481ADAAA741806C /* dog.svg */,
+				F990CFB5AB0D1ED753A4AA2A /* dolphin.svg */,
+				7F0954BAA58F22407E897B60 /* donut.svg */,
+				C3C2C526A06B11FDA0A4463F /* dragonfly.svg */,
+				05A05039CA3E468E66231DA7 /* drum.svg */,
+				C493FC336A3F7BD887A7775B /* duck.svg */,
+				144B05E4A8E0BEA5710B9568 /* easterbasket.svg */,
+				332AADBD6CCDDC9407C88764 /* eastereggs.svg */,
+				B57D70A91910F399028BD27F /* elephant.svg */,
+				10636E99B210E27CC1271F0E /* envelope.svg */,
+				28E55036C9D510FA4E3B72AD /* farm.svg */,
+				F04DC50B74BE6294385AFA7A /* ferriswheel.svg */,
+				49D9042A21B87DCF266BC53B /* firetruck.svg */,
+				1EA6E5865DB598C0766CA46B /* fireworks.svg */,
+				B867B96CEA7429EEDD51835C /* fish.svg */,
+				5DFE265F76E6E3DCE343248B /* fishbowl.svg */,
+				7DFF43F0E9FAFDA4494DB9E9 /* flag.svg */,
+				ADC3E0DE3C27296CA5624AE4 /* flower.svg */,
+				C49105AEC46744893851E97F /* flowerpot.svg */,
+				5FC007C236E82A50C1EEF2BD /* fox.svg */,
+				3636F04D3D2E3286472A1018 /* foxface.svg */,
+				9DD8AB8871EB0C51FC4082BB /* friedegg.svg */,
+				0D88BDDD433EC48ADC6F2DE7 /* frog.svg */,
+				95674E69D963508345B6D268 /* garden.svg */,
+				90AAE547C9BA2A7D6B23DEF4 /* ghost.svg */,
+				318417DBF9CAF0A48E4B87E9 /* gift.svg */,
+				AECE1F7BFB0B0E6562BE2FE8 /* gingerbread.svg */,
+				EC73EC69AECB2695D3226469 /* giraffe.svg */,
+				64EB0F8E6D0AA012F78FD5F2 /* gnome.svg */,
+				721F9733EDE0F0438CAC9982 /* grapes.svg */,
+				74EC78703FF80036D5F9136F /* guitar.svg */,
+				7033F0387A5E25E49789E0B4 /* hammer.svg */,
+				1906AD83288BD3F4F5C30073 /* heartspattern.svg */,
+				59A4E174FD575896B46C7249 /* hedgehog.svg */,
+				8D5B87A34C7E2847727D8223 /* helicopter.svg */,
+				38883FB3692CB98210A4E3D6 /* hi.svg */,
+				18B8E54AFE33E1E989FA43F4 /* honeycomb.svg */,
+				23951173108079D88B781258 /* hotairballoon.svg */,
+				3E5DBBE9B0751AD3A3FC55F5 /* hotchocolate.svg */,
+				20B3A89F338170DAA9601368 /* hotdog.svg */,
+				24BD3EC68CD266DE07D96218 /* house.svg */,
+				4E65CAA4D778B3C941B925C0 /* icecream.svg */,
+				A301D413F85076F3F9FF14D0 /* icecreamtruck.svg */,
+				0464D56CD4AB421373CFBAD9 /* icepop.svg */,
+				4D6D8277E83A29D8E3916B4E /* igloo.svg */,
+				80D92317BFF07D487C4A849E /* jellyfish.svg */,
+				F42873F4D1EDE99C488F69B1 /* key.svg */,
+				E2CCEF3165F354B75D6BBACE /* kite.svg */,
+				180F4358187CF49AC6E8377A /* koala.svg */,
+				E81115F5DCB727EF8E0DF686 /* ladybug.svg */,
+				B2D5DDF93469060A0A26F021 /* leaf.svg */,
+				B14ACDFE69ACD31E02B01625 /* lemon.svg */,
+				80E81E7326881991EA2D4B65 /* lighthouse.svg */,
+				B324B9090E7AC9BC6F04FC63 /* lion.svg */,
+				8A89B633555BCEEC2E119FD9 /* lollipops.svg */,
+				B33994CE3801BCA498337168 /* lunchbox.svg */,
+				527D895F0BFE61FB1489FD32 /* mailbox.svg */,
+				D09B6F73E04B397A0694A9A3 /* mandala.svg */,
+				D035E58B9ECEA957A4A61379 /* meadow.svg */,
+				912A02D37DD28A0F1D916D90 /* mitten.svg */,
+				8CEF6F97977BBB947C55F47D /* monkey.svg */,
+				81354A1F366D1E787672AA81 /* moon.svg */,
+				4C623CDCF98A3B7463DC54EF /* motorbike.svg */,
+				3C85BC5FBBF9A5111DDBCAF8 /* mountains.svg */,
+				14497F855221265C88A08C24 /* mouse.svg */,
+				F63C090A833EDD80DDDED232 /* mushroom.svg */,
+				CA1695D112357D8E63C4F80A /* night.svg */,
+				7431A44FBD4A1F785304E25A /* numbers.svg */,
+				D63AB336D5DD167BEA178695 /* octopus.svg */,
+				EA3E4505FB0B48FF0C121707 /* owl.svg */,
+				8A2F7501348E2C1B45F40298 /* paintpot.svg */,
+				E654E88B99CFDBCDE3FB3120 /* pancakes.svg */,
+				4E72F368EA88F0616C0B7318 /* panda.svg */,
+				E9BDE146697DB2B23D1222DC /* parachute.svg */,
+				2D583545CDDA4234DF41CF14 /* partyhat.svg */,
+				C2435C35068935897C10E0AC /* peach.svg */,
+				986260530041643CE5CC77FA /* pear.svg */,
+				C0E7EF26175F73830B249917 /* pencil.svg */,
+				6AC0382651EF651CF16CA6D9 /* penguin.svg */,
+				2F2694CAB856B2CE63172103 /* piano.svg */,
+				0E4F97519A8718403072A4EF /* pie.svg */,
+				49118CDB5F566553031178C2 /* pig.svg */,
+				8D5AB0E7EA3920DC1BD53322 /* pineapple.svg */,
+				F770CC0208914DE8FD943030 /* pizza.svg */,
+				E58825A71641EEC4AF983056 /* plane.svg */,
+				6AFB6FF87C72245867FF947B /* planets.svg */,
+				C991087D9358E5F9398FDC40 /* police.svg */,
+				42337DE5A0349CE491D8B216 /* pumpkin.svg */,
+				A74214A34F475A57D4113687 /* quilt.svg */,
+				AFFA42BCDE1703949E577E12 /* rabbit.svg */,
+				BE88E720F7C2EFA1F61F4847 /* rainbow.svg */,
+				A3738C41BDFEA85460A58078 /* rainyday.svg */,
+				D8745791A58CEB14CBBA5175 /* robot.svg */,
+				46FDA6B74FBCF52BD57F0247 /* rocket.svg */,
+				F814F33F074C4CB582218EEE /* sandcastle.svg */,
+				B69923E351BE066FFA692A93 /* scooter.svg */,
+				538416A97C665D1CD845F8E6 /* sea.svg */,
+				AFB2B8FF80B50461F157E4BD /* seahorse.svg */,
+				EBB56F73D06A2CA528679EB0 /* shapes.svg */,
+				283FE1318798054CA7D5E705 /* sheep.svg */,
+				D1B01D8E2D6D312B1EC2334E /* skateboard.svg */,
+				21A0215F55DA839D879E286D /* sled.svg */,
+				56F4DEBA44353D14E1467387 /* slide.svg */,
+				0A53E337B5D203CD0BB571D6 /* smoothie.svg */,
+				D725F3AF7DB23ECD667ED300 /* snail.svg */,
+				1164FE56338D426443953220 /* snake.svg */,
+				F96405C88800C65047C92814 /* snow.svg */,
+				B154687F4CF14818DEAD8F6F /* snowflake.svg */,
+				605105CC1C94BDA15828937A /* snowman.svg */,
+				3A09B1921CDCB3372D021DBE /* soccerball.svg */,
+				CB3A6266A02C0E546946614C /* space.svg */,
+				F0DDBF65EC6F05CC7556365F /* spider.svg */,
+				D92DBE63CF6C1E4E63ADBA2D /* stainedglass.svg */,
+				B5C53407B204E0D355CBEEB8 /* starfish.svg */,
+				EFD5B81D75FCB1DED658B109 /* stocking.svg */,
+				4D2BFF26304C84960F49ABE8 /* strawberry.svg */,
+				233864FDCFB46A5ADF4F8A02 /* submarine.svg */,
+				87CD784806E988C093F09F09 /* sun.svg */,
+				03680DD829967408EFA1E1C8 /* sundae.svg */,
+				E22BC591204529F7123E088F /* sunflower.svg */,
+				0029C8F297D7320F8F0D5E69 /* sunglasses.svg */,
+				EBDE57432FBE754E15426F90 /* surfboard.svg */,
+				255B089A6CB6FECB160F5E18 /* taxi.svg */,
+				851EF4441341A2F7CABD753F /* teapot.svg */,
+				CF88543EA33F3C7C5031F796 /* horse.svg */,
+				6B84BA3719379C318C3D4136 /* zebra.svg */,
+				1069434BE54E322C55B4FE32 /* hippo.svg */,
+				C3218D6BCD5B5F54CD795BFE /* crocodile.svg */,
+				1DDC2B7F5DA80E169902A1F1 /* parrot.svg */,
+				7257F2EBAF62AE0F22DF23D1 /* flamingo.svg */,
+				8F66755E2B853CA968931FED /* swan.svg */,
+				4E0046D4E5EC2FCB74C17527 /* acorn.svg */,
+				35648354A70074D609173F18 /* sandwich.svg */,
+				B899133B31B846D389D6023F /* ship.svg */,
+				8E8180C7152673646AA86F8A /* bulldozer.svg */,
+				E702003A94B56BD3F99C973D /* spaceship.svg */,
+				690B42CE59D9F8D06DB18DCF /* santa.svg */,
+				0A337048386AF42A1563037C /* witch.svg */,
+				FD6233624DFFE71BD82347D0 /* dreidel.svg */,
+				12866AE3A27C70705952406E /* feather.svg */,
+				0983298DA41EA2D14A40E10F /* waves.svg */,
+				37A32B977DDAB302BA93CFCE /* pottedplant.svg */,
+				F2DB8D3C7B100DE060D0246D /* croissant.svg */,
+				1092F3929E82D8DC0BEFAE61 /* plum.svg */,
+				824B3DF54D3D6896B80FA393 /* peas.svg */,
+				599FFEE3FA0D7D034542D0E9 /* walrus.svg */,
+				4D25DCEB2216CFB6AC405235 /* triceratops.svg */,
+				369748071E93F85B15F83871 /* squirrel.svg */,
+				3F39B3ED56FFD6C0102EC108 /* camel.svg */,
+				6A8A8DFDB7DC71D6B55D418E /* deer.svg */,
+				E34E4A5382F4A33B64AC4E44 /* wolf.svg */,
+				C66B7A840729CEC53905A35E /* llama.svg */,
+				0D92872D4E1525E9571268C4 /* donkey.svg */,
+				CF571A54F52C6C4B58EF913A /* dragon.svg */,
+				52D25D87F90C72CDCA72D187 /* pirate.svg */,
+				49AA8E9BD70DC02970D46A90 /* trumpet.svg */,
+				C1DA846069BAEE1ABF48371C /* book.svg */,
+				2B5E28DDF8CA9B363EB3E70F /* seesaw.svg */,
+				8564DCA26E7F566D9817210A /* suitcase.svg */,
+				BC484D431F1813B04A205BFE /* telescope.svg */,
+				742139BF330D7BA9089929A7 /* tiger.svg */,
+				C0698E0971EF748E6DBE1EDA /* toothbrush.svg */,
+				8581C0680B17DD61A3E60CDE /* tractor.svg */,
+				FB655A3321D81F935C8EE569 /* trafficcone.svg */,
+				3A097D680F4677373AEAD6E7 /* trafficlight.svg */,
+				FE4512FF7AF7027007A38101 /* train.svg */,
+				DE61D0C2E3766DB60A0C3ACE /* treasure.svg */,
+				40F91B5D3CFA3DBC8BEF8B62 /* tree.svg */,
+				E31B6D582C63F992A155D467 /* trophycup.svg */,
+				4DBA664CC0EB6CFDD08ED09C /* truck.svg */,
+				46A5599F2FA36F225131F700 /* tulip.svg */,
+				1DB9CEA3B630FB5D2AD68A4F /* turtle.svg */,
+				1FEC710F6B0E6F3F12FAA84C /* ufo.svg */,
+				DBE98E59CF1A2BA6937C09CB /* umbrella.svg */,
+				210201CF893B58904120A8A9 /* unicorn.svg */,
+				952081381B8F83762DF6BDFB /* valentine.svg */,
+				9D272485C680954F7A8C0477 /* volcano.svg */,
+				1F5F5F7F80E8346372164B83 /* watermelon.svg */,
+				96D0FBD74BD8504E5F30E82B /* whale.svg */,
+				14DDF0B870A4D2EF932FC4EE /* windmill.svg */,
+				C01775F195F30C60DA6F3835 /* wizardhat.svg */,
+				8BD950817BB6177BD3E2CC75 /* wreath.svg */,
+				F66B8EEFDF306B28A1BD985E /* xylophone.svg */,
+			);
+			path = ColoringPages;
+			sourceTree = "<group>";
+		};
+		273C72F98D5B1758999B7DE6 /* ColorBuddyWidget */ = {
+			isa = PBXGroup;
+			children = (
+				D055A2F2BFCCDE26D290D59E /* ColorBuddyWidget.entitlements */,
+				DFDA301731F0F926148836D6 /* FridgeDoorWidget.swift */,
+				0EAF4A7688A393F67A77AC8D /* Info.plist */,
+				0F3370AA097DA818ED780DCC /* Localizable.xcstrings */,
+			);
+			path = ColorBuddyWidget;
+			sourceTree = "<group>";
+		};
+		49A275DF6B8DEC532EC5B3AA /* ColorBuddySwiftTests */ = {
+			isa = PBXGroup;
+			children = (
+				A6371EDBF72994D5F2FC4392 /* ArtworkStoreTests.swift */,
+			);
+			name = ColorBuddySwiftTests;
+			path = Tests/ColorBuddySwiftTests;
+			sourceTree = "<group>";
+		};
+		923E90BB2B2A00F53BD6E58C = {
+			isa = PBXGroup;
+			children = (
+				BFB891C5E6C75588A021DADD /* Canvas */,
+				ABC7B9549F6FDA5C4E1ACEDA /* ColorBuddySwift */,
+				273C72F98D5B1758999B7DE6 /* ColorBuddyWidget */,
+				49A275DF6B8DEC532EC5B3AA /* ColorBuddySwiftTests */,
+				EF51A5EBB9116D9B707D8FA6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ABC7B9549F6FDA5C4E1ACEDA /* ColorBuddySwift */ = {
+			isa = PBXGroup;
+			children = (
+				62E85DD2DAEDAB0CE9FC2E4D /* ScanDrawing.swift */,
+				2BBB2FEC1098AADA14B6D389 /* ColorTogether.swift */,
+				F85CB40EE77EFA058EF52BE3 /* FridgeDoor.swift */,
+				3FCDDABD2843DD6E5E5BD370 /* ColorBuddySwift.entitlements */,
+				F986FB12DDB192F63971D7C0 /* TalkingPictures.swift */,
+				548B63057273EB427FB129D0 /* ColorCatcherView.swift */,
+				5AD0F3403DB9FE03311B7F85 /* ColorWorldView.swift */,
+				985AF3CFFCB7E4C1EC7C9D7D /* PuzzleView.swift */,
+				AF508897ACB19645D2728C40 /* AppIconPicker.swift */,
+				B27CBD866B84A4DA51F9E1B4 /* AppSettings.swift */,
+				B26F758AC3A25D318B791ECD /* AppShortcuts.xcstrings */,
+				1CC0843A681F01165CB248B2 /* ArtShowView.swift */,
+				1EB6ADE09212C0AF811A1928 /* ArtworkStore.swift */,
+				0FB1666458D8C3B6EEA3EC86 /* Assets.xcassets */,
+				8ADD10F9D7FE07564339566F /* BreakTimeView.swift */,
+				084302B27901C39819D32C9C /* CelebrationView.swift */,
+				6C1B5D8F2E304B5C6D7E8F92 /* SparkleBurst.swift */,
+				234800A31DE92DA7943CCE0A /* ChoosePicturesView.swift */,
+				2E1AFBCDC336B13226AC1B51 /* ColorBuddySwiftApp.swift */,
+				51430DA76C2A6CAAE2861EFD /* ColoringIntents.swift */,
+				6ED1826CE0857AD7E0140BA4 /* ColoringLibraryView.swift */,
+				4DE5621C14D5AEDF4B48B7C0 /* ColoringMenu.swift */,
+				AAA2F8148EFFC5BDBC5DEE92 /* ColoringModels.swift */,
+				8D369735A8629B45432FFF99 /* ColoringView.swift */,
+				1211542910A42127269A0A43 /* ColoringWeekChart.swift */,
+				C949783532F8BC83B164FA2E /* ColorMixerView.swift */,
+				0DDCDF4D328AEF557CBA0828 /* DailyColor.swift */,
+				3F85C2BE32FCAA0EE9636CF2 /* GrownUpsView.swift */,
+				66FCEE782F60578FF9BBC154 /* Info.plist */,
+				E72376DDE14BBE076F02F5EB /* InfoPlist.xcstrings */,
+				361C611C8430D389D7991906 /* LibraryDecorations.swift */,
+				ECF823BF57ABBC1BB339C76C /* LibraryMenu.swift */,
+				6AEF7E401BA4E46C80085555 /* Localizable.xcstrings */,
+				A6CBDD8771DAF792B38BC9DE /* NamePage.swift */,
+				217941938B0EE215FB237B31 /* PageGalleryView.swift */,
+				7EA4B339369B9967614F1BF5 /* PagePrinter.swift */,
+				807EDDEE69BAC1135262CABB /* PageSearchView.swift */,
+				59E40DEC761A631DAB6F6D85 /* PaintPalette.swift */,
+				47ECFFCE50F8DE571A0A2BC3 /* PictureBook.swift */,
+				634B8D0AD02E3F2878AFAEA4 /* PictureFrame.swift */,
+				7FA0E68D55F67A9C3D56A670 /* PrivacyInfo.xcprivacy */,
+				956424DB282E2C124D160059 /* RecentlyDeletedView.swift */,
+				5097D46C1BF149815DB37654 /* RootView.swift */,
+				61C3A6847DDA58D6CD9F9669 /* SharePicturesView.swift */,
+				FE804F6956D83EFD621C0EF1 /* SoundEffects.swift */,
+				71596F9C1BB4F767A2E90CC5 /* StickerBook.swift */,
+				96C0CA7B5BDA36AD674E2FC8 /* StickerBookView.swift */,
+				6C9C364516BBC8DF1A82C2A3 /* StickerCertificates.swift */,
+				39115B518011BAD0CA73755B /* SVGColoringCanvas.swift */,
+				3AD7912BDDF9FA5F44F0722A /* SVGThumbnailView.swift */,
+				A03F41D358BD06D8033CC4FF /* WhatsNewView.swift */,
+				08881E6D923336A0206A757E /* ColoringPages */,
+			);
+			path = ColorBuddySwift;
+			sourceTree = "<group>";
+		};
+		BFB891C5E6C75588A021DADD /* Canvas */ = {
+			isa = PBXGroup;
+			children = (
+				A6AA9BCA23B29DC5727F3CDC /* canvas.css */,
+				FBCE0B5684B3C8460CFBD525 /* canvas.js */,
+			);
+			name = Canvas;
+			path = ColorBuddySwift/Canvas;
+			sourceTree = "<group>";
+		};
+		EF51A5EBB9116D9B707D8FA6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				59B5DD4074A81197894CA894 /* ColorBuddySwift.app */,
+				4FDC53985049F1086B52CE58 /* ColorBuddySwiftTests.xctest */,
+				A1E5F6923430B75395E3B4CE /* ColorBuddyWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0A2D174A8A2B3143C298434C /* ColorBuddySwift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 11FA1CCDDC47FB9F8BEB92E8 /* Build configuration list for PBXNativeTarget "ColorBuddySwift" */;
+			buildPhases = (
+				F6987C8BB59E2A956F2FC81F /* Sources */,
+				8B708B1030B6D76000B2A349 /* Frameworks */,
+				1D434982FF180CAF8865664A /* Resources */,
+				D6DEAF4501D3EE33D952A0DD /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				58639D0846E6F4693880544E /* PBXTargetDependency */,
+			);
+			name = ColorBuddySwift;
+			packageProductDependencies = (
+				8B708B0830B6D74200B2A349 /* SimpleToast */,
+				8B708B0C30B6D75700B2A349 /* Lottie */,
+			);
+			productName = ColorBuddySwift;
+			productReference = 59B5DD4074A81197894CA894 /* ColorBuddySwift.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5166A43BD3336C279695AAFF /* ColorBuddyWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9442211066E59D1520821A7E /* Build configuration list for PBXNativeTarget "ColorBuddyWidgetExtension" */;
+			buildPhases = (
+				B0DBC6E69C6547F0974B1467 /* Sources */,
+				6E200F1F703472A7F226F5F5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ColorBuddyWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = ColorBuddyWidgetExtension;
+			productReference = A1E5F6923430B75395E3B4CE /* ColorBuddyWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CF0E97BD20FDC751368E231C /* ColorBuddySwiftTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C15A366331A31237AA20645B /* Build configuration list for PBXNativeTarget "ColorBuddySwiftTests" */;
+			buildPhases = (
+				AEA772344BB6E8DF300DE1EB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				87903D4679206AFA3F0771AB /* PBXTargetDependency */,
+			);
+			name = ColorBuddySwiftTests;
+			packageProductDependencies = (
+			);
+			productName = ColorBuddySwiftTests;
+			productReference = 4FDC53985049F1086B52CE58 /* ColorBuddySwiftTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FAEBB10604027F3CBF8BCD0B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0A2D174A8A2B3143C298434C = {
+						DevelopmentTeam = 75YTB67VJZ;
+					};
+					5166A43BD3336C279695AAFF = {
+						DevelopmentTeam = 75YTB67VJZ;
+					};
+					CF0E97BD20FDC751368E231C = {
+						DevelopmentTeam = 75YTB67VJZ;
+					};
+				};
+			};
+			buildConfigurationList = E2D8CE2473175C5BCA696EDD /* Build configuration list for PBXProject "ColorBuddySwift" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+				en,
+				es,
+				fr,
+				it,
+				ja,
+				"pt-BR",
+				ro,
+				"zh-Hans",
+			);
+			mainGroup = 923E90BB2B2A00F53BD6E58C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8B708B0730B6D74200B2A349 /* XCRemoteSwiftPackageReference "SimpleToast" */,
+				8B708B0B30B6D75700B2A349 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EF51A5EBB9116D9B707D8FA6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0A2D174A8A2B3143C298434C /* ColorBuddySwift */,
+				CF0E97BD20FDC751368E231C /* ColorBuddySwiftTests */,
+				5166A43BD3336C279695AAFF /* ColorBuddyWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1D434982FF180CAF8865664A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				575D901C221CED41EE258E23 /* AppShortcuts.xcstrings in Resources */,
+				64F2D76B7AAF4876F5B5ADB7 /* Assets.xcassets in Resources */,
+				35715766D50F33A955C5ED9F /* InfoPlist.xcstrings in Resources */,
+				D9DBC97FBCB1BF78D0ACA2BA /* Localizable.xcstrings in Resources */,
+				CB67DD5B993D00F52DB2FABC /* PrivacyInfo.xcprivacy in Resources */,
+				BB46C62A62251265EBB52BEF /* alien.svg in Resources */,
+				4D461A8817B0604ADF910EE9 /* ambulance.svg in Resources */,
+				972559B6875DC4E7F28EFE2F /* anchor.svg in Resources */,
+				B515E8C05E3215F0E5629A9D /* apple.svg in Resources */,
+				DCF6FA272D44B00A1B73E190 /* avocado.svg in Resources */,
+				9DA15AEAD7FDC77EDE06003A /* backpack.svg in Resources */,
+				C1CCEFC38D4253DFC442D12E /* balloons.svg in Resources */,
+				69AD25D0E1D5EB1556CF491E /* banana.svg in Resources */,
+				6CBAC21E4790E7D2E051EA91 /* bat.svg in Resources */,
+				C15209EBD26BE06C8DB35A2A /* beach.svg in Resources */,
+				77633BA59CF359356FA80BCD /* beachball.svg in Resources */,
+				BBDA8B762070D3E5BD184400 /* bear.svg in Resources */,
+				80BE58C0B5EEA78AF7F6F1F1 /* bee.svg in Resources */,
+				DAAD5FB660900718B9BE394B /* beehive.svg in Resources */,
+				9911C7D9279AB2333C6C698D /* bicycle.svg in Resources */,
+				D2BEBC35532EEB5BB541F628 /* bird.svg in Resources */,
+				B3F634E5B62BEAD991F5DC76 /* birdhouse.svg in Resources */,
+				91C81C7A5D87DD43E0A7C7F2 /* blank.svg in Resources */,
+				37601B7B8D94008FE008D751 /* boat.svg in Resources */,
+				C1C41AA4C1E484A31C74A03E /* boots.svg in Resources */,
+				5621298A5C3547E48DFCBF1D /* bowtie.svg in Resources */,
+				5070B2D57FFDB97ED1C5AE29 /* bubbles.svg in Resources */,
+				A2AC04F1A23389911DF89B6B /* burger.svg in Resources */,
+				BDFDD3F6274C969F22665944 /* bus.svg in Resources */,
+				7F93098EC4DED40292995476 /* butterfly.svg in Resources */,
+				87095CB51D2A57B9CEC58779 /* cactus.svg in Resources */,
+				DE4A44F67C61B0F1B80EF61D /* cake.svg in Resources */,
+				35E5767B8674C47FFEABD41F /* camera.svg in Resources */,
+				C9FAEB51DBBBDBA2B60E327D /* camping.svg in Resources */,
+				9F5EE17F6E21302929365E72 /* candy.svg in Resources */,
+				79E2A158818D989359318503 /* candycorn.svg in Resources */,
+				BF277B40112FDF40EFB58A42 /* canvas.css in Resources */,
+				78E0300A2DC8A1C965D2CFBB /* canvas.js in Resources */,
+				5BBA49C2DED62C96339774BE /* car.svg in Resources */,
+				873F05C58F1784291403F840 /* carrot.svg in Resources */,
+				CED5F960F566EA6BA5EFD326 /* castle.svg in Resources */,
+				07B3A3D95E33B9C1F29C65BC /* cat.svg in Resources */,
+				72AEF404A047D29511873319 /* caterpillar.svg in Resources */,
+				24B6773151E06A23116E9463 /* cheese.svg in Resources */,
+				CA8F6BADDFF138B0C6E15C04 /* cherries.svg in Resources */,
+				4C98CCB9BFAB702C13CFCC7A /* chick.svg in Resources */,
+				6549319E8CE18657D7FE22DB /* christmastree.svg in Resources */,
+				A6CAAB7BBCA4ACF2C17B207C /* city.svg in Resources */,
+				F53571D822D3E920052EC3C0 /* clock.svg in Resources */,
+				503204C261F831881DFC2B39 /* clover.svg in Resources */,
+				F01E8DC32D8C47147E14CC47 /* compass.svg in Resources */,
+				B3230B63E241F662FD9E8A61 /* cookies.svg in Resources */,
+				DE19A329FC6A5CD2BBBEB585 /* cow.svg in Resources */,
+				66447C6109EED0CDB58A7942 /* crab.svg in Resources */,
+				87D0817636F2EF23F41E777C /* crayons.svg in Resources */,
+				EAC8932F6A7E35B5D3E919B6 /* crescent.svg in Resources */,
+				6BF65D9B173084E79F46E9E0 /* crown.svg in Resources */,
+				611C7ABE109E45FDD4C0874D /* cupcake.svg in Resources */,
+				D563F756EA17FDB1FC17D9B1 /* daisy.svg in Resources */,
+				5468FA7D1C7ED7FB1479F890 /* digger.svg in Resources */,
+				32DFF9E8166122B59DB1CA5F /* dinoegg.svg in Resources */,
+				6AB714FA112F807F68DB0390 /* dinosaur.svg in Resources */,
+				9E6FC10CA5753BD7D8D93D48 /* dog.svg in Resources */,
+				612C7E213C7C6BF3CF868955 /* dolphin.svg in Resources */,
+				D2783E154A511D3C0AAFB26C /* donut.svg in Resources */,
+				780C00909E504821D0C0C41A /* dragonfly.svg in Resources */,
+				8D3171A91CDF77FDE07545E5 /* drum.svg in Resources */,
+				ECE0B9F2A5C62BD0260608C0 /* duck.svg in Resources */,
+				3248EA5F456B268E283E305B /* easterbasket.svg in Resources */,
+				D4F065CAABF0249DDA71F7F6 /* eastereggs.svg in Resources */,
+				E1FE3BA047F9E409FA74D624 /* elephant.svg in Resources */,
+				538AD4D8A28B689ADD2485A8 /* envelope.svg in Resources */,
+				5951CA6C802CFE9044B9AE2F /* farm.svg in Resources */,
+				1F277B38BEBB1DF8E9E5F9B8 /* ferriswheel.svg in Resources */,
+				11B3DDAEEA229C94EBB3A619 /* firetruck.svg in Resources */,
+				79810FE833913CDEBBADA90F /* fireworks.svg in Resources */,
+				2232A157703140CF07B20711 /* fish.svg in Resources */,
+				EE6CAF3FD38F4B2C032D9986 /* fishbowl.svg in Resources */,
+				8C5ED348DD4A65295B9A253C /* flag.svg in Resources */,
+				12E664267E03C27FBC501127 /* flower.svg in Resources */,
+				710C0BC8556A42B80C9A5226 /* flowerpot.svg in Resources */,
+				D7A75680C29BF016D7B75D21 /* fox.svg in Resources */,
+				02CCEC81068FC4EC3D26280B /* foxface.svg in Resources */,
+				1EBFA953964289DD74AEA89F /* friedegg.svg in Resources */,
+				E0A2ACA8D9B7E233662E17C2 /* frog.svg in Resources */,
+				40C4A16FE58738708F56506D /* garden.svg in Resources */,
+				AE153925B775069B56239A41 /* ghost.svg in Resources */,
+				B7F6B03AF84535D85A86FC94 /* gift.svg in Resources */,
+				A7B0DC73DA1132518C9E6736 /* gingerbread.svg in Resources */,
+				175E40D203B4D28D7DF70690 /* giraffe.svg in Resources */,
+				6AC7C9FCC39F318EA048F4C8 /* gnome.svg in Resources */,
+				5DA9AE96172191F9FF6942CD /* grapes.svg in Resources */,
+				6E00EF544A6CB812373ACD61 /* guitar.svg in Resources */,
+				70DD5F501B0C810FAB6F967C /* hammer.svg in Resources */,
+				25012F1B478CB296228A9B31 /* heartspattern.svg in Resources */,
+				4177F28F1212B434BDFC24E8 /* hedgehog.svg in Resources */,
+				952CA299C5AC0DA0055A7450 /* helicopter.svg in Resources */,
+				8FDDC13746C90C1E251B1B92 /* hi.svg in Resources */,
+				A9F1868A9E81C22E7365B194 /* honeycomb.svg in Resources */,
+				99F9A5CED0895AD9D6B110AA /* hotairballoon.svg in Resources */,
+				C5647476ABEBED39FAAD5BC6 /* hotchocolate.svg in Resources */,
+				36521E8F22F9E7F78BF1A3BB /* hotdog.svg in Resources */,
+				BE848443953CF5C4EFDA37B2 /* house.svg in Resources */,
+				CA6A532C60890447FC6903D9 /* icecream.svg in Resources */,
+				9FFD15D36EFA7B6C0C90E187 /* icecreamtruck.svg in Resources */,
+				8A74831A4D2E2671E37C20F5 /* icepop.svg in Resources */,
+				FB3336463026EA538A6E1312 /* igloo.svg in Resources */,
+				F48C571DD33F054C2790D113 /* jellyfish.svg in Resources */,
+				85C36BCA697C8D745AED1620 /* key.svg in Resources */,
+				E368A4E7B8DC749398A50482 /* kite.svg in Resources */,
+				D383A22D53C09277C87D42D9 /* koala.svg in Resources */,
+				28AC4DDD672583390334DDC7 /* ladybug.svg in Resources */,
+				19776DCFEDA3B696EA0FD0EB /* leaf.svg in Resources */,
+				8651BC93694BFBD0BFD602A4 /* lemon.svg in Resources */,
+				C9231119B800A39F37AD2F28 /* lighthouse.svg in Resources */,
+				A39696216D7B1E28DA306563 /* lion.svg in Resources */,
+				A6A1AED72B536F8ACA4333E2 /* lollipops.svg in Resources */,
+				17ABA0DFBD679D00538126CB /* lunchbox.svg in Resources */,
+				4943F13F575A7D9146C101F8 /* mailbox.svg in Resources */,
+				7F61A09BC4DAC8BDD1724759 /* mandala.svg in Resources */,
+				68C69A47B93D0158C65B9FEE /* meadow.svg in Resources */,
+				0B44FCD76742597360556732 /* mitten.svg in Resources */,
+				35896F3F9EB3C4B70322E595 /* monkey.svg in Resources */,
+				C683B09D6D092D9467A81036 /* moon.svg in Resources */,
+				A2180B7C0E3A7048D931BBD0 /* motorbike.svg in Resources */,
+				1E645B078BC9DF3B399D1B3B /* mountains.svg in Resources */,
+				2D289CEA000C673E047EA492 /* mouse.svg in Resources */,
+				C8FFD5980F39EC996836F1D1 /* mushroom.svg in Resources */,
+				2295B1D852FBF3281C98F3AD /* night.svg in Resources */,
+				3276C6862A61032CD9692630 /* numbers.svg in Resources */,
+				F08F6DE1F39879BD236F2221 /* octopus.svg in Resources */,
+				A15A4BAB5A1909BAFFFE5F90 /* owl.svg in Resources */,
+				64F5A8174FF0A37C2A574357 /* paintpot.svg in Resources */,
+				A03491C10EBD6450AED1D5F6 /* pancakes.svg in Resources */,
+				C9D93F577DCF393C11FBE83B /* panda.svg in Resources */,
+				D7E60588857016BA3D1DA1CB /* parachute.svg in Resources */,
+				2A1AA0C957174C5F83187B2E /* partyhat.svg in Resources */,
+				B8B4058975BB775002158C18 /* peach.svg in Resources */,
+				F51B9E7AA837FC092A659E6E /* pear.svg in Resources */,
+				6F242257E20850484B98D732 /* pencil.svg in Resources */,
+				2453D55761B01F21783C1F12 /* penguin.svg in Resources */,
+				B0D0A2D1C6D0F08D9E696220 /* piano.svg in Resources */,
+				D82044AA6E3C20835A0CBF9E /* pie.svg in Resources */,
+				DA5C601F94545EDE2FB35712 /* pig.svg in Resources */,
+				D8ABA1A0DD6675B150C51805 /* pineapple.svg in Resources */,
+				BCA23789514350752FEC33A8 /* pizza.svg in Resources */,
+				8E4A232BFD903093BD191007 /* plane.svg in Resources */,
+				09007401AFB54239032322AC /* planets.svg in Resources */,
+				A804B1B98B35B2388656552D /* police.svg in Resources */,
+				B07576936249AD56785858EC /* pumpkin.svg in Resources */,
+				737436B91C5A43B4A6DBC794 /* quilt.svg in Resources */,
+				EBD18ACD343DC7114B7E7751 /* rabbit.svg in Resources */,
+				0F4DC83E6496D3810D6E1AD9 /* rainbow.svg in Resources */,
+				6367C35777A01131AB101609 /* rainyday.svg in Resources */,
+				6B7163EEFF8F5448CA9C9172 /* robot.svg in Resources */,
+				80AC43BFFA5DDB9FD7EAFA1A /* rocket.svg in Resources */,
+				8E0422BDDE38E4B396216340 /* sandcastle.svg in Resources */,
+				8916758752E1728C3E70E10F /* scooter.svg in Resources */,
+				68D24947528EEAC3B5E8C9AE /* sea.svg in Resources */,
+				2245D81960B521F6F1B4E58A /* seahorse.svg in Resources */,
+				48D2DAC912011664DC9EB474 /* shapes.svg in Resources */,
+				2ED3C8DBA5DA3A57B2310107 /* sheep.svg in Resources */,
+				20AD77F2E0B925C9F3C8E073 /* skateboard.svg in Resources */,
+				195D2F7D83D9DCA9ACC6DCBF /* sled.svg in Resources */,
+				34F68EEACE53B68464FBC0DF /* slide.svg in Resources */,
+				6B49432F30F875B15D3A365A /* smoothie.svg in Resources */,
+				E479F45F189E345D068C25F2 /* snail.svg in Resources */,
+				FAA4EF8A507A9D44796DE5F1 /* snake.svg in Resources */,
+				F2063A5A86FAF46302C03D70 /* snow.svg in Resources */,
+				D4A096F3F9A52F938DCF722D /* snowflake.svg in Resources */,
+				CA0C2E5734B1CB0633FADFF6 /* snowman.svg in Resources */,
+				47218948D0E308909DF271F1 /* soccerball.svg in Resources */,
+				C8EDB97EB95AC29CC5686935 /* space.svg in Resources */,
+				FBBB309CAFADE26535CBD9E6 /* spider.svg in Resources */,
+				31FB2459AAF650AAB8A6DF71 /* stainedglass.svg in Resources */,
+				1F28DCECE6EE3D51D7887072 /* starfish.svg in Resources */,
+				EA62721B7E43BB1045011433 /* stocking.svg in Resources */,
+				0594FFF2E2745F2ED6390ED6 /* strawberry.svg in Resources */,
+				CB7388ECA02811391A45A3E1 /* submarine.svg in Resources */,
+				4F3717781DA51DB88F78640C /* sun.svg in Resources */,
+				3D5E9A60880091C27AD301BF /* sundae.svg in Resources */,
+				688C2E049D0AAE0CD76218AA /* sunflower.svg in Resources */,
+				A79472C3BBEEDD60C7B93B13 /* sunglasses.svg in Resources */,
+				79FDB11112253D92DEC6CB19 /* surfboard.svg in Resources */,
+				51F286309108EEA8F8ADEC45 /* taxi.svg in Resources */,
+				8022510C089A634B0BCA5A8F /* teapot.svg in Resources */,
+				20C7BF935CE6FA807FF88024 /* horse.svg in Resources */,
+				6D3E5E39BE4EDDA86F050ED5 /* zebra.svg in Resources */,
+				1AFCB6776B2B362F21CC015A /* hippo.svg in Resources */,
+				B38468F00715C847BA33C92F /* crocodile.svg in Resources */,
+				BEF24D61C26ACCA7C20EBCDA /* parrot.svg in Resources */,
+				E77100B7688F7418FF36BEA7 /* flamingo.svg in Resources */,
+				9EA04EE96FD23EFA84C29050 /* swan.svg in Resources */,
+				D7A401D5280E2C41551A70FA /* acorn.svg in Resources */,
+				7D3854020073BB4E60AEDF50 /* sandwich.svg in Resources */,
+				DADA5FB594BD684BF2CD28B4 /* ship.svg in Resources */,
+				1B3770F9D05FE2B3F63D3D8C /* bulldozer.svg in Resources */,
+				9DC059761BEA982562D3CE85 /* spaceship.svg in Resources */,
+				412124A4A8D4CEBF41B331FB /* santa.svg in Resources */,
+				AC7812B9D2006EA98FDF35CF /* witch.svg in Resources */,
+				908FC51D91F62E1318950B79 /* dreidel.svg in Resources */,
+				F5EF3B0251DA30CEECA5313D /* feather.svg in Resources */,
+				ACC72B60123E7F5CF46FC576 /* waves.svg in Resources */,
+				2FC0ED1B91D5B68110F202D8 /* pottedplant.svg in Resources */,
+				D8825EF8916352FE8F991B26 /* croissant.svg in Resources */,
+				D8F401B50AB85EF7EF880E85 /* plum.svg in Resources */,
+				54DAC5F1F8A54F143645D0B6 /* peas.svg in Resources */,
+				AF14C7AEE233830A8AA88AE6 /* walrus.svg in Resources */,
+				9C900BC092868978D226A4E8 /* triceratops.svg in Resources */,
+				4F1E95E574FA48EE8C64C721 /* squirrel.svg in Resources */,
+				AF292515240841C658CB42B2 /* camel.svg in Resources */,
+				A08F79F0E941CDD10B7B47F5 /* deer.svg in Resources */,
+				69E839537B3DD2E94E7EFE12 /* wolf.svg in Resources */,
+				2D8D0EFF3591F133768A3038 /* llama.svg in Resources */,
+				8E4CA5BA639A2F8987155C61 /* donkey.svg in Resources */,
+				D66311CCB9B7F57FB33560BD /* dragon.svg in Resources */,
+				71C930C1E9F6F00B47E553F4 /* pirate.svg in Resources */,
+				CA05EC0DBB3EB420B302D6C2 /* trumpet.svg in Resources */,
+				91796F50B1ECDC658DA4D5A6 /* book.svg in Resources */,
+				3F9EE059F9E9A78C96F5F417 /* seesaw.svg in Resources */,
+				FA38AB340B5CF1AD8DEA7B13 /* suitcase.svg in Resources */,
+				AC18BA21D848958B2173AC2B /* telescope.svg in Resources */,
+				01EECE59D489258DA8ED7B06 /* tiger.svg in Resources */,
+				76526DE647E5F54F893BF302 /* toothbrush.svg in Resources */,
+				E69C23D3EE29D0727FE61195 /* tractor.svg in Resources */,
+				14C1896FFE2BE2A97E08FAC2 /* trafficcone.svg in Resources */,
+				9C63A2CB1FE75D6EACC76D70 /* trafficlight.svg in Resources */,
+				51F6BA49F0F1785CCD61ADE2 /* train.svg in Resources */,
+				D36BAB1AD0CA61B02B327223 /* treasure.svg in Resources */,
+				8D061329EB2211F6DE04A554 /* tree.svg in Resources */,
+				2431C468BC3F58C231A4ACFB /* trophycup.svg in Resources */,
+				505EE0A9984873D9BDFC084A /* truck.svg in Resources */,
+				813DE082A08B04BE9B7A2989 /* tulip.svg in Resources */,
+				3475B3C596827F3CA53D3325 /* turtle.svg in Resources */,
+				0C1F5F18E48511BFB82481BD /* ufo.svg in Resources */,
+				529DA30119E936C4E4EE3AF1 /* umbrella.svg in Resources */,
+				B6032C00DFA08AD9A5E0D185 /* unicorn.svg in Resources */,
+				FF7F1994E10E6AAEB07F6A4E /* valentine.svg in Resources */,
+				F978C092CE215D15B48CEC69 /* volcano.svg in Resources */,
+				D5ACBA210A0068F293BE696E /* watermelon.svg in Resources */,
+				3EED833D0EF845269A179736 /* whale.svg in Resources */,
+				8A308912C23E0F3999117CAE /* windmill.svg in Resources */,
+				D7C79D79CF562B892721114D /* wizardhat.svg in Resources */,
+				C431A9FAB9D9FF3F18925D74 /* wreath.svg in Resources */,
+				B83199BECDB8795B2C09C1A3 /* xylophone.svg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E200F1F703472A7F226F5F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD99FDB48EE8DC2F2C89D1CC /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AEA772344BB6E8DF300DE1EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98001E15BC4B8E5AE783EAD7 /* ArtworkStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0DBC6E69C6547F0974B1467 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0093F8DCCE06E967ABE42DB /* FridgeDoorWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6987C8BB59E2A956F2FC81F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F84DECF51F42F31FCD7BD908 /* ScanDrawing.swift in Sources */,
+				9F9997B1954176D74AC29276 /* ColorTogether.swift in Sources */,
+				5F59F2D14E6554F41922187C /* FridgeDoor.swift in Sources */,
+				2948E38A41CC7792C03B3986 /* TalkingPictures.swift in Sources */,
+				7F5B10C783E9F50A66707DE4 /* ColorCatcherView.swift in Sources */,
+				3F1B6279A76EA0C62CCB7B61 /* ColorWorldView.swift in Sources */,
+				0CCE0A8989AA5483D35B8AC5 /* PuzzleView.swift in Sources */,
+				96082C57F386A91A7B254D09 /* AppIconPicker.swift in Sources */,
+				F594F9A627A512B76ACA41FC /* AppSettings.swift in Sources */,
+				E2F4D573413331FFD1D6DB29 /* ArtShowView.swift in Sources */,
+				98D0C70C4E6EDEADE6A7EC9D /* ArtworkStore.swift in Sources */,
+				931E9B4EA69B08885A33932A /* BreakTimeView.swift in Sources */,
+				5A1BBC661D3DAC363FE71B1F /* CelebrationView.swift in Sources */,
+				5B0A4C7E1D2F3A4B5C6D7E81 /* SparkleBurst.swift in Sources */,
+				6BE3541D2304C3D509557C4D /* ChoosePicturesView.swift in Sources */,
+				AD62A7E26AF98BA2BFA17FA8 /* ColorBuddySwiftApp.swift in Sources */,
+				8CCDFDA02FF41FDFD4EDAE60 /* ColorMixerView.swift in Sources */,
+				14024E3A8E67D0F811C1C2C8 /* ColoringIntents.swift in Sources */,
+				D53DD5BC8D4C2E9A006110A2 /* ColoringLibraryView.swift in Sources */,
+				D0DBBB38B5BC7A63B58A08F7 /* ColoringMenu.swift in Sources */,
+				BC7115021618A3C23D91A955 /* ColoringModels.swift in Sources */,
+				E40E489415940096FED2FB24 /* ColoringView.swift in Sources */,
+				79C2B29D11865C5771DEC1E8 /* ColoringWeekChart.swift in Sources */,
+				ECB4C3EED7945724A94FAB9C /* DailyColor.swift in Sources */,
+				D8DB607D7E0BCF0350622315 /* GrownUpsView.swift in Sources */,
+				FD3A6644C77CC4D2FD2F99B8 /* LibraryDecorations.swift in Sources */,
+				0D73968169AC15D8ADF10B99 /* LibraryMenu.swift in Sources */,
+				A1B7B391EBE7C474A1705B32 /* NamePage.swift in Sources */,
+				313BADE021FB9D4A8908F448 /* PageGalleryView.swift in Sources */,
+				99FC6C33534638EB152364A0 /* PagePrinter.swift in Sources */,
+				8A53582CFC1CFB6423CF3CFA /* PageSearchView.swift in Sources */,
+				3407C4B06F70A427447F69AF /* PaintPalette.swift in Sources */,
+				2F9E914C7708136B3AC2C1BE /* PictureBook.swift in Sources */,
+				60624962A90440FDBADC6C60 /* PictureFrame.swift in Sources */,
+				A28897B4F24BB5C15741F7CA /* RecentlyDeletedView.swift in Sources */,
+				1CD0311432832B6DAEBBF46C /* RootView.swift in Sources */,
+				B8262A0BCB1F0BC972A879CA /* SVGColoringCanvas.swift in Sources */,
+				B62AC70C5D53B319D65A4BBE /* SVGThumbnailView.swift in Sources */,
+				F07DA49E5D3093AB350040CB /* SharePicturesView.swift in Sources */,
+				20132D5B46FB21B42C18182F /* SoundEffects.swift in Sources */,
+				5A70AF9AABF631AD3BD04B3D /* StickerBook.swift in Sources */,
+				14AFDD7410989A0EB66B4945 /* StickerBookView.swift in Sources */,
+				4FE57147A5A153548CB2E12B /* StickerCertificates.swift in Sources */,
+				BBA102FBD7B1DC8947091DBC /* WhatsNewView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		58639D0846E6F4693880544E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5166A43BD3336C279695AAFF /* ColorBuddyWidgetExtension */;
+			targetProxy = EE15B0AA508D3137B60FC001 /* PBXContainerItemProxy */;
+		};
+		87903D4679206AFA3F0771AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0A2D174A8A2B3143C298434C /* ColorBuddySwift */;
+			targetProxy = A96B2ECB06F387785149F71F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		39575010BDDAAD60C28D6A02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 75YTB67VJZ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.6;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6E50736F4E9C5622F8B46C28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ColorBuddyWidget/ColorBuddyWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ColorBuddyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mo;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alice.turcanu.ColorBuddySwift.Widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7603056182E463033FB41CBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconPink AppIconMint AppIconSunny AppIconSky AppIconNight";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ColorBuddySwift/ColorBuddySwift.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ColorBuddySwift/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alice.turcanu.ColorBuddySwift;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B2AFCEC993C7F30938852A0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 75YTB67VJZ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.6;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D0FF833835EAE01CD6CF147D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ColorBuddyWidget/ColorBuddyWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ColorBuddyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mo;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alice.turcanu.ColorBuddySwift.Widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E45623368852CC2BE7569EFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alice.turcanu.ColorBuddySwiftTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ColorBuddySwift.app/ColorBuddySwift";
+			};
+			name = Debug;
+		};
+		F0B350507C3FEEF1AE43A2A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alice.turcanu.ColorBuddySwiftTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ColorBuddySwift.app/ColorBuddySwift";
+			};
+			name = Release;
+		};
+		F76D80ADC335D7C80C9FF65A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconPink AppIconMint AppIconSunny AppIconSky AppIconNight";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ColorBuddySwift/ColorBuddySwift.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ColorBuddySwift/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alice.turcanu.ColorBuddySwift;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		11FA1CCDDC47FB9F8BEB92E8 /* Build configuration list for PBXNativeTarget "ColorBuddySwift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7603056182E463033FB41CBA /* Debug */,
+				F76D80ADC335D7C80C9FF65A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9442211066E59D1520821A7E /* Build configuration list for PBXNativeTarget "ColorBuddyWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0FF833835EAE01CD6CF147D /* Debug */,
+				6E50736F4E9C5622F8B46C28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C15A366331A31237AA20645B /* Build configuration list for PBXNativeTarget "ColorBuddySwiftTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E45623368852CC2BE7569EFB /* Debug */,
+				F0B350507C3FEEF1AE43A2A1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E2D8CE2473175C5BCA696EDD /* Build configuration list for PBXProject "ColorBuddySwift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2AFCEC993C7F30938852A0E /* Debug */,
+				39575010BDDAAD60C28D6A02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8B708B0730B6D74200B2A349 /* XCRemoteSwiftPackageReference "SimpleToast" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sanzaru/SimpleToast";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.12.0;
+			};
+		};
+		8B708B0B30B6D75700B2A349 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8B708B0830B6D74200B2A349 /* SimpleToast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B708B0730B6D74200B2A349 /* XCRemoteSwiftPackageReference "SimpleToast" */;
+			productName = SimpleToast;
+		};
+		8B708B0C30B6D75700B2A349 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B708B0B30B6D75700B2A349 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = FAEBB10604027F3CBF8BCD0B /* Project object */;
+}

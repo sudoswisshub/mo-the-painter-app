@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M148.0 110.0A48 48 0 1 1 52.0 110.0A48 48 0 1 1 148.0 110.0Z"/>
+<path data-region="road" fill="#ffffff" stroke="none" d="M0 460H600V700H0Z"/>
+<path data-region="sign" fill="#ffffff" stroke="none" d="M285 150H365V185H285Z"/>
+<path data-region="cabin" fill="#ffffff" stroke="none" d="M195 270L250 185H400L455 270Z"/>
+<path data-region="window1" fill="#ffffff" stroke="none" d="M225 262L262 205H300V262Z"/>
+<path data-region="window2" fill="#ffffff" stroke="none" d="M320 205H388L422 262H320Z"/>
+<path data-region="body" fill="#ffffff" stroke="none" d="M110 270H490A20 20 0 0 1 510 290V380H90V290A20 20 0 0 1 110 270Z"/>
+<path data-region="light" fill="#ffffff" stroke="none" d="M495.0 315.0A15 15 0 1 1 465.0 315.0A15 15 0 1 1 495.0 315.0Z"/>
+<path data-region="wheel1" fill="#ffffff" stroke="none" d="M230.0 420.0A40 40 0 1 1 150.0 420.0A40 40 0 1 1 230.0 420.0Z"/>
+<path data-region="hub1" fill="#ffffff" stroke="none" d="M202.0 420.0A12 12 0 1 1 178.0 420.0A12 12 0 1 1 202.0 420.0Z"/>
+<path data-region="wheel2" fill="#ffffff" stroke="none" d="M450.0 420.0A40 40 0 1 1 370.0 420.0A40 40 0 1 1 450.0 420.0Z"/>
+<path data-region="hub2" fill="#ffffff" stroke="none" d="M422.0 420.0A12 12 0 1 1 398.0 420.0A12 12 0 1 1 422.0 420.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M148.0 110.0A48 48 0 1 1 52.0 110.0A48 48 0 1 1 148.0 110.0Z"/>
+<path d="M0 460H600"/>
+<path d="M285 150H365V185H285Z"/>
+<path d="M195 270L250 185H400L455 270Z"/>
+<path d="M225 262L262 205H300V262Z"/>
+<path d="M320 205H388L422 262H320Z"/>
+<path d="M110 270H490A20 20 0 0 1 510 290V380H90V290A20 20 0 0 1 110 270Z"/>
+<path d="M495.0 315.0A15 15 0 1 1 465.0 315.0A15 15 0 1 1 495.0 315.0Z"/>
+<path d="M230.0 420.0A40 40 0 1 1 150.0 420.0A40 40 0 1 1 230.0 420.0Z"/>
+<path d="M202.0 420.0A12 12 0 1 1 178.0 420.0A12 12 0 1 1 202.0 420.0Z"/>
+<path d="M450.0 420.0A40 40 0 1 1 370.0 420.0A40 40 0 1 1 450.0 420.0Z"/>
+<path d="M422.0 420.0A12 12 0 1 1 398.0 420.0A12 12 0 1 1 422.0 420.0Z"/>
+<path d="M90 335H510"/>
+</g>
+</svg>

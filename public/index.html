@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mo the Painter – A coloring app for kids</title>
+<meta name="description" content="Mo the Painter is a calm, joyful coloring app for iPhone and iPad with more than 230 pictures, 11 brushes, stickers and no ads, accounts or tracking.">
+<meta name="theme-color" content="#6F78BE">
+<meta property="og:title" content="Mo the Painter – A coloring app for kids">
+<meta property="og:description" content="More than 230 pictures, 11 brushes, stickers and stamps. No ads, no accounts, no tracking.">
+<meta property="og:image" content="https://sudoswisshub.github.io/mo-the-painter/images/shot-coloring.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<style>
+  :root {
+    --indigo: #6F78BE; --indigo-deep: #4F5799;
+    --orange: #FFAD42; --pink: #FF7AC6; --purple: #9B3BF0;
+    --green: #3DBE63; --sky: #62BFEF; --yellow: #FFD23F;
+    --bg: #FFF8EF; --card: #FFFFFF; --border: #F0E2CF;
+    --text: #2B2240; --muted: #6B6280; --chip: #FFEFD9; --link: #4F5799;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17132A; --card: #221C3B; --border: #342C55;
+      --text: #F3EEFF; --muted: #B3AAC9; --chip: #2D2550; --link: #9FB0FF;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(1200px 500px at 80% -10%, #8F97DB 0%, transparent 60%), var(--indigo);
+    color: #fff; position: relative; overflow: hidden; padding-bottom: 0;
+  }
+  .hero a { color: #fff; }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; }
+  .logo img { width: 36px; height: 36px; border-radius: 9px; }
+  nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  nav ul a {
+    text-decoration: none; font-weight: 700; font-size: 15px; padding: 7px 14px;
+    border-radius: 999px; background: rgba(255,255,255,.14);
+  }
+  nav ul a:hover { background: rgba(255,255,255,.26); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; padding: 28px 0 0; }
+  .eyebrow {
+    display: inline-block; background: var(--orange); color: #3A2400; font-weight: 800; font-size: 14px;
+    padding: 5px 14px; border-radius: 999px; margin: 0 0 16px;
+  }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.01em; }
+  .lead { font-size: clamp(18px, 2.2vw, 21px); color: #EEF0FF; margin: 0 0 26px; max-width: 30em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 34px; }
+  .badge {
+    display: inline-flex; flex-direction: column; background: #fff; color: #2B2240; text-decoration: none;
+    border-radius: 14px; padding: 9px 22px; line-height: 1.2; font-weight: 800;
+  }
+  .badge small { font-size: 12px; font-weight: 600; color: #6B6280; }
+  .badge span { font-size: 19px; }
+  .ghost { font-weight: 700; text-decoration: none; padding: 12px 18px; border-radius: 14px; border: 2px solid rgba(255,255,255,.55); }
+  .ghost:hover { background: rgba(255,255,255,.14); }
+  .hero-shots { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 100%; min-height: 520px; }
+  .hero-shots .phone { position: absolute; bottom: -70px; }
+  .hero-shots .back { transform: translateX(-42%) rotate(-7deg); width: 48%; opacity: .96; }
+  .hero-shots .front { transform: translateX(16%); width: 60%; z-index: 2; }
+  .hero-grid > div:first-child { position: relative; z-index: 3; }
+  .dots { position: absolute; inset: 0; pointer-events: none; }
+  .dots i { position: absolute; border-radius: 50%; opacity: .9; animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+
+  /* Phone frame */
+  .phone {
+    background: #14121F; border-radius: 15% / 7%; padding: 2.6%;
+    box-shadow: 0 30px 60px rgba(20, 15, 60, .45), inset 0 0 0 2px #3a3555;
+  }
+  .phone img { border-radius: 12.5% / 5.8%; width: 100%; height: auto; }
+
+  /* Sections */
+  section { padding: 76px 0; }
+  .center { text-align: center; }
+  h2 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.15; margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 19px; max-width: 36em; margin: 0 auto 40px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 26px 24px; }
+  .card h3 { margin: 14px 0 6px; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; }
+
+  /* Screens */
+  .screens { background: var(--indigo); color: #fff; }
+  .screens .sub { color: #E6E9FF; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 880px; margin: 0 auto; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots figcaption { text-align: center; font-weight: 700; margin-top: 16px; }
+  .shots figure:nth-child(2) { margin-top: 36px; }
+
+  /* More magic */
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 860px; margin: 0 auto; }
+  .chip {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 12px 18px; font-weight: 700; font-size: 16px;
+  }
+  .chip span { font-weight: 500; color: var(--muted); }
+
+  /* Grown-ups */
+  .grownups { background: var(--chip); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks li { padding: 10px 0 10px 40px; position: relative; font-size: 17px; }
+  .checks li::before {
+    content: "✓"; position: absolute; left: 0; top: 11px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--green); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px;
+  }
+  .checks b { display: block; }
+  .checks small { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
+  .pledge { background: var(--card); border: 2px solid var(--green); border-radius: 28px; padding: 30px 28px; }
+  .pledge h3 { margin: 0 0 8px; font-size: 24px; }
+  .pledge p { margin: 0 0 12px; color: var(--muted); }
+  .langs { font-size: 15px; color: var(--muted); }
+
+  footer { background: var(--indigo-deep); color: #E6E9FF; padding: 40px 0; text-align: center; font-size: 15px; }
+  footer a { color: #fff; margin: 0 8px; }
+  footer p { margin: 8px 0; }
+
+  @media (max-width: 820px) {
+    .hero-grid, .two { grid-template-columns: 1fr; }
+    .hero-shots { min-height: 430px; margin-top: 10px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    nav ul li:not(:last-child) { display: none; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    section { padding: 56px 0; }
+    .grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; max-width: 300px; }
+    .shots figure:nth-child(2) { margin-top: 0; }
+    .hero-shots { min-height: 360px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="./"><img src="images/icon.png" alt="" width="36" height="36">Mo the Painter</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#grownups">For grown-ups</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">For iPhone and iPad</p>
+        <h1>Coloring that feels like magic.</h1>
+        <p class="lead">Over 230 pictures to fill, paint and decorate. Calm, colorful and made for little hands, with no ads, no accounts and no tracking.</p>
+        <div class="cta">
+          <span class="badge" aria-label="Coming soon to the App Store"><small>Coming soon to the</small><span>App Store</span></span>
+          <a class="ghost" href="#features">See what's inside</a>
+        </div>
+      </div>
+      <div class="hero-shots">
+        <div class="dots" aria-hidden="true">
+          <i style="width:26px;height:26px;background:var(--yellow);left:6%;top:10%"></i>
+          <i style="width:16px;height:16px;background:var(--pink);right:8%;top:6%;animation-delay:-2s"></i>
+          <i style="width:20px;height:20px;background:var(--sky);left:18%;bottom:30%;animation-delay:-4s"></i>
+          <i style="width:14px;height:14px;background:var(--orange);right:4%;top:44%;animation-delay:-1s"></i>
+        </div>
+        <div class="phone back"><img src="images/shot-library.jpg" alt="The picture library with animals, today's picture and today's color" width="720" height="1565"></div>
+        <div class="phone front"><img src="images/shot-coloring.jpg" alt="A panda coloring page being filled in with orange, green, pink and black" width="720" height="1565"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="features">
+  <div class="wrap">
+    <div class="center">
+      <h2>A big box of crayons, always in your pocket</h2>
+      <p class="sub">Tap a part of the picture to fill it, or draw freely. Every tool is big, friendly and easy for small fingers.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="ico" style="background:#FFE3B8">🎨</div>
+        <h3>Paint every way</h3>
+        <p>Fill, brush and stamp. Eleven brush styles, from crayon, chalk and watercolor to neon, spray and sparkle.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#D8F3E0">🖼️</div>
+        <h3>More than 230 pictures</h3>
+        <p>Animals, vehicles, food, holidays and seasons, plus scenes to draw on, and a page made from your child's own name.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#FFD9EE">✨</div>
+        <h3>Glitter, patterns and mixing</h3>
+        <p>Paint with glitter, stripes, stars and rainbows. Mix colors in the mixing bowl to invent new ones.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#E6D5FB">⭐</div>
+        <h3>Stickers to earn</h3>
+        <p>Finish pictures to collect 34 stickers, unlock new stamps and print a certificate or a sticker sheet.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#D5EEFB">🔤</div>
+        <h3>Letters that talk</h3>
+        <p>ABC and 123 stamps say each letter and number out loud as your child places them.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#FFF0B8">🌈</div>
+        <h3>Magic for little ones</h3>
+        <p>Drag to fill, color by number, and mirror drawing with Kaleidoscope and Snowflake for instant wow.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="screens" aria-labelledby="screens-h">
+  <div class="wrap center">
+    <h2 id="screens-h">Made to be touched</h2>
+    <p class="sub">Large buttons, bright colors and a calm night-sky look in the evening.</p>
+    <div class="shots">
+      <figure>
+        <div class="phone"><img src="images/shot-library.jpg" alt="Library of pictures with a finished panda" width="720" height="1565" loading="lazy"></div>
+        <figcaption>Pick a picture</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="images/shot-palette.jpg" alt="The color picker with glitter and pattern paints" width="720" height="1565" loading="lazy"></div>
+        <figcaption>Choose your paint</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="images/shot-coloring.jpg" alt="Coloring a panda page" width="720" height="1565" loading="lazy"></div>
+        <figcaption>Color it in</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="more-h">
+  <div class="wrap center">
+    <h2 id="more-h">And so much more</h2>
+    <p class="sub">Little surprises that keep every day fresh.</p>
+    <div class="chips">
+      <div class="chip">🌍 Color World <span>finished pictures come alive</span></div>
+      <div class="chip">🎙️ Talking Pictures <span>record a few words</span></div>
+      <div class="chip">📷 Scan My Drawing <span>paper to coloring page</span></div>
+      <div class="chip">🧩 Picture Puzzle <span>4, 9 or 16 pieces</span></div>
+      <div class="chip">🖼 Art Show <span>a slideshow of your art</span></div>
+      <div class="chip">🌤 Color of the Day</div>
+      <div class="chip">📱 Fridge Door widget</div>
+      <div class="chip">👥 Color Together <span>over FaceTime</span></div>
+      <div class="chip">🎯 Color Catcher <span>catch a real color</span></div>
+      <div class="chip">✏️ Apple Pencil</div>
+      <div class="chip">🎵 Eight gentle tunes</div>
+      <div class="chip">♿ VoiceOver</div>
+    </div>
+  </div>
+</section>
+
+<section class="grownups" id="grownups">
+  <div class="wrap two">
+    <div>
+      <h2>Calm for kids. Easy for grown-ups.</h2>
+      <p class="sub" style="margin-left:0">A parent area behind a simple multiplication question keeps everything in your hands.</p>
+      <ul class="checks">
+        <li><b>Daily coloring limit and break reminders</b><small>Pictures are always saved, and a grown-up can keep going.</small></li>
+        <li><b>Choose which pictures to show</b><small>Hide anything your child isn't ready for.</small></li>
+        <li><b>Back up and restore</b><small>Keep drawings, stickers and scanned pages safe when you change devices.</small></li>
+        <li><b>Weekly coloring time and streaks</b><small>See how much your child colors, kept only on the device.</small></li>
+        <li><b>Camera and microphone features are off by default</b><small>Color Catcher, Talking Pictures and Color Together wait for a grown-up.</small></li>
+      </ul>
+    </div>
+    <aside class="pledge">
+      <h3>Our privacy promise</h3>
+      <p><b>Mo the Painter collects no data.</b> Drawings, your child's name and recordings stay on your device.</p>
+      <p>No ads. No accounts. No analytics. No tracking.</p>
+      <p><a href="privacy.html">Read the full privacy policy</a></p>
+      <p class="langs">Speaks English, Spanish, French, German, Italian, Portuguese (Brazil), Romanian, Japanese and Simplified Chinese.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="mailto:alice.turcanu91@gmail.com">Contact</a></p>
+    <p>&copy; 2026 Alice Turcanu. Mo the Painter is made for iPhone and iPad. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>

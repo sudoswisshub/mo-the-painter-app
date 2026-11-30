@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="cloud1" fill="#ffffff" stroke="none" d="M60 130A25 25 0 0 1 52 83A35 35 0 0 1 118 69A30 30 0 0 1 167 101A25 25 0 0 1 157 130Z"/>
+<path data-region="cloud2" fill="#ffffff" stroke="none" d="M445 210A25 25 0 0 1 437 163A35 35 0 0 1 503 149A30 30 0 0 1 552 181A25 25 0 0 1 542 210Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 620H600V700H0Z"/>
+<path data-region="pole" fill="#ffffff" stroke="none" d="M280 440H320V620H280Z"/>
+<path data-region="housing" fill="#ffffff" stroke="none" d="M249 100H351A34 34 0 0 1 385 134V406A34 34 0 0 1 351 440H249A34 34 0 0 1 215 406V134A34 34 0 0 1 249 100Z"/>
+<path data-region="red" fill="#ffffff" stroke="none" d="M340.0 175.0A40 40 0 1 1 260.0 175.0A40 40 0 1 1 340.0 175.0Z"/>
+<path data-region="yellow" fill="#ffffff" stroke="none" d="M340.0 270.0A40 40 0 1 1 260.0 270.0A40 40 0 1 1 340.0 270.0Z"/>
+<path data-region="green" fill="#ffffff" stroke="none" d="M340.0 365.0A40 40 0 1 1 260.0 365.0A40 40 0 1 1 340.0 365.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 130A25 25 0 0 1 52 83A35 35 0 0 1 118 69A30 30 0 0 1 167 101A25 25 0 0 1 157 130Z"/>
+<path d="M445 210A25 25 0 0 1 437 163A35 35 0 0 1 503 149A30 30 0 0 1 552 181A25 25 0 0 1 542 210Z"/>
+<path d="M0 620H600"/>
+<path d="M280 440H320V620H280Z"/>
+<path d="M249 100H351A34 34 0 0 1 385 134V406A34 34 0 0 1 351 440H249A34 34 0 0 1 215 406V134A34 34 0 0 1 249 100Z"/>
+<path d="M340.0 175.0A40 40 0 1 1 260.0 175.0A40 40 0 1 1 340.0 175.0Z"/>
+<path d="M340.0 270.0A40 40 0 1 1 260.0 270.0A40 40 0 1 1 340.0 270.0Z"/>
+<path d="M340.0 365.0A40 40 0 1 1 260.0 365.0A40 40 0 1 1 340.0 365.0Z"/>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="handle" fill="#ffffff" stroke="none" d="M215 340V290C215 215 385 215 385 290V340H358V292C358 250 242 250 242 292V340Z"/>
+<path data-region="lid" fill="#ffffff" stroke="none" d="M110 340H490V410H110Z"/>
+<path data-region="body" fill="#ffffff" stroke="none" d="M110 410H490V560A36 36 0 0 1 454 596H146A36 36 0 0 1 110 560Z"/>
+<path data-region="star" fill="#ffffff" stroke="none" d="M300.0 442.0L315.3 478.9L355.2 482.1L324.8 508.1L334.1 546.9L300.0 526.1L265.9 546.9L275.2 508.1L244.8 482.1L284.7 478.9Z"/>
+<path data-region="latch" fill="#ffffff" stroke="none" d="M270 395H330V425H270Z"/>
+<path data-region="sparkle1" fill="#ffffff" stroke="none" d="M100.0 156.0L108.7 191.3L144.0 200.0L108.7 208.7L100.0 244.0L91.3 208.7L56.0 200.0L91.3 191.3Z"/>
+<path data-region="sparkle2" fill="#ffffff" stroke="none" d="M510.0 142.0L517.5 172.5L548.0 180.0L517.5 187.5L510.0 218.0L502.5 187.5L472.0 180.0L502.5 172.5Z"/>
+<path data-region="sparkle3" fill="#ffffff" stroke="none" d="M300.0 100.0L305.9 124.1L330.0 130.0L305.9 135.9L300.0 160.0L294.1 135.9L270.0 130.0L294.1 124.1Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M215 340V290C215 215 385 215 385 290V340H358V292C358 250 242 250 242 292V340Z"/>
+<path d="M110 340H490V410H110Z"/>
+<path d="M110 410H490V560A36 36 0 0 1 454 596H146A36 36 0 0 1 110 560Z"/>
+<path d="M300.0 442.0L315.3 478.9L355.2 482.1L324.8 508.1L334.1 546.9L300.0 526.1L265.9 546.9L275.2 508.1L244.8 482.1L284.7 478.9Z"/>
+<path d="M270 395H330V425H270Z"/>
+<path d="M100.0 156.0L108.7 191.3L144.0 200.0L108.7 208.7L100.0 244.0L91.3 208.7L56.0 200.0L91.3 191.3Z"/>
+<path d="M510.0 142.0L517.5 172.5L548.0 180.0L517.5 187.5L510.0 218.0L502.5 187.5L472.0 180.0L502.5 172.5Z"/>
+<path d="M300.0 100.0L305.9 124.1L330.0 130.0L305.9 135.9L300.0 160.0L294.1 135.9L270.0 130.0L294.1 124.1Z"/>
+</g>
+</svg>

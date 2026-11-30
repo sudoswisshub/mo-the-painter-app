@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="paint" fill="#ffffff" stroke="none" d="M170 330A130 36 0 1 1 430 330A130 36 0 1 1 170 330Z"/>
+<path data-region="pot" fill="#ffffff" stroke="none" d="M170 330A130 36 0 0 0 430 330V540A130 36 0 0 1 170 540Z"/>
+<path data-region="brushhandle" fill="#ffffff" stroke="none" d="M60.0 640.0L280.0 600.0L284.0 622.0L64.0 662.0Z"/>
+<path data-region="band" fill="#ffffff" stroke="none" d="M280.0 600.0L320.0 593.0L324.0 615.0L284.0 622.0Z"/>
+<path data-region="bristles" fill="#ffffff" stroke="none" d="M320 593C350 585 380 600 395 622C380 640 350 645 324 615Z"/>
+<path data-region="splash1" fill="#ffffff" stroke="none" d="M554.0 450.0A34 34 0 1 1 486.0 450.0A34 34 0 1 1 554.0 450.0Z"/>
+<path data-region="splash2" fill="#ffffff" stroke="none" d="M104.0 470.0A24 24 0 1 1 56.0 470.0A24 24 0 1 1 104.0 470.0Z"/>
+<path data-region="splash3" fill="#ffffff" stroke="none" d="M520.0 560.0A20 20 0 1 1 480.0 560.0A20 20 0 1 1 520.0 560.0Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M170 330A130 36 0 1 1 430 330A130 36 0 1 1 170 330Z"/>
+<path d="M170 330A130 36 0 0 0 430 330V540A130 36 0 0 1 170 540Z"/>
+<path d="M170 330C150 170 450 170 430 330"/>
+<path d="M60.0 640.0L280.0 600.0L284.0 622.0L64.0 662.0Z"/>
+<path d="M280.0 600.0L320.0 593.0L324.0 615.0L284.0 622.0Z"/>
+<path d="M320 593C350 585 380 600 395 622C380 640 350 645 324 615Z"/>
+<path d="M554.0 450.0A34 34 0 1 1 486.0 450.0A34 34 0 1 1 554.0 450.0Z"/>
+<path d="M104.0 470.0A24 24 0 1 1 56.0 470.0A24 24 0 1 1 104.0 470.0Z"/>
+<path d="M520.0 560.0A20 20 0 1 1 480.0 560.0A20 20 0 1 1 520.0 560.0Z"/>
+</g>
+</svg>

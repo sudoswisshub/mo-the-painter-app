@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="crust" fill="#ffffff" stroke="none" d="M100 190Q300 70 500 190L470 250Q300 150 130 250Z"/>
+<path data-region="cheese" fill="#ffffff" stroke="none" d="M130 250Q300 150 470 250L300 630Z"/>
+<path data-region="pepperoni1" fill="#ffffff" stroke="none" d="M282 280A32 32 0 1 1 218 280A32 32 0 1 1 282 280Z"/>
+<path data-region="pepperoni2" fill="#ffffff" stroke="none" d="M390 300A30 30 0 1 1 330 300A30 30 0 1 1 390 300Z"/>
+<path data-region="pepperoni3" fill="#ffffff" stroke="none" d="M334 380A34 34 0 1 1 266 380A34 34 0 1 1 334 380Z"/>
+<path data-region="pepperoni4" fill="#ffffff" stroke="none" d="M356 470A26 26 0 1 1 304 470A26 26 0 1 1 356 470Z"/>
+<path data-region="pepperoni5" fill="#ffffff" stroke="none" d="M310 555A20 20 0 1 1 270 555A20 20 0 1 1 310 555Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M100 190Q300 70 500 190L470 250M100 190L130 250"/>
+<path d="M130 250Q300 150 470 250L300 630Z"/>
+<path d="M282 280A32 32 0 1 1 218 280A32 32 0 1 1 282 280Z"/>
+<path d="M390 300A30 30 0 1 1 330 300A30 30 0 1 1 390 300Z"/>
+<path d="M334 380A34 34 0 1 1 266 380A34 34 0 1 1 334 380Z"/>
+<path d="M356 470A26 26 0 1 1 304 470A26 26 0 1 1 356 470Z"/>
+<path d="M310 555A20 20 0 1 1 270 555A20 20 0 1 1 310 555Z"/>
+<path d="M190 168Q200 180 214 172"/>
+<path d="M290 140Q300 152 314 144"/>
+<path d="M386 168Q396 180 410 172"/>
+</g>
+</svg>

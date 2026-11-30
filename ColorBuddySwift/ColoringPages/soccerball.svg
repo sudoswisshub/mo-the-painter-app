@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M546.0 100.0A46 46 0 1 1 454.0 100.0A46 46 0 1 1 546.0 100.0Z"/>
+<path data-region="grass" fill="#ffffff" stroke="none" d="M0 560H600V700H0Z"/>
+<path data-region="ball" fill="#ffffff" stroke="none" d="M500.0 360.0A200 200 0 1 1 100.0 360.0A200 200 0 1 1 500.0 360.0Z"/>
+<path data-region="center" fill="#ffffff" stroke="none" d="M300.0 302.0L355.2 342.1L334.1 406.9L265.9 406.9L244.8 342.1Z"/>
+<path data-region="patch1" fill="#ffffff" stroke="none" d="M364.7 271.0L350.1 226.3L388.2 198.6L426.2 226.3L411.7 271.0Z"/>
+<path data-region="patch2" fill="#ffffff" stroke="none" d="M404.6 394.0L442.7 366.4L480.7 394.0L466.2 438.7L419.1 438.7Z"/>
+<path data-region="patch3" fill="#ffffff" stroke="none" d="M300.0 470.0L338.0 497.6L323.5 542.4L276.5 542.4L262.0 497.6Z"/>
+<path data-region="patch4" fill="#ffffff" stroke="none" d="M195.4 394.0L180.9 438.7L133.8 438.7L119.3 394.0L157.3 366.4Z"/>
+<path data-region="patch5" fill="#ffffff" stroke="none" d="M235.3 271.0L188.3 271.0L173.8 226.3L211.8 198.6L249.9 226.3Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M546.0 100.0A46 46 0 1 1 454.0 100.0A46 46 0 1 1 546.0 100.0Z"/>
+<path d="M0 560H600"/>
+<path d="M500.0 360.0A200 200 0 1 1 100.0 360.0A200 200 0 1 1 500.0 360.0Z"/>
+<path d="M300.0 302.0L355.2 342.1L334.1 406.9L265.9 406.9L244.8 342.1Z"/>
+<path d="M364.7 271.0L350.1 226.3L388.2 198.6L426.2 226.3L411.7 271.0Z"/>
+<path d="M404.6 394.0L442.7 366.4L480.7 394.0L466.2 438.7L419.1 438.7Z"/>
+<path d="M300.0 470.0L338.0 497.6L323.5 542.4L276.5 542.4L262.0 497.6Z"/>
+<path d="M195.4 394.0L180.9 438.7L133.8 438.7L119.3 394.0L157.3 366.4Z"/>
+<path d="M235.3 271.0L188.3 271.0L173.8 226.3L211.8 198.6L249.9 226.3Z"/>
+<path d="M355.2 342.1L364.7 271.0M334.1 406.9L404.6 394.0M265.9 406.9L300.0 470.0M244.8 342.1L195.4 394.0M300.0 302.0L235.3 271.0"/>
+</g>
+</svg>

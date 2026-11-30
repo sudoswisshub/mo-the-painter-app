@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="loop" fill="#ffffff" stroke="none" fill-rule="evenodd" d="M344.0 140.0A44 44 0 1 1 256.0 140.0A44 44 0 1 1 344.0 140.0ZM324.0 140.0A24 24 0 1 1 276.0 140.0A24 24 0 1 1 324.0 140.0Z"/>
+<path data-region="flap" fill="#ffffff" stroke="none" d="M140 330V250C140 190 200 180 300 180C400 180 460 190 460 250V330Z"/>
+<path data-region="body" fill="#ffffff" stroke="none" d="M140 330H460V560A50 50 0 0 1 410 610H190A50 50 0 0 1 140 560Z"/>
+<path data-region="pocket" fill="#ffffff" stroke="none" d="M215 440H385A30 30 0 0 1 415 470V545A30 30 0 0 1 385 575H215A30 30 0 0 1 185 545V470A30 30 0 0 1 215 440Z"/>
+<path data-region="star" fill="#ffffff" stroke="none" d="M300.0 468.0L311.1 494.7L339.9 497.0L318.0 515.8L324.7 544.0L300.0 528.9L275.3 544.0L282.0 515.8L260.1 497.0L288.9 494.7Z"/>
+<path data-region="buckle" fill="#ffffff" stroke="none" d="M278 310H322A8 8 0 0 1 330 318V342A8 8 0 0 1 322 350H278A8 8 0 0 1 270 342V318A8 8 0 0 1 278 310Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M344.0 140.0A44 44 0 1 1 256.0 140.0A44 44 0 1 1 344.0 140.0ZM324.0 140.0A24 24 0 1 1 276.0 140.0A24 24 0 1 1 324.0 140.0Z"/>
+<path d="M140 330V250C140 190 200 180 300 180C400 180 460 190 460 250V330Z"/>
+<path d="M140 330H460V560A50 50 0 0 1 410 610H190A50 50 0 0 1 140 560Z"/>
+<path d="M215 440H385A30 30 0 0 1 415 470V545A30 30 0 0 1 385 575H215A30 30 0 0 1 185 545V470A30 30 0 0 1 215 440Z"/>
+<path d="M300.0 468.0L311.1 494.7L339.9 497.0L318.0 515.8L324.7 544.0L300.0 528.9L275.3 544.0L282.0 515.8L260.1 497.0L288.9 494.7Z"/>
+<path d="M278 310H322A8 8 0 0 1 330 318V342A8 8 0 0 1 322 350H278A8 8 0 0 1 270 342V318A8 8 0 0 1 278 310Z"/>
+</g>
+</svg>

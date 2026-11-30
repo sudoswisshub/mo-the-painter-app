@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sea" fill="#ffffff" stroke="none" d="M0 615C60 595 120 635 180 615C240 595 300 635 360 615C420 595 480 635 540 615C570 605 590 610 600 615V700H0Z"/>
+<path data-region="tail" fill="#ffffff" stroke="none" d="M138.0 358.5C150 340 160 300 150 250C125 260 120 300 130 330C110 330 90 320 60 300C40 330 90 400 138.0 401.5A185 120 0 0 0 138.0 358.5Z"/>
+<path data-region="flipper" fill="#ffffff" stroke="none" d="M310.8 499.9C330 560 270 570 250 545C245 530 255 515 239.5 488.1A185 120 0 0 0 310.8 499.9Z"/>
+<path data-region="body" fill="#ffffff" stroke="none" d="M505 380A185 120 0 1 1 135 380A185 120 0 1 1 505 380Z"/>
+<path data-region="belly" fill="#ffffff" stroke="none" d="M151.8 430.0Q320 475 488.2 430.0A185 120 0 0 1 151.8 430.0Z"/>
+<path data-region="drop1" fill="#ffffff" stroke="none" d="M440 175C430 195 430 210 440 215C450 210 450 195 440 175Z"/>
+<path data-region="drop2" fill="#ffffff" stroke="none" d="M405 200C397 216 397 228 405 232C413 228 413 216 405 200Z"/>
+<path data-region="drop3" fill="#ffffff" stroke="none" d="M475 200C467 216 467 228 475 232C483 228 483 216 475 200Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 615C60 595 120 635 180 615C240 595 300 635 360 615C420 595 480 635 540 615C570 605 590 610 600 615"/>
+<path d="M138.0 358.5C150 340 160 300 150 250C125 260 120 300 130 330C110 330 90 320 60 300C40 330 90 400 138.0 401.5"/>
+<path d="M310.8 499.9C330 560 270 570 250 545C245 530 255 515 239.5 488.1"/>
+<path d="M505 380A185 120 0 1 1 135 380A185 120 0 1 1 505 380Z"/>
+<path d="M151.8 430.0Q320 475 488.2 430.0"/>
+<path d="M440 175C430 195 430 210 440 215C450 210 450 195 440 175Z"/>
+<path d="M405 200C397 216 397 228 405 232C413 228 413 216 405 200Z"/>
+<path d="M475 200C467 216 467 228 475 232C483 228 483 216 475 200Z"/>
+<path d="M440 262V232M440 245C430 235 418 238 410 245M440 245C450 235 462 238 470 245"/>
+<path d="M455 365Q470 375 485 365"/>
+</g>
+<circle cx="430" cy="335" r="11" fill="#111111"/>
+</svg>

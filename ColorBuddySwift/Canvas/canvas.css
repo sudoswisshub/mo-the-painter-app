@@ -1,0 +1,90 @@
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: white;
+  touch-action: none;
+}
+
+#layers {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+#layers > svg, #layers > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#paint, #live, #outline, #hover {
+  pointer-events: none;
+}
+
+body.snapshotting [data-snapshot-guide],
+body.snapshotting [data-snapshot-guide] *,
+body.snapshotting #hover,
+body.snapshotting #pick {
+  visibility: hidden !important;
+}
+
+#hover.stamp {
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+#hover canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+#hover.stamp canvas {
+  display: block;
+}
+
+#pick {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 5px solid white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+}
+
+#hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 2px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transition: opacity 0.12s;
+  will-change: transform;
+}

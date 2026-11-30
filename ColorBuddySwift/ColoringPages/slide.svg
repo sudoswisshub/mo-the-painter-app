@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="bg" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="sun" fill="#ffffff" stroke="none" d="M552.0 120.0A52 52 0 1 1 448.0 120.0A52 52 0 1 1 552.0 120.0Z"/>
+<path data-region="ground" fill="#ffffff" stroke="none" d="M0 580H600V700H0Z"/>
+<path data-region="step1" fill="#ffffff" stroke="none" d="M60 580V500H120V580Z"/>
+<path data-region="step2" fill="#ffffff" stroke="none" d="M120 580V420H180V580Z"/>
+<path data-region="step3" fill="#ffffff" stroke="none" d="M180 580V340H240V580Z"/>
+<path data-region="platform" fill="#ffffff" stroke="none" d="M240 580V260H360V580Z"/>
+<path data-region="slide" fill="#ffffff" stroke="none" d="M360 260C455 260 520 450 590 580H360Z"/>
+<path data-region="flag" fill="#ffffff" stroke="none" d="M300 260V190L350 215L300 240Z"/>
+<g fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M552.0 120.0A52 52 0 1 1 448.0 120.0A52 52 0 1 1 552.0 120.0Z"/>
+<path d="M0 580H600"/>
+<path d="M60 580V500H120V580Z"/>
+<path d="M120 580V420H180V580Z"/>
+<path d="M180 580V340H240V580Z"/>
+<path d="M240 580V260H360V580Z"/>
+<path d="M360 260C455 260 520 450 590 580H360Z"/>
+<path d="M300 260V190L350 215L300 240Z"/>
+</g>
+</svg>

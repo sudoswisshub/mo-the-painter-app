@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mo the Painter – Support</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta name="description" content="Help and frequently asked questions for Mo the Painter, the coloring app for kids.">
+<style>
+  :root {
+    --bg: #FFF8EF; --card: #FFFFFF; --border: #F0E2CF;
+    --text: #2B2240; --muted: #6B6280; --accent: #E5486F; --accent-2: #2F9CD6;
+    --chip: #FFEFD9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17132A; --card: #221C3B; --border: #342C55;
+      --text: #F3EEFF; --muted: #B3AAC9; --accent: #FF7A9A; --accent-2: #6CC4F2;
+      --chip: #2D2550;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px;
+    padding: 6px 14px; border-radius: 999px; background: var(--chip);
+  }
+  nav a[aria-current="page"] { background: var(--accent); color: #fff; }
+  header { text-align: center; margin-bottom: 28px; }
+  .brand { font-size: 15px; font-weight: 700; color: var(--accent-2); letter-spacing: .02em; margin: 0 0 4px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+  .subtitle { color: var(--muted); margin: 0; font-size: 15px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; }
+  details {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 4px 20px; margin-bottom: 10px;
+  }
+  summary {
+    cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none;
+    display: flex; justify-content: space-between; gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 0 0 16px; }
+  a { color: var(--accent-2); }
+  .contact {
+    background: var(--card); border: 2px solid var(--accent); border-radius: 24px;
+    padding: 28px 20px; text-align: center; margin-top: 36px;
+  }
+  .contact h2 { margin-top: 0; }
+  .contact p { color: var(--muted); margin: 0 0 18px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; font-weight: 700;
+    text-decoration: none; padding: 12px 26px; border-radius: 999px;
+  }
+  .btn:hover { opacity: .9; }
+  .email { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Mo the Painter pages">
+    <a href="./">Home</a>
+    <a href="support.html" aria-current="page">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+
+  <header>
+    <p class="brand">Mo the Painter</p>
+    <h1>How can we help?</h1>
+    <p class="subtitle">Answers for grown-ups about the coloring app for kids</p>
+  </header>
+
+  <h2>Getting started</h2>
+  <details>
+    <summary>Where are the settings for parents?</summary>
+    <p>Tap the gear button at the top of the picture library and answer the multiplication question. The grown-ups area has sounds and music volume, your child's name, a daily coloring limit, weekly coloring time, which pictures to show, backups, app icon colors, and the switches for Color Catcher, Talking Pictures and Color Together.</p>
+  </details>
+  <details>
+    <summary>Is my child's progress saved?</summary>
+    <p>Yes. Every picture is saved automatically on the device, so your child can come back and keep coloring later. A page that has been colored shows each saved drawing plus a New picture card, so the same page can be colored many times.</p>
+  </details>
+  <details>
+    <summary>How do I save a finished picture to Photos?</summary>
+    <p>Tap the checkmark button when a picture is done. The first time, iOS asks for permission to add photos. The app can only add new pictures; it can't see your library.</p>
+  </details>
+  <details>
+    <summary>A drawing was deleted by mistake. Can I get it back?</summary>
+    <p>Yes, for 30 days. In the grown-ups area, open Recently Deleted and restore it.</p>
+  </details>
+  <details>
+    <summary>How do I move drawings to a new iPad or iPhone?</summary>
+    <p>In the grown-ups area, tap Back Up Drawings and save the file to Files or iCloud Drive. On the new device, choose Restore from a Backup. Backups include drawings, stickers, scanned pages and Talking Pictures recordings.</p>
+  </details>
+
+  <h2>Coloring tools</h2>
+  <details>
+    <summary>What brushes and paints are there?</summary>
+    <p>Tap the brush button again to choose a style: marker, crayon, neon, dotted, magic, spray, watercolor, highlighter, chalk, dashed and sparkle, plus the brush size. Open the color picker for glitter, pattern and rainbow paints, the color-mixing bowl, and the rainbow ring for any color you like.</p>
+  </details>
+  <details>
+    <summary>What do stamps, color by number and mirror drawing do?</summary>
+    <p>The stamp tool places shapes, animals, letters and numbers. ABC and 123 stamps say each letter and number aloud. Color by number shows which color goes where. Kaleidoscope and Snowflake mirror whatever your child draws.</p>
+  </details>
+  <details>
+    <summary>Can my child watch how they colored a picture?</summary>
+    <p>Yes. Tap the play button in the top corner of a page to watch it being colored again, step by step. Tap anywhere to skip to the end. The Art Show plays all finished pictures as a slideshow.</p>
+  </details>
+  <details>
+    <summary>Does it work with Apple Pencil?</summary>
+    <p>Yes. Apple Pencil works with the brush, eraser and fill tools, responds to pressure, and ignores a resting palm while drawing. On iPads that support Pencil hover, a ring shows where the brush will paint. Double-tap or squeeze the Pencil to do what your iPad's Apple Pencil setting says, such as switching to the eraser and back.</p>
+  </details>
+
+  <h2>Extras</h2>
+  <details>
+    <summary>What are the Sticker Book and Color World?</summary>
+    <p>Coloring earns stickers, new stamps and printable certificates in the Sticker Book. In My Art, Color World brings finished pictures to life in a little scene where they swim, drive, walk or fly. Tap one to make it jump and say its name.</p>
+  </details>
+  <details>
+    <summary>Can I turn my child's paper drawing into a coloring page?</summary>
+    <p>Yes. In the grown-ups area, choose Scan My Drawing and scan the drawing or pick a photo of it. It is traced on the device into a page with parts to fill and added to My Art. Bold marker lines on white paper, in even light, work best.</p>
+  </details>
+  <details>
+    <summary>How do Color Catcher, Talking Pictures and Color Together work?</summary>
+    <p>All three are off until you turn them on in the grown-ups area. Color Catcher uses the camera to catch a real-world color. Talking Pictures lets your child record up to 15 seconds about a finished picture. Color Together lets everyone on a FaceTime call color the same page with SharePlay. Nothing is recorded or sent anywhere except, for Color Together, the fills shared with the people on the call.</p>
+  </details>
+  <details>
+    <summary>How do I add the Fridge Door widget?</summary>
+    <p>Touch and hold the Home Screen, tap Edit, then Add Widget, and choose Mo. Small, medium and large sizes show the newest finished pictures, a different one each hour. It also works in StandBy on iPhone.</p>
+  </details>
+  <details>
+    <summary>Can I use Siri?</summary>
+    <p>Yes. Try "Color the picture of the day in Mo", "Keep coloring in Mo" or "Start the Art Show in Mo". The shortcuts also appear in Spotlight and the Shortcuts app.</p>
+  </details>
+
+  <h2>Sound, language and privacy</h2>
+  <details>
+    <summary>How do I turn the sounds or music off?</summary>
+    <p>Tap the speaker button at the top of the picture library, or use the sound and music settings in the grown-ups area. The app also stays quiet when the device is set to silent.</p>
+  </details>
+  <details>
+    <summary>Which languages are supported?</summary>
+    <p>English, Spanish, French, German, Italian, Portuguese (Brazil), Romanian, Japanese and Simplified Chinese. The app follows the language set on the device.</p>
+  </details>
+  <details>
+    <summary>Does the app collect any data or show ads?</summary>
+    <p>No. There are no ads, accounts, analytics or tracking, and drawings stay on the device. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+  </details>
+
+  <section class="contact">
+    <h2>Still need help?</h2>
+    <p>Found a problem, have feedback, or want to suggest a picture? We'd love to hear from you.</p>
+    <a class="btn" href="mailto:alice.turcanu91@gmail.com?subject=Mo%20the%20Painter%20Support">Email Support</a>
+    <span class="email">alice.turcanu91@gmail.com</span>
+  </section>
+
+  <footer>&copy; 2026 Alice Turcanu · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+</div>
+</body>
+</html>

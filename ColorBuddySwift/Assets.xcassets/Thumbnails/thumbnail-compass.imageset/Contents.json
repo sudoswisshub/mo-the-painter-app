@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "thumbnail-compass.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

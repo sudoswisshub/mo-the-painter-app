@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<rect x="0" y="0" width="600" height="700" fill="#ffffff"/>
+<path data-region="sky" fill="#ffffff" stroke="none" d="M0 0H600V700H0Z"/>
+<path data-region="cone" fill="#ffffff" stroke="none" d="M210 360L300 660L390 360Z"/>
+<path data-region="scoop1" fill="#ffffff" stroke="none" d="M190 372C165 345 175 305 205 300C260 282 340 282 395 300C425 305 435 345 410 372Z"/>
+<path data-region="scoop2" fill="#ffffff" stroke="none" d="M205 300C185 260 215 205 265 205C285 170 345 175 360 210C400 215 415 270 395 300C340 282 260 282 205 300Z"/>
+<path data-region="cherry" fill="#ffffff" stroke="none" d="M329 150A24 24 0 1 1 281 150A24 24 0 1 1 329 150Z"/>
+<g fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M213.6 372L300 660L386.4 372"/>
+<path d="M228 420L348 500M372 420L252 500M252 500L324 580M348 500L276 580"/>
+<path d="M190 372C165 345 175 305 205 300C260 282 340 282 395 300C425 305 435 345 410 372Z"/>
+<path d="M205 300C185 260 215 205 265 205C285 170 345 175 360 210C400 215 415 270 395 300"/>
+<path d="M329 150A24 24 0 1 1 281 150A24 24 0 1 1 329 150Z"/>
+<path d="M305 126C310 100 325 90 340 82"/>
+</g>
+</svg>
