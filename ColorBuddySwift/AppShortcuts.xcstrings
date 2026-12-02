@@ -4,6 +4,15 @@
     "Color the ${picture} in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "لوّن ${picture} في ${applicationName}",
+              "افتح ${picture} في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "translated",
@@ -40,6 +49,24 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में ${picture} में रंग भरो",
+              "${applicationName} में ${picture} खोलो"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Warnai ${picture} di ${applicationName}",
+              "Buka ${picture} di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -55,6 +82,33 @@
             "values" : [
               "${applicationName}で${picture}をぬる",
               "${applicationName}で${picture}を開く"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 ${picture} 색칠하기",
+              "${applicationName}에서 ${picture} 열기"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kleur ${picture} in ${applicationName}",
+              "Open ${picture} in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pokoloruj ${picture} w ${applicationName}",
+              "Otwórz ${picture} w ${applicationName}"
             ]
           }
         },
@@ -76,6 +130,33 @@
             ]
           }
         },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Раскрась ${picture} в ${applicationName}",
+              "Открой ${picture} в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde ${picture} resmini boya",
+              "${applicationName} içinde ${picture} resmini aç"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tô màu ${picture} trong ${applicationName}",
+              "Mở ${picture} trong ${applicationName}"
+            ]
+          }
+        },
         "zh-Hans" : {
           "stringSet" : {
             "state" : "translated",
@@ -84,12 +165,30 @@
               "在${applicationName}里打开${picture}"
             ]
           }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 裡幫${picture}著色",
+              "在 ${applicationName} 裡開啟${picture}"
+            ]
+          }
         }
       }
     },
     "Color the picture of the day in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "لوّن صورة اليوم في ${applicationName}",
+              "صورة اليوم في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "translated",
@@ -126,6 +225,24 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में आज की तस्वीर रंगो",
+              "${applicationName} में आज की तस्वीर"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Warnai gambar hari ini di ${applicationName}",
+              "Gambar hari ini di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -141,6 +258,33 @@
             "values" : [
               "${applicationName}できょうの絵をぬる",
               "${applicationName}のきょうの絵"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 오늘의 그림 색칠하기",
+              "${applicationName}에서 오늘의 그림 보기"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kleur het plaatje van de dag in ${applicationName}",
+              "Het plaatje van vandaag in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pokoloruj obrazek dnia w ${applicationName}",
+              "Dzisiejszy obrazek w ${applicationName}"
             ]
           }
         },
@@ -162,6 +306,33 @@
             ]
           }
         },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Раскрась картинку дня в ${applicationName}",
+              "Картинка дня в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde günün resmini boya",
+              "${applicationName} içinde bugünün resmi"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tô màu bức tranh của hôm nay trong ${applicationName}",
+              "Tranh của hôm nay trong ${applicationName}"
+            ]
+          }
+        },
         "zh-Hans" : {
           "stringSet" : {
             "state" : "translated",
@@ -170,12 +341,30 @@
               "${applicationName}的今日图画"
             ]
           }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 裡幫今日圖畫著色",
+              "在 ${applicationName} 裡開啟今日圖畫"
+            ]
+          }
         }
       }
     },
     "Keep coloring in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "تابع التلوين في ${applicationName}",
+              "أكمل رسمتي في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "translated",
@@ -212,6 +401,24 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में रंग भरते रहो",
+              "${applicationName} में मेरी ड्रॉइंग आगे बढ़ाओ"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Lanjut mewarnai di ${applicationName}",
+              "Lanjutkan gambarku di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -227,6 +434,33 @@
             "values" : [
               "${applicationName}でぬりえのつづきをする",
               "${applicationName}でわたしの絵のつづきをする"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 계속 색칠하기",
+              "${applicationName}에서 내 그림 이어서 그리기"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kleur verder in ${applicationName}",
+              "Ga verder met mijn tekening in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Koloruj dalej w ${applicationName}",
+              "Kontynuuj mój rysunek w ${applicationName}"
             ]
           }
         },
@@ -248,6 +482,33 @@
             ]
           }
         },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Продолжи раскрашивать в ${applicationName}",
+              "Продолжи мой рисунок в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde boyamaya devam et",
+              "${applicationName} içinde çizimime devam et"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tiếp tục tô màu trong ${applicationName}",
+              "Tiếp tục bức vẽ của tôi trong ${applicationName}"
+            ]
+          }
+        },
         "zh-Hans" : {
           "stringSet" : {
             "state" : "translated",
@@ -256,12 +517,30 @@
               "在${applicationName}中继续我的画"
             ]
           }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 裡繼續著色",
+              "在 ${applicationName} 裡接著畫我的畫"
+            ]
+          }
         }
       }
     },
     "Open my sticker book in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "افتح كتاب ملصقاتي في ${applicationName}",
+              "اعرض ملصقاتي في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "translated",
@@ -298,6 +577,24 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में मेरी स्टिकर बुक खोलो",
+              "${applicationName} में मेरे स्टिकर दिखाओ"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Buka buku stikerku di ${applicationName}",
+              "Tampilkan stikerku di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -313,6 +610,33 @@
             "values" : [
               "${applicationName}でシール帳を開く",
               "${applicationName}でわたしのシールを見せて"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 내 스티커북 열기",
+              "${applicationName}에서 내 스티커 보기"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Open mijn stickerboek in ${applicationName}",
+              "Laat mijn stickers zien in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Otwórz mój album z naklejkami w ${applicationName}",
+              "Pokaż moje naklejki w ${applicationName}"
             ]
           }
         },
@@ -334,6 +658,33 @@
             ]
           }
         },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Открой мой альбом наклеек в ${applicationName}",
+              "Покажи мои наклейки в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde çıkartma kitabımı aç",
+              "${applicationName} içinde çıkartmalarımı göster"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mở sổ hình dán của tôi trong ${applicationName}",
+              "Cho tôi xem hình dán trong ${applicationName}"
+            ]
+          }
+        },
         "zh-Hans" : {
           "stringSet" : {
             "state" : "translated",
@@ -342,12 +693,30 @@
               "在${applicationName}里显示我的贴纸"
             ]
           }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 裡開啟我的貼紙本",
+              "在 ${applicationName} 裡顯示我的貼紙"
+            ]
+          }
         }
       }
     },
     "Start the Art Show in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "ابدأ المعرض الفني في ${applicationName}",
+              "اعرض صوري في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "translated",
@@ -384,6 +753,24 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में आर्ट शो शुरू करो",
+              "${applicationName} में मेरी तस्वीरें दिखाओ"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mulai Pameran Seni di ${applicationName}",
+              "Tampilkan gambarku di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -399,6 +786,33 @@
             "values" : [
               "${applicationName}で作品ショーをはじめる",
               "${applicationName}でわたしの絵を見せて"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 그림 전시회 시작하기",
+              "${applicationName}에서 내 그림 보여 줘"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Start de Kunstshow in ${applicationName}",
+              "Laat mijn plaatjes zien in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zacznij Wystawę w ${applicationName}",
+              "Pokaż moje obrazki w ${applicationName}"
             ]
           }
         },
@@ -420,6 +834,33 @@
             ]
           }
         },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Запусти выставку в ${applicationName}",
+              "Покажи мои картинки в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde Sanat Sergisini başlat",
+              "${applicationName} içinde resimlerimi göster"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Bắt đầu Triển lãm tranh trong ${applicationName}",
+              "Cho tôi xem tranh của tôi trong ${applicationName}"
+            ]
+          }
+        },
         "zh-Hans" : {
           "stringSet" : {
             "state" : "translated",
@@ -428,12 +869,30 @@
               "在${applicationName}里展示我的画"
             ]
           }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 裡開始畫展",
+              "在 ${applicationName} 裡顯示我的圖畫"
+            ]
+          }
         }
       }
     },
     "Surprise me in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "فاجئني في ${applicationName}",
+              "لوّن صورة مفاجأة في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "translated",
@@ -470,6 +929,24 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में मुझे सरप्राइज़ दो",
+              "${applicationName} में कोई सरप्राइज़ तस्वीर रंगो"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kejutkan aku di ${applicationName}",
+              "Warnai gambar kejutan di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -485,6 +962,33 @@
             "values" : [
               "${applicationName}でサプライズ",
               "${applicationName}でサプライズの絵をぬる"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 놀라게 해 줘",
+              "${applicationName}에서 깜짝 그림 색칠하기"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Verras me in ${applicationName}",
+              "Kleur een verrassingsplaatje in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zaskocz mnie w ${applicationName}",
+              "Pokoloruj obrazek-niespodziankę w ${applicationName}"
             ]
           }
         },
@@ -506,12 +1010,48 @@
             ]
           }
         },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Удиви меня в ${applicationName}",
+              "Раскрась картинку-сюрприз в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} içinde beni şaşırt",
+              "${applicationName} içinde sürpriz bir resim boya"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Làm tôi bất ngờ trong ${applicationName}",
+              "Tô màu một bức tranh bất ngờ trong ${applicationName}"
+            ]
+          }
+        },
         "zh-Hans" : {
           "stringSet" : {
             "state" : "translated",
             "values" : [
               "在${applicationName}里给我惊喜",
               "在${applicationName}里给惊喜图画涂色"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 裡給我驚喜",
+              "在 ${applicationName} 裡幫驚喜圖畫著色"
             ]
           }
         }

@@ -29,7 +29,7 @@ final class SoundEffects {
     }
 
     /// Does the audio work off the main thread: activating the audio session can block for a moment,
-    /// and the first sound comes right when a child taps to fill.
+    /// and the first sound comes right when an artist taps to fill.
     private let player = SoundPlayer()
 
     /// C major pentatonic from C5 to E6: whatever order colors come in, the notes sound good together.
@@ -472,7 +472,7 @@ private final class SoundPlayer: @unchecked Sendable {
     }
 }
 
-/// Says a color's name when a child picks it ("Blue!"), in the iPad's own language, to help learn colors.
+/// Says a color's name when an artist picks it ("Blue!"), in the iPad's own language, to help learn colors.
 /// Follows the sound switch, has its own switch for grown-ups, and stays quiet under VoiceOver,
 /// which already reads the name.
 @MainActor

@@ -2,6 +2,7 @@ import Photos
 import SwiftUI
 
 struct ColoringView: View {
+    let drawingID: UUID
     let page: ColoringPage
     let initialArtworkState: String?
     let onArtworkStateChanged: (String) -> Void
@@ -16,7 +17,7 @@ struct ColoringView: View {
     @State private var effect = PaintEffect.plain
     /// The last color picked with "More colors", shown inside its rainbow ring.
     @State private var customColor = Color(red: 0.93, green: 0.42, blue: 0.62)
-    /// The last stamp and brush a child picked are kept, so the next picture starts with them.
+    /// The last stamp and brush an artist picked are kept, so the next picture starts with them.
     @AppStorage("ColorBuddySwift.lastStamp") private var stamp = StampShape.star
     @AppStorage("ColorBuddySwift.lastBrush") private var brushStyle = BrushStyle.marker
     @State private var tool: ColoringTool = .bucket
@@ -57,9 +58,10 @@ struct ColoringView: View {
     @AppStorage(PencilSettings.pencilOnlyKey) private var pencilOnly = false
     @AppStorage(PencilSettings.doubleTapUndoKey) private var pencilDoubleTapUndoes = false
     @AppStorage(ToolbarMetrics.biggerKey) private var biggerButtons = false
-    /// Landscape: paint tools on the left edge, for left-handed children.
+    /// Landscape: paint tools on the left edge, for left-handed artists.
     @AppStorage(ToolbarMetrics.leftHandedKey) private var leftHanded = false
     @AppStorage(MagicColors.enabledKey) private var magicColorsOn = true
+    @AppStorage(SoundEffects.enabledKey) private var soundsOn = false
     @State private var magicCasts = 0
     @State private var showingMixer = false
     @State private var showingCatcher = false
@@ -218,7 +220,7 @@ struct ColoringView: View {
         .background(Evening.backdrop.ignoresSafeArea())
         .background { keyboardOnlyShortcuts }
         .focusedSceneValue(\.coloringMenuActions, menuActions)
-        // Edge swipes stay with the drawing; a child coloring near the bezel shouldn't open Control Center or leave the app.
+        // Edge swipes stay with the drawing; an artist coloring near the bezel shouldn't open Control Center or leave the app.
         .defersSystemGestures(on: .all)
         .statusBarHidden()
         .overlay(alignment: .top) { stickerToastView }
@@ -228,7 +230,7 @@ struct ColoringView: View {
             // A remembered stamp that the sticker book no longer unlocks (after a reset) goes back to the star.
             if !StampShape.available.contains(stamp) { stamp = .star }
             brushSize = rememberedSize(for: tool)
-            // For children who can't read yet: the picture says what it is.
+            // For those who can't read yet: the picture says what it is.
             ColorSpeaker.shared.say(page.title)
         }
         .onDisappear { SoundEffects.shared.setMusicPlaying(false) }
@@ -242,7 +244,7 @@ struct ColoringView: View {
             SoundEffects.shared.setMusicPlaying(phase == .active)
         }
         .onChange(of: showingPalette) { _, isShowing in
-            // A custom color is remembered once the child is done choosing it, not on every move of the picker.
+            // A custom color is remembered once the artist is done choosing it, not on every move of the picker.
             if !isShowing && selectedColor == customColor {
                 rememberRecentColor(customColor)
             }
@@ -272,12 +274,14 @@ struct ColoringView: View {
             } onClose: {
                 showingMixer = false
             }
-            .presentationDetents([.medium, .large])
+            .presentationDetents([.large])
             .presentationBackground(Evening.backdrop)
         }
         // Color Together: what the other device colored, and what this one had before the session began.
         .onChange(of: together.remoteRevision) { applyRemoteFills() }
-        .onAppear { together.noteState(initialArtworkState, page: page) }
+        // A joined session gets its drawing just after this screen opens.
+        .onChange(of: together.drawingID) { applyRemoteFills() }
+        .onAppear { together.opened(drawingID, state: initialArtworkState) }
         .fullScreenCover(isPresented: $showingCatcher) {
             // The catcher already said the color's name.
             ColorCatcherView { color, _ in
@@ -333,16 +337,22 @@ struct ColoringView: View {
                 initialArtworkState: initialArtworkState,
                 onReadyStateChanged: { isReady in
                     canvasReady = isReady
-                    if isReady { applyRemoteFills() }
-                    // A page reload drops any save in progress; let the child try again.
+                    if isReady {
+                        together.canvasLoaded(drawingID)
+                        applyRemoteFills()
+                    }
+                    // A page reload drops any save in progress; let the artist try again.
                     if !isReady {
                         isSaving = false
                     }
                 },
                 onSnapshot: saveSnapshot,
+                onRemoteFillsApplied: { json in together.confirmFills(json, drawing: drawingID) },
                 onArtworkStateChanged: { state in
                     onArtworkStateChanged(state)
-                    together.noteState(state, page: page)
+                    together.noteState(state, drawing: drawingID)
+                    // Anything the canvas never confirmed is offered again.
+                    applyRemoteFills()
                 },
                 onHistoryChanged: { undoAvailable, redoAvailable, artAvailable in
                     canUndo = undoAvailable
@@ -409,9 +419,10 @@ struct ColoringView: View {
                     .tint(.appLavender)
             }
         }
-        // iPad: the picture's name across the top; a tap reads it out for children who can't read yet.
+        // iPad: the picture's name across the top; a tap reads it out for those who can't read yet.
+        // Only shown when sounds are on (they're off on a fresh install).
         .overlay(alignment: .top) {
-            if horizontalSizeClass == .regular && verticalSizeClass == .regular && canvasReady && !isZoomed && !isReplaying {
+            if soundsOn && horizontalSizeClass == .regular && verticalSizeClass == .regular && canvasReady && !isZoomed && !isReplaying {
                 Button {
                     ColorSpeaker.shared.say(page.title, whenAsked: true)
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -710,53 +721,70 @@ struct ColoringView: View {
         ("#0F766E", "Teal"), ("#B91C1C", "Red"), ("rainbow", "Rainbow"),
     ]
 
+    /// Every outline color is always in view: the label, then the icon, make way on a small screen,
+    /// and the colors share whatever width is left.
     private func lineColorRow(size: CGFloat) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: "scribble.variable")
-                .font(.system(size: size * 0.45, weight: .bold))
-                .foregroundStyle(Color.appLavender)
-                .accessibilityHidden(true)
-            Text("Lines")
-                .font(.system(size: size * 0.36, weight: .bold, design: .rounded))
-                .foregroundStyle(Color.appLavender)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-            Spacer(minLength: 4)
-            // More colors than fit on a small screen scroll sideways.
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(Self.lineColors, id: \.hex) { choice in
-                        Button {
-                            commandCounter += 1
-                            command = .lineColor(commandCounter, choice.hex)
-                            ColorSpeaker.shared.say(String(localized: choice.name))
-                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                        } label: {
-                            Circle()
-                                .strokeBorder(
-                                    choice.hex == "rainbow"
-                                        ? AnyShapeStyle(AngularGradient(colors: PaintEffect.rainbowColors + [PaintEffect.rainbowColors[0]], center: .center))
-                                        : AnyShapeStyle(Color(hex: choice.hex) ?? .black),
-                                    lineWidth: size * 0.16
-                                )
-                                .background(Circle().fill(.white))
-                                .frame(width: size * 0.72, height: size * 0.72)
-                                .padding(3)
-                                .overlay(Circle().stroke(lineColor == choice.hex ? Color.appLavender : .clear, lineWidth: 3))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text(String(localized: choice.name)))
-                        .accessibilityAddTraits(lineColor == choice.hex ? .isSelected : [])
-                    }
-                }
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: size * 0.22) {
+                lineColorIcon(size: size)
+                Text("Lines")
+                    .font(.system(size: size * 0.36, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.appLavender)
+                    .lineLimit(1)
+                    .fixedSize()
+                lineColorChoices(size: size)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            HStack(spacing: size * 0.16) {
+                lineColorIcon(size: size)
+                lineColorChoices(size: size)
+            }
+            lineColorChoices(size: size)
         }
-        .padding(.horizontal, size * 0.35)
+        .padding(.leading, size * 0.35)
+        .padding(.trailing, size * 0.2)
         .frame(height: size)
         .background(.white, in: Capsule())
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Lines")
+    }
+
+    private func lineColorIcon(size: CGFloat) -> some View {
+        Image(systemName: "scribble.variable")
+            .font(.system(size: size * 0.45, weight: .bold))
+            .foregroundStyle(Color.appLavender)
+            .accessibilityHidden(true)
+    }
+
+    private func lineColorChoices(size: CGFloat) -> some View {
+        HStack(spacing: 0) {
+            ForEach(Self.lineColors, id: \.hex) { choice in
+                let isSelected = lineColor == choice.hex
+                Button {
+                    commandCounter += 1
+                    command = .lineColor(commandCounter, choice.hex)
+                    ColorSpeaker.shared.say(String(localized: choice.name))
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                } label: {
+                    Circle()
+                        .strokeBorder(
+                            choice.hex == "rainbow"
+                                ? AnyShapeStyle(AngularGradient(colors: PaintEffect.rainbowColors + [PaintEffect.rainbowColors[0]], center: .center))
+                                : AnyShapeStyle(Color(hex: choice.hex) ?? .black),
+                            lineWidth: size * 0.15
+                        )
+                        .padding(size * 0.11)
+                        // The selection ring is drawn inside the color's own space, so nothing can cut it off.
+                        .overlay(Circle().strokeBorder(isSelected ? Color.appLavender : .clear, lineWidth: size * 0.06))
+                        .frame(maxWidth: size * 0.86, maxHeight: size * 0.86)
+                        // An equal share of the row, all of it tappable.
+                        .frame(minWidth: 0, idealWidth: size * 0.86, maxWidth: .infinity, maxHeight: .infinity)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(String(localized: choice.name)))
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
     }
 
     /// Small, medium and large in one tap, for hands not ready for the slider.
@@ -813,6 +841,26 @@ struct ColoringView: View {
         .buttonStyle(.plain)
         .accessibilityLabel("Color by number")
         .accessibilityAddTraits(showNumbers ? .isSelected : [])
+    }
+
+    /// Puts the palette away without choosing anything. (Escape does the same, from `keyboardOnlyShortcuts`.)
+    private func closePaletteButton(size: CGFloat) -> some View {
+        Button {
+            dismissOverlays()
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        } label: {
+            Image(systemName: "xmark")
+                .font(.system(size: size * 0.4, weight: .heavy))
+                .foregroundStyle(Color.appLavender)
+                .frame(width: size, height: size)
+                .background(.white, in: Circle())
+                // Small screens shrink the circle; the finger target stays at least 44 points.
+                .contentShape(Circle().inset(by: min(0, (size - 44) / 2)))
+        }
+        .buttonStyle(.plain)
+        .roundHover()
+        .help("Close")
+        .accessibilityLabel("Close")
     }
 
     /// Opens the mixing bowl: two paints in, a new color out.
@@ -912,7 +960,7 @@ struct ColoringView: View {
             ColorSpeaker.shared.say(name)
         }
         selectedColor = color
-        // Rainbow ignores the color, so picking one means the child wants that color now.
+        // Rainbow ignores the color, so picking one means the artist wants that color now.
         if effect == .rainbow {
             effect = .plain
         }
@@ -1001,7 +1049,7 @@ struct ColoringView: View {
     }
 
     private var isColoringTogether: Bool {
-        together.pageID == page.rawValue
+        together.drawingID == drawingID
     }
 
     private var togetherButton: some View {
@@ -1010,7 +1058,7 @@ struct ColoringView: View {
             if isColoringTogether {
                 together.leave()
             } else {
-                together.start(page)
+                together.start(page, drawing: drawingID)
             }
         } label: {
             Image(systemName: "shareplay")
@@ -1042,7 +1090,7 @@ struct ColoringView: View {
 
     /// Puts fills from the other device on the canvas, once it's ready for them.
     private func applyRemoteFills() {
-        guard canvasReady, let json = together.takePending(for: page) else { return }
+        guard canvasReady, let json = together.pendingFills(for: drawingID) else { return }
         commandCounter += 1
         command = .remoteFills(commandCounter, json)
     }
@@ -1179,8 +1227,12 @@ struct ColoringView: View {
         let effectSize = min(grid.cell * 0.89, (gridWidth - (effectCount - 1) * grid.spacing * 0.6) / effectCount)
 
         return VStack(spacing: grid.spacing) {
-            numbersSwitch(height: min(grid.cell * 0.7, 52))
-                .frame(width: gridWidth)
+            // The close button shares the top row, so it takes no height from the swatches.
+            HStack(spacing: grid.spacing * 0.6) {
+                numbersSwitch(height: min(grid.cell * 0.7, 52))
+                closePaletteButton(size: min(grid.cell * 0.7, 52))
+            }
+            .frame(width: gridWidth)
 
             lineColorRow(size: min(grid.cell * 0.62, 46))
                 .frame(width: gridWidth)
@@ -1240,6 +1292,8 @@ struct ColoringView: View {
                 }
                 surpriseColorButton(size: grid.cell * 0.89)
             }
+            // A lazy grid takes all the width it is offered, which would stretch the panel over the toolbar.
+            .frame(width: gridWidth)
         }
         .padding(grid.padding)
         .background(Color(red: 0.88, green: 0.88, blue: 1.0).opacity(0.82), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
@@ -1310,9 +1364,12 @@ struct ColoringView: View {
                     VStack(spacing: 18) {
                         preview
 
+                        // Rotation doesn't change layout size, so reserve the rotated footprint
+                        // (narrow and tall) or the slider spills over the preview above it.
                         slider
-                            .rotationEffect(.degrees(-90))
                             .frame(width: 150)
+                            .rotationEffect(.degrees(-90))
+                            .frame(width: 44, height: 150)
                     }
                     .frame(width: 86, height: 238)
 
@@ -1857,7 +1914,7 @@ struct ColoringView: View {
 }
 
 /// Confetti and a bouncing star over the page, without a dimmed backdrop or a message to dismiss:
-/// the child can keep coloring right through it.
+/// the artist can keep coloring right through it.
 private struct PageCompleteBurst: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var popped = false

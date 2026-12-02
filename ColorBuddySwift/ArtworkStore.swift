@@ -31,7 +31,7 @@ final class ArtworkStore {
     private static let legacyStorageKey = "ColorBuddySwift.artworkStates.v1"
     private static let emptyState = #"{"fills":{},"strokes":[]}"#
     /// One serial queue so a delete can never be overtaken by an earlier, slower write of the same file.
-    /// User-initiated, not utility: the writes are tiny, and a busy device must not starve a child's drawing
+    /// User-initiated, not utility: the writes are tiny, and a busy device must not starve an artist's drawing
     /// of disk time before the app is closed.
     @ObservationIgnored private let io = DispatchQueue(label: "ColorBuddySwift.artworkStore", qos: .userInitiated)
     /// The last state written per drawing, so unchanged saves don't touch the disk.
@@ -40,7 +40,13 @@ final class ArtworkStore {
     @ObservationIgnored private var deletedIDs: Set<UUID> = []
 
     /// Newest first.
-    private(set) var artworks: [Artwork] = []
+    private(set) var artworks: [Artwork] = [] {
+        didSet { pageIndex = nil }
+    }
+    /// Each page's drawings, newest first, sorted out once per change to `artworks`. The library asks
+    /// about every tile it shows on every redraw, and looking through all the drawings for each
+    /// question made that grow with pages times drawings.
+    @ObservationIgnored private var pageIndex: [String: [Artwork]]?
     /// Colored previews shown in the library and the page gallery, one per drawing.
     private(set) var previews: [UUID: UIImage] = [:]
     /// Deleted drawings, newest deletion first, kept for `trashDays` so a grown-up can bring one back.
@@ -115,15 +121,20 @@ final class ArtworkStore {
     // MARK: Reading
 
     func artworks(for page: ColoringPage) -> [Artwork] {
-        artworks.filter { $0.pageID == page.rawValue }
+        // Reading `artworks` first keeps a view that asks this redrawing when the drawings change.
+        let listed = artworks
+        if let pageIndex { return pageIndex[page.rawValue] ?? [] }
+        let sorted = Dictionary(grouping: listed, by: \.pageID)
+        pageIndex = sorted
+        return sorted[page.rawValue] ?? []
     }
 
     func isStarted(_ page: ColoringPage) -> Bool {
-        artworks.contains { $0.pageID == page.rawValue }
+        !artworks(for: page).isEmpty
     }
 
     func isFinished(_ page: ColoringPage) -> Bool {
-        artworks.contains { $0.pageID == page.rawValue && $0.isFinished }
+        artworks(for: page).contains(where: \.isFinished)
     }
 
     func preview(for artwork: Artwork) -> UIImage? {
@@ -234,13 +245,13 @@ final class ArtworkStore {
         }
     }
 
-    /// A new drawing that starts as a copy of this one, listed first, so a child can try another
+    /// A new drawing that starts as a copy of this one, listed first, so an artist can try another
     /// version without losing the first. The copy has no star until it is saved to Photos itself.
     @discardableResult
-    func duplicate(_ artwork: Artwork) -> Artwork? {
+    func duplicate(_ artwork: Artwork, id: UUID = UUID()) -> Artwork? {
         guard let page = artwork.page, let state = state(for: artwork) else { return nil }
 
-        let copy = Artwork(id: UUID(), pageID: artwork.pageID, updated: Date(), progress: artwork.progress)
+        let copy = Artwork(id: id, pageID: artwork.pageID, updated: Date(), progress: artwork.progress)
         writtenStates[copy.id] = state
         artworks.insert(copy, at: 0)
         let preview = previews[artwork.id]

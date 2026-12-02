@@ -123,7 +123,7 @@ def city():
         body = rect(x, top, width, street_y - top)
         regions.append((f"building{index + 1}", body))
         lines.append((body, True))
-        # Few, big windows: each one is a part small fingers can tap.
+        # Few, big windows: each one is a part a finger can tap.
         cols = max(2, int(width // 55))
         rows = max(2, int((street_y - top - 40) // 75))
         gap_x = width / cols

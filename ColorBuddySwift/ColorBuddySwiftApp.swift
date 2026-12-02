@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct ColorBuddySwiftApp: App {
     init() {
+        if NSClassFromString("XCTestCase") == nil { MoUnlimited.shared.start() }
         // Lets Siri and Spotlight offer "Color the Dinosaur" and the like for every page.
         ColorBuddyShortcuts.updateAppShortcutParameters()
     }

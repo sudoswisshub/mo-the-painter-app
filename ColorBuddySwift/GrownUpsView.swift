@@ -1,9 +1,10 @@
 import Charts
+import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings and links for parents, behind a multiplication question young children can't answer.
-/// Apple's Kids category asks for a gate like this in front of anything that leaves the app.
+/// Settings and links for parents, behind a multiplication question the youngest can't answer.
+/// Apple asks for a gate like this in front of anything that leaves a family app.
 struct GrownUpsView: View {
     let artworkStore: ArtworkStore
 
@@ -145,10 +146,12 @@ private struct ParentAreaView: View {
     @AppStorage(PictureSignature.enabledKey) private var signPictures = true
     @AppStorage(PictureSignature.nameKey) private var artistName = ""
     @AppStorage(PictureFrame.key) private var pictureFrame = PictureFrame.none
-    @AppStorage(WhatsNewView.seenKey) private var whatsNewSeen = ""
+    @State private var unlimited = MoUnlimited.shared
+    @State private var managingSubscription = false
     /// The color filled most across all drawings, worked out when the grown-ups area opens.
     @State private var favoriteColor: (color: Color, name: String?)?
     @AppStorage(PencilSettings.pencilOnlyKey) private var pencilOnly = false
+    @AppStorage(SantaEdition.enabledKey) private var santaEdition = true
     @AppStorage(MagicColors.enabledKey) private var magicColorsOn = true
     @AppStorage(ColorCatcher.enabledKey) private var colorCatcherOn = false
     @AppStorage(VoiceNotes.enabledKey) private var talkingPictures = false
@@ -189,7 +192,7 @@ private struct ParentAreaView: View {
     }
 
     private var coloringPageCount: Int {
-        ColoringPage.allCases.filter { $0 != .blank && $0 != .scanned }.count
+        ColoringPage.allCases.filter { $0 != .blank && $0.isAvailable }.count
     }
 
     /// Plays the newly picked tune for a few seconds, so a grown-up can hear it without opening a page.
@@ -231,22 +234,37 @@ private struct ParentAreaView: View {
 
     var body: some View {
         List {
+            #if DEBUG
+            Section("Debug") {
+                Toggle("Pretend not subscribed", isOn: $unlimited.debugPretendFree)
+                Toggle("Pretend subscribed (Pro)", isOn: $unlimited.debugPretendPro)
+            }
+            #endif
+            Section {
+                if unlimited.isActive {
+                    LabeledContent {
+                        Text("On")
+                    } label: {
+                        Label { Text(verbatim: "Mo Unlimited") } icon: { Image(systemName: "infinity") }
+                    }
+                    Button("Manage Subscription") { managingSubscription = true }
+                } else {
+                    NavigationLink {
+                        PaywallView()
+                    } label: {
+                        Label { Text(verbatim: "Mo Unlimited") } icon: { Image(systemName: "infinity") }
+                    }
+                    LabeledContent("New pictures left this week") {
+                        WeeklyPaintDrops()
+                    }
+                }
+            }
+
             Section {
                 NavigationLink {
-                    WhatsNewView()
+                    FeatureGuideView()
                 } label: {
-                    HStack {
-                        Label("What's New", systemImage: "sparkles")
-                        if whatsNewSeen != WhatsNewView.edition {
-                            Spacer()
-                            Text("New")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
-                                .background(Color.palettePink, in: Capsule())
-                        }
-                    }
+                    Label("What Mo Can Do", systemImage: "sparkles")
                 }
             }
 
@@ -297,7 +315,7 @@ private struct ParentAreaView: View {
 
             Section {
                 Toggle("Add name and date", isOn: $signPictures)
-                TextField("Child's name (optional)", text: $artistName)
+                TextField("Artist's name (optional)", text: $artistName)
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled()
                     .disabled(!signPictures)
@@ -347,13 +365,13 @@ private struct ParentAreaView: View {
             } footer: {
                 Text("Makes the coloring tools bigger and easier for small hands to tap.")
                     + Text(verbatim: " ")
-                    + Text("The magic wand colors every part that's still white, for the youngest artists.")
+                    + Text("The magic wand colors every part that's still white in one tap.")
                     + Text(verbatim: " ")
                     + Text("Shake the device for a surprise color.")
                     + Text(verbatim: " ")
                     + Text("Bold lines make the outlines thicker, easier to see and to color inside.")
                     + Text(verbatim: " ")
-                    + Text("For left-handed children, the paint tools can sit on the left in landscape.")
+                    + Text("For left-handed artists, the paint tools can sit on the left in landscape.")
                     + Text(verbatim: " ")
                     + Text("To use a color again, touch and hold it on the picture.")
                     + Text(verbatim: " ")
@@ -422,7 +440,13 @@ private struct ParentAreaView: View {
             } header: {
                 Text("Pictures")
             } footer: {
-                Text("Hide pictures your child shouldn't see yet, like ones that might be too spooky.")
+                Text("Hide pictures you don't want shown yet, like ones that might be too spooky.")
+            }
+
+            Section {
+                Toggle("Santa Edition", isOn: $santaEdition)
+            } footer: {
+                Text("From December 1 to 26, snow falls in the library and Santa's Calendar has a picture to color each day. The Christmas pictures stay in Holidays all year; hide them in Choose Pictures.")
             }
 
             Section("Paper") {
@@ -459,7 +483,7 @@ private struct ParentAreaView: View {
                     Label("Scan My Drawing", systemImage: "doc.viewfinder")
                 }
             } footer: {
-                Text("Turn your child's drawing on paper into a page to color in the app, with parts to fill. It appears in My Art.")
+                Text("Turn a drawing on paper into a page to color in the app, with parts to fill. It appears in My Art.")
             }
 
             Section("Drawings") {
@@ -551,11 +575,11 @@ private struct ParentAreaView: View {
             } header: {
                 Text("Sticker Book")
             } footer: {
-                Text("Your child earns stickers by finishing pictures with Done. Deleting a drawing doesn't take a sticker away.")
+                Text("Finishing pictures with Done earns stickers. Deleting a drawing doesn't take a sticker away.")
             }
 
             Section("Privacy") {
-                Text("Mo the Painter doesn't collect any data. Drawings stay on this device unless your child taps Done to add one to Photos, or you share one from here.")
+                Text("Mo the Painter doesn't collect any data. Drawings stay on this device unless someone taps Done to add one to Photos, or you share one from here.")
                     .font(.callout)
 
                 if let url = AppInfo.privacyPolicyURL {
@@ -604,6 +628,7 @@ private struct ParentAreaView: View {
         } message: {
             Text(restoreMessage ?? "")
         }
+        .manageSubscriptionsSheet(isPresented: $managingSubscription)
         .sheet(isPresented: $showingScanner) {
             ScanDrawingView(artworkStore: artworkStore) { showingScanner = false }
         }
@@ -626,7 +651,7 @@ private struct ParentAreaView: View {
     }
 }
 
-/// The fill color a child uses most, across every saved drawing. Effects count as their base color,
+/// The fill color an artist uses most, across every saved drawing. Effects count as their base color,
 /// so blue glitter is blue. Only fills are counted; brush strokes vary too much in size to compare.
 enum FavoriteColor {
     @MainActor

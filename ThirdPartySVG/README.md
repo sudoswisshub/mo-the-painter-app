@@ -4,10 +4,11 @@ The app ships cleaned, app-ready SVG coloring pages in `ColorBuddySwift/Coloring
 
 ## Openclipart / Public Domain
 
-Every bundled page except `house`, `balloons`, `gift`, `icecream`, `robot`, `castle`, `snowman`, `mandala`,
+A page is made from an Openclipart drawing only if it is listed in `Tools/ColoringPages/sources.txt` with that
+drawing's address. Every other page is an original drawing made for Mo the Painter: `house`, `balloons`, `gift`, `icecream`, `robot`, `castle`, `snowman`, `mandala`,
 `shapes`, `ladybug`, `hotairballoon`, `turtle`, `penguin`, `pizza`, `kite`, `whale`, `bus`, `cactus`,
-`octopus`, `crown`, `umbrella`, `donut`, `bird`, `bee`, `tractor`, `frog`, `watermelon`, `treasure`, `mountains`, `firetruck`, `pig`, `helicopter`, `drum`, `fox`, `crab`, `lighthouse`, `strawberry`, `hedgehog`, `duck`, `sheep`, `cookies`, `submarine`, `guitar`, `volcano`, `beach`, `cow`, `bicycle`, `chick`, `cake`, `camping`, `unicorn`, `mouse`, `burger`, `panda`, `digger`, `dolphin`, `police`, `tiger`, `planets`, `hotdog`, `flowerpot`, `pancakes`, `snake`, `jellyfish`, `lollipops`, `koala`, `ambulance`, `fishbowl`, `grapes`, `meadow`, `sea`, `space`, `stainedglass`, `quilt`, `pumpkin`, `ghost`, `christmastree`, `gingerbread`, `eastereggs`, `city`, `farm`, `honeycomb` and `heartspattern` is generated from an Openclipart drawing. Those
-eighty-three are original drawings made for Mo the Painter, written directly as SVG. The Draw scenes
+`octopus`, `crown`, `umbrella`, `donut`, `bird`, `bee`, `tractor`, `frog`, `watermelon`, `treasure`, `mountains`, `firetruck`, `pig`, `helicopter`, `drum`, `fox`, `crab`, `lighthouse`, `strawberry`, `hedgehog`, `duck`, `sheep`, `cookies`, `submarine`, `guitar`, `volcano`, `beach`, `cow`, `bicycle`, `chick`, `cake`, `camping`, `unicorn`, `mouse`, `burger`, `panda`, `digger`, `dolphin`, `police`, `tiger`, `planets`, `hotdog`, `flowerpot`, `pancakes`, `snake`, `jellyfish`, `lollipops`, `koala`, `ambulance`, `fishbowl`, `grapes`, `meadow`, `sea`, `space`, `stainedglass`, `quilt`, `pumpkin`, `ghost`, `christmastree`, `gingerbread`, `eastereggs`, `city`, `farm`, `honeycomb` and `heartspattern` were written
+directly as SVG or by a script, and the newer ones each come from a script in `Tools/ColoringPages/`. The Draw scenes
 (`meadow`, `sea`, `space`, `city`, `farm`) come from `Tools/ColoringPages/scenes.py`, and the patterns (`stainedglass`,
 `quilt`, `honeycomb`, `heartspattern`) from `Tools/ColoringPages/patterns.py`, and the Halloween and Easter pages (`pumpkin`, `ghost`, `eastereggs`) from
 `Tools/ColoringPages/halloween.py`, and the winter pages (`christmastree`, `gingerbread`) from
@@ -17,7 +18,7 @@ Openclipart releases all of its clip art
 into the public domain (CC0 1.0), so the drawings can be copied, modified, and used commercially without
 permission or attribution.
 
-The source drawing for each page is listed in `Tools/ColoringPages/sources.txt`. Each page keeps the
+Each Openclipart page keeps the
 original line art on top and adds traced, tappable `data-region` shapes underneath. To regenerate a page:
 
 ```

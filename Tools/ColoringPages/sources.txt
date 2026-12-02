@@ -72,3 +72,18 @@ trumpet https://openclipart.org/detail/213685
 book https://openclipart.org/detail/245564
 seesaw https://openclipart.org/detail/215387
 suitcase https://openclipart.org/detail/215917
+rockinghorse https://openclipart.org/detail/122869
+angel https://openclipart.org/detail/302459
+robin https://openclipart.org/detail/325424
+wavingsanta https://openclipart.org/detail/325507
+santabunny https://openclipart.org/detail/187795
+santapanda https://openclipart.org/detail/187796
+santafriends https://openclipart.org/detail/187799
+ornament https://openclipart.org/detail/325505
+# Through trace.py before convert.py: santabunny, santapanda, santafriends, ornament.
+# ornament: convert.py first (its size is missing), then trace.py with 0.27 (drops the lettering), then convert.py.
+ant https://openclipart.org/detail/214038
+bridge https://openclipart.org/detail/297856
+goat https://openclipart.org/detail/306421
+lightbulb https://openclipart.org/detail/309219
+shoes https://openclipart.org/detail/215041

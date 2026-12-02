@@ -30,13 +30,13 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Mo the Painter uses the camera to catch colors with Color Catcher and to scan your child's drawings. No photos are sent anywhere.</string>
+	<string>Mo the Painter uses the camera to catch colors with Color Catcher and to scan drawings on paper. No photos are sent anywhere.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Talking Pictures lets your child record a few words about their picture. Recordings stay on this device.</string>
+	<string>Talking Pictures lets your family record a few words about a picture. Recordings stay on this device.</string>
 	<key>NSSupportsGroupActivities</key>
 	<true/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Mo the Painter saves your child's finished coloring page to Photos.</string>
+	<string>Mo the Painter saves finished coloring pages to Photos.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

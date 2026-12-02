@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="72.178185mm"
+   height="46.304699mm"
+   viewBox="0 0 72.178185 46.304699"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="chefs-hat.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.8940971"
+     inkscape:cx="20.691265"
+     inkscape:cy="353.42918"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-18.146974,-21.397888)">
+    <path
+       id="path1"
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-opacity:1;paint-order:stroke markers fill"
+       d="M 45.805438,36.451279 A 13.271008,11.796452 16.545252 0 0 30.702869,41.70868 13.271008,11.796452 0 0 0 19.093583,35.628064 13.271008,11.796452 0 0 0 5.822514,47.424718 13.271008,11.796452 0 0 0 18.938362,59.220293 c 0.132055,3.994861 -0.131471,9.290533 -0.717676,16.292505 L 50.447388,84.64712 C 51.84005,79.709248 54.379772,75.218583 57.26858,70.864301 A 13.271008,11.796452 32.568823 0 0 73.303428,67.226717 13.271008,11.796452 32.568823 0 0 68.469493,50.141586 13.271008,11.796452 32.568823 0 0 55.596121,48.93128 13.271008,11.796452 16.545252 0 0 45.805438,36.451279 Z"
+       transform="rotate(-16.545252)" />
+  </g>
+</svg>

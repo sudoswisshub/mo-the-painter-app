@@ -2,9 +2,9 @@ import PhotosUI
 import SwiftUI
 import VisionKit
 
-/// Scan My Drawing: a child's drawing on paper becomes a page to color in the app, with real parts
+/// Scan My Drawing: a drawing on paper becomes a page to color in the app, with real parts
 /// for the paint bucket, magic colors and color by number. A grown-up scans it (or picks a photo);
-/// everything is worked out on the device, and the page is kept with the child's drawings.
+/// everything is worked out on the device, and the page is kept with the artist's drawings.
 enum ScannedPages {
     static var directory: URL {
         ArtworkStore.baseDirectory.appending(path: "ScannedPages", directoryHint: .isDirectory)
@@ -431,6 +431,7 @@ struct ScanDrawingView: View {
     @State private var stage = Stage.choosing
     @State private var showingScanner = false
     @State private var photo: PhotosPickerItem?
+    @State private var showingPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -470,7 +471,7 @@ struct ScanDrawingView: View {
                     chooseSection
                 case .added:
                     Section {
-                        Label("Added to My Art. Your child can color it now.", systemImage: "checkmark.circle.fill")
+                        Label("Added to My Art. It's ready to color.", systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green)
                         Button("Scan another drawing") { stage = .choosing }
                     }
@@ -482,6 +483,18 @@ struct ScanDrawingView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done", action: onClose)
                 }
+            }
+        }
+        // The scanner is in the grown-ups area, so its question has been answered already.
+        .sheet(isPresented: $showingPaywall) {
+            NavigationStack {
+                PaywallView()
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close") { showingPaywall = false }
+                        }
+                    }
             }
         }
         .fullScreenCover(isPresented: $showingScanner) {
@@ -545,12 +558,16 @@ struct ScanDrawingView: View {
     }
 
     private func add(_ result: DrawingTracer.Result) {
+        let id = UUID()
+        guard ColoringAllowance.shared.take(id) else {
+            showingPaywall = true
+            return
+        }
         let scanID = UUID().uuidString
         guard ScannedPages.save(result.svg, as: scanID) else {
             stage = .failed(.unreadable)
             return
         }
-        let id = UUID()
         artworkStore.setState(ScannedPages.emptyState(for: scanID), for: id, page: .scanned)
         artworkStore.setPreview(result.preview, for: id)
         UINotificationFeedbackGenerator().notificationOccurred(.success)

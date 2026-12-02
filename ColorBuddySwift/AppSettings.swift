@@ -42,7 +42,7 @@ enum BreakReminder {
     static let restSeconds: TimeInterval = 10 * 60
 }
 
-/// A footer with the child's name and the date under pictures saved to Photos, set up in the grown-ups area.
+/// A footer with the artist's name and the date under pictures saved to Photos, set up in the grown-ups area.
 enum PictureSignature {
     static let enabledKey = "ColorBuddySwift.signPictures"
     static let nameKey = "ColorBuddySwift.artistName"

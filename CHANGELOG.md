@@ -6,17 +6,21 @@
 
 > Color Buddy is now Mo the Painter, and this is its biggest update yet!
 >
-> • Sticker Book: color to earn 34 stickers, unlock new stamps, and print certificates or a sticker sheet
-> • More ways to paint: watercolor, highlighter, chalk, dashed and sparkle brushes, new paint patterns, over 20 new stamps, a color-mixing bowl, and magic colors for the youngest artists
+> • Sticker Book: color to earn 35 stickers, unlock new stamps, and print certificates or a sticker sheet
+> • More ways to paint: watercolor, highlighter, chalk, dashed and sparkle brushes, new paint patterns, over 20 new stamps, a color-mixing bowl, and one-tap magic colors
 > • Color by number, drag to fill, and Kaleidoscope and Snowflake mirror drawing
 > • ABC and 123 stamps that say each letter and number aloud
-> • Dozens of new pictures: Halloween, winter, Valentine and Easter pages, a windmill, clock, sunflower, seahorse and skateboard, stained glass, quilt, honeycomb, and scenes to draw on, plus a page with your child's own name
+> • Dozens of new pictures: Halloween, winter, Valentine and Easter pages, a windmill, clock, sunflower, seahorse and skateboard, stained glass, quilt, honeycomb, and scenes to draw on, plus a page with your own name
 > • Eight background tunes, a calm night-sky look in the evening, and coloring with VoiceOver
 > • A color of the day, a picture of the day banner, and a New tab
 > • For grown-ups: back up drawings, daily coloring limit, weekly coloring time and streak, choose which pictures to show, picture book PDF, photo frames, app icon colors, music volume, Art Show speed, and Siri shortcuts
 
 ### New in this update
 
+- **Mo Unlimited**: five new pictures a week are free, then coloring (saved pictures too) is locked until Monday; a monthly or yearly subscription (the yearly one with a 3-day trial) removes the limit. A picture counts once it has something on it. Viewing, sharing, printing and backups are never locked, and Santa's Calendar's picture of the day is free once a day. `Tests/ColorBuddySwiftTests/Mo.storekit` is for local testing only.
+- **Version 1.0 (8)**: the app was never in the App Store. What's New became the What Mo Can Do guide.
+
+- **Santa Edition** (December 1 to 26; a grown-up can turn it off): Santa's Calendar opens a picture a day, snow falls in an evergreen library, and Holidays starts with sixteen new pages (Santa Claus, reindeer, elf, workshop, candy cane, jingle bells, cookies for Santa, best friends (Santa and a reindeer), waving Santa, Santa bunny, Santa panda, Christmas bear, Christmas robin, rocking horse, ornament, angel). Adds the Santa's Helper sticker and a Santa app icon.
 - **New name**: the app is now **Mo the Painter** ("Mo" under the icon). Siri answers to both "Mo" and "Mo the Painter". The App Store name, subtitle and screenshots need changing to match in App Store Connect.
 - **Color World**: finished pictures come alive in a scene of their own in My Art. Sea animals and boats swim, vehicles drive, animals walk or hop, flyers drift overhead, and the rest rock on the grass. Tapping one makes it jump, play a note and say its name (or play its Talking Pictures recording).
 - **Scan My Drawing** (grown-ups area): scan a paper drawing or pick a photo of one; it is traced on the device into a page with real parts to fill and added to My Art. Backups carry scanned pages.
@@ -28,7 +32,7 @@
 
 Setup notes: the app and the new widget extension share the App Group `group.com.alice.turcanu.ColorBuddySwift`, and the app has the Group Activities capability; both need enabling for the App ID in the developer account (automatic signing does this). The app now asks for camera and microphone access only when Color Catcher, Scan My Drawing or Talking Pictures is used, so the App Store privacy answers and age-rating notes should mention them (no data is collected).
 
-### For children
+### For artists
 
 **Drawing refinements**
 - Spray texture keeps its speck size through zoom and reopening; fine specks fit the live layer’s clear and copy bounds.
@@ -56,6 +60,7 @@ Setup notes: the app and the new widget extension share the App Group `group.com
 - Letter and number stamps resume their sequence when a drawing is reopened. Start Over resets the sequence, and Undo restores it.
 - Personalized letter stamps keep combined accented characters and emoji together.
 - Replay preserves translucent brush opacity, and undo/redo retain the original fill order.
+- The bucket colors over spots the eraser rubbed out earlier, even with the part's own color; brush paint still stays on top. Drawings saved before this open as they were left.
 - Color pickup recognizes highlighter strokes, stamp tips, gaps in dotted lines, and the magic brush's visible hue.
 - Undo preserves existing stamp edges when removing a nearby brush stroke.
 - Pencil and mouse marks started immediately after zooming are retained while the canvas sharpens.
@@ -78,7 +83,7 @@ Setup notes: the app and the new widget extension share the App Group `group.com
 
 **Stickers and rewards**
 - Art Legend sticker for finishing 50 pictures, Early Bird for finishing one before 9 in the morning, Weekend Fun for finishing one on a Saturday or Sunday, Super Collector for finishing 20 different pictures, Busy Bee for finishing 3 in one day, Color Mixer for painting with 5 mixed colors, Stamp Fan for trying 10 different stamps, Brush Explorer for trying 6 different brushes, Mirror Master for trying all three mirror styles, Magic Maker for using the magic wand 3 times, Close Look for zooming in on a picture 3 times, Hundred Club for finishing 100 pictures, Pattern Pro for trying 8 different paint patterns, and Heart Collector for adding 5 pictures to Favorites.
-- Sticker Book with 34 stickers, earned by finishing pictures (Done) and by coloring in other ways. Stickers stay even if drawings are deleted.
+- Sticker Book with 35 stickers, earned by finishing pictures (Done) and by coloring in other ways. Stickers stay even if drawings are deleted.
 - Stickers earned while coloring (mixing, stamps, brushes, mirror, magic, zoom) pop up at the top of the screen with a chime.
 - New stickers appear on the "Great job!" card and in a library banner; the sticker book marks them "New!" and shows the date each was earned.
 - Some stickers unlock stamps: Music Note, Fish, Gem, Crown, Sun, Snowflake, Flame (Week Star), Trophy (Art Legend), Bird (Early Bird), Game Controller (Weekend Fun), Puzzle Piece (Super Collector), Magic Wand (Magic Maker), Magnifying Glass (Close Look), Paint Palette (Brush Explorer), Hexagon (Mirror Master), Seal (Stamp Fan), Medal (Hundred Club) and Love Letter (Heart Collector).
@@ -96,19 +101,19 @@ Setup notes: the app and the new widget extension share the App Group `group.com
 - Magic colors wand: fills every part still white, one undo takes it back.
 - Drag to fill: drag the paint bucket across the picture (finger, Apple Pencil or pointer).
 - Light haptic taps when filling and stamping (iPhone).
-- The last brush, stamp and brush size a child picked are remembered for the next picture.
+- The last brush, stamp and brush size picked are remembered for the next picture.
 - Color by number: palette switch shows numbers in each part; numbers vanish when colored right.
 - Mirror now steps through Mirror → Kaleidoscope (four corners) → Snowflake (six around the middle).
 - Twenty-one new starter stamps: Ladybug, Balloon, Umbrella, House, Tree, Teddy Bear, Gift, Paper Plane, Raindrop, Bell, Birthday Cake, Sailboat, Airplane, Car, Light Bulb, Key, Cup, Rainbow, Rain Cloud, Cat and Dog.
-- ABC stamp (spells the child's name, or the alphabet) and 123 stamp (counts 1–10), both read aloud.
+- ABC stamp (spells the artist's name, or the alphabet) and 123 stamp (counts 1–10), both read aloud.
 - Shake the device for a surprise color.
 - Picking a brush or stamp says its name; pictures and stickers say their names.
 
 **Pictures**
 - New pages: Pumpkin, Ghost, Christmas Tree, Gingerbread, Easter Eggs, Stained Glass, Patchwork Quilt, Honeycomb, Hearts, Windmill, Clock, Traffic Light, Ice Pop, Sunflower, Snowflake, Caterpillar, Rainy Day, Pencil, Skateboard, Birdhouse, Taxi, Mailbox, Xylophone, Starfish, Traffic Cone, Fried Egg, Spider, Autumn Leaf, Smoothie, Cherry Pie, Sandcastle, Crayon Box, Motorbike, Igloo, Flag, Paint Pot, Dragonfly, Telescope, Hot Chocolate, Valentine Card, Easter Basket, Seahorse, Mitten, Rain Boots, Beach Ball, Anchor, Dino Egg, Piano, Pineapple, Playground Slide, Candy, Bubbles, Daisy, Ice Cream Truck, Beehive, Lemon, Tulips, Camera, Party Hat, Cheese, Compass, Hammer, Wizard Hat, Alien, Avocado, Ferris Wheel, Lunchbox, Backpack, Soccer Ball, Teapot, Parachute, Sleepy Moon, Gnome, Ice Cream Sundae, Monkey, Sunglasses, Fox Face, Toothbrush, Trophy Cup, Surfboard, Sled, Bat, Candy Corn, Christmas Stocking, Flower Wreath, Fireworks, Numbers 1 2 3, Hi!, Bow Tie, Envelope, Key.
-- 35 more pages, from Openclipart (CC0, listed in `Tools/ColoringPages/sources.txt`): Horse, Zebra, Hippo, Crocodile, Parrot, Flamingo, Swan, Acorn, Sandwich, Cruise Ship, Bulldozer, Space Shuttle, Santa's Sleigh, Witch, Dreidel, Feather, Ocean Waves, Houseplant, Croissants, Plums, Peas, Walrus, Triceratops, Squirrel, Camel, Deer, Wolf, Llama, Donkey, Dragon, Pirate, Trumpet, Book, Seesaw, Suitcase.
+- 40 more pages, from Openclipart (CC0, listed in `Tools/ColoringPages/sources.txt`): Horse, Zebra, Hippo, Crocodile, Parrot, Flamingo, Swan, Acorn, Sandwich, Cruise Ship, Bulldozer, Space Shuttle, Santa's Sleigh, Witch, Dreidel, Feather, Ocean Waves, Houseplant, Croissants, Plums, Peas, Walrus, Triceratops, Squirrel, Camel, Deer, Wolf, Llama, Donkey, Dragon, Pirate, Trumpet, Book, Seesaw, Suitcase, Ant, Bridge, Goat, Light Bulb, Shoes.
 - Draw scenes: Meadow, Under the Sea, Outer Space, City, Farm, Garden, Night Sky.
-- My Name: a page made from the child's name in big letters.
+- My Name: a page made from the artist's name in big letters.
 - Holidays tab (opens first in the weeks before Halloween, Christmas, Valentine's Day and Easter, and on New Year's Day); New tab for pictures not tried yet.
 - Find a picture by name (⌘F).
 - Today's Picture banner and a color of the day (with the Color Hunter sticker). On Halloween, Christmas Day, Easter Sunday, Valentine's Day and New Year's Day, today's picture is the holiday's own page.
@@ -118,19 +123,20 @@ Setup notes: the app and the new widget extension share the App Group `group.com
 - Two new background tunes: Bouncy and Music Box.
 - Five more tunes: Lullaby (slow and rocking, for winding down), Sunny Day (bright and skipping), Rainy Day (soft notes falling like drops), Merry-Go-Round (a lilting waltz) and Birthday (the traditional birthday song).
 - Evening look: from 7 pm to 6 am the app turns a night-sky blue, with a moon and twinkling stars in the library.
-- Sticker book and Art Show use the child's name ("Maya's Sticker Book", "Maya's Art Show").
+- Sticker book and Art Show use the artist's name ("Maya's Sticker Book", "Maya's Art Show").
 - VoiceOver: each part of a picture is a labelled button ("Part 3, Blue"); double-tap fills it.
 
 ### For grown-ups
 
+- An animated welcome on first launch: a coloring page draws itself and a flying brush paints it (a still picture with Reduce Motion). Then a grown-up taps Agree and Continue, with the Privacy Policy and Terms of Use linked above it, before anything else opens. It covers every window until accepted, and asks again if `LegalConsent.version` is raised after the documents change. Existing users see it once after updating.
 - Privacy Policy, Terms of Use and Questions and Answers links in the grown-ups area, to the pages on the web.
 - Sounds now start off, and the speaker button is gone from the picture library; a grown-up turns sounds and music on under Play sounds and Background music in this area.
 - Open-Source Licenses page at the bottom of the grown-ups area (Lottie and SimpleToast, Apache License 2.0).
 - What's New page.
 - Daily coloring limit ("All done for today!"), alongside the break reminder.
-- Shorter choices for little ones: a 10 or 20 minute break reminder and a 15 minute daily limit.
+- Shorter choices: a 10 or 20 minute break reminder and a 15 minute daily limit.
 - Weekly coloring-time chart, days in a row, and favorite color.
-- Choose Pictures: hide pages a child isn't ready for, one by one or a whole group at a time.
+- Choose Pictures: hide pages your family isn't ready for, one by one or a whole group at a time.
 - Picture Book: every drawing in one PDF to print or share.
 - Back up drawings and stickers to one file, and restore them on another device (restoring only adds).
 - Recently Deleted: deleted drawings are kept for 30 days and can be brought back.
@@ -140,7 +146,7 @@ Setup notes: the app and the new widget extension share the App Group `group.com
 - Music volume (Quiet, Normal, Loud) for the background tune.
 - Lullaby in the evening: a switch that plays the Lullaby tune from 7 pm to 6 am, whatever tune is picked.
 - Art Show speed (Fast, Normal, Slow): how long each drawing stays on screen.
-- Paint tools on the left (for left-handed children), bold lines (thicker outlines), magic colors and haptics switches.
+- Paint tools on the left (for left-handed artists), bold lines (thicker outlines), magic colors and haptics switches.
 - Siri and Shortcuts: today's picture, a surprise picture, a picture by name, keep coloring the last drawing, the sticker book, the Art Show.
 
 ### Notes for the release

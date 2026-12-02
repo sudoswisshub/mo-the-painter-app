@@ -1,6 +1,6 @@
 # Mo the Painter
 
-A calm, joyful coloring app for kids on iPhone and iPad, written in SwiftUI. More than 230 pictures, 11 brushes, stickers and stamps, and no ads, accounts or tracking. Everything stays on the device.
+A calm, joyful coloring app for the whole family on iPhone and iPad, written in SwiftUI. More than 230 pictures, 11 brushes, stickers and stamps, and no ads, accounts or tracking. Everything stays on the device.
 
 Website: https://sudoswisshub.github.io/mo-the-painter/
 

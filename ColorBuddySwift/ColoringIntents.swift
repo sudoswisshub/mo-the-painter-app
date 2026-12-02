@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 /// Pages asked for from outside the app (Siri, Shortcuts, Spotlight), waiting for a window to open them.
-/// A window that is showing a drawing leaves the request for when the child is back in the library,
+/// A window that is showing a drawing leaves the request for when the artist is back in the library,
 /// so a voice request never pulls a picture away mid-stroke.
 @MainActor
 @Observable
@@ -36,7 +36,7 @@ extension ColoringPage {
     @MainActor
     static func surprisePick(in store: ArtworkStore) -> ColoringPage? {
         let hidden = HiddenPages.current
-        let pages = allCases.filter { !$0.isForDrawing && !hidden.contains($0) }
+        let pages = allCases.filter { !$0.isForDrawing && $0.isAvailable && !hidden.contains($0) }
         let fresh = pages.filter { !store.isStarted($0) }
         let today = pageOfTheDay()
         if fresh.contains(today) { return today }
@@ -126,7 +126,7 @@ struct ColorPageOfTheDayIntent: AppIntent {
 
 struct ColorSurprisePictureIntent: AppIntent {
     static var title: LocalizedStringResource = "Color a Surprise Picture"
-    static var description = IntentDescription("Opens a picture your child hasn't colored yet.")
+    static var description = IntentDescription("Opens a picture that hasn't been colored yet.")
     static var openAppWhenRun = true
 
     @MainActor
@@ -140,7 +140,7 @@ struct ColorSurprisePictureIntent: AppIntent {
 
 struct OpenStickerBookIntent: AppIntent {
     static var title: LocalizedStringResource = "Open the Sticker Book"
-    static var description = IntentDescription("Shows the stickers your child has earned in Mo the Painter.")
+    static var description = IntentDescription("Shows the stickers earned in Mo the Painter.")
     static var openAppWhenRun = true
 
     @MainActor
@@ -152,7 +152,7 @@ struct OpenStickerBookIntent: AppIntent {
 
 struct KeepColoringIntent: AppIntent {
     static var title: LocalizedStringResource = "Keep Coloring"
-    static var description = IntentDescription("Goes back to the drawing your child was coloring in Mo the Painter.")
+    static var description = IntentDescription("Goes back to the last drawing you were coloring in Mo the Painter.")
     static var openAppWhenRun = true
 
     @MainActor
@@ -164,7 +164,7 @@ struct KeepColoringIntent: AppIntent {
 
 struct StartArtShowIntent: AppIntent {
     static var title: LocalizedStringResource = "Start the Art Show"
-    static var description = IntentDescription("Plays a slideshow of your child's drawings in Mo the Painter.")
+    static var description = IntentDescription("Plays a slideshow of your family's drawings in Mo the Painter.")
     static var openAppWhenRun = true
 
     @MainActor

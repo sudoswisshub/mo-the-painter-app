@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-/// Fridge Door: the child's newest finished pictures, stuck to the Home Screen like a fridge door.
+/// Fridge Door: the artist's newest finished pictures, stuck to the Home Screen like a fridge door.
 /// A different one comes to the front every hour. In StandBy it makes a bedside picture frame.
 @main
 struct ColorBuddyWidgets: WidgetBundle {
@@ -17,7 +17,7 @@ struct FridgeDoorWidget: Widget {
                 .containerBackground(for: .widget) { FridgeDoorView.door }
         }
         .configurationDisplayName("Fridge Door")
-        .description("Your child's newest pictures, stuck on the fridge.")
+        .description("Your family's newest pictures, stuck on the fridge.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()
     }
@@ -164,7 +164,7 @@ struct FridgeDoorView: View {
 }
 
 private extension Image {
-    /// Tinted Home Screens (iOS 18 and later) would wash a child's drawing out; keep its colors.
+    /// Tinted Home Screens (iOS 18 and later) would wash an artist's drawing out; keep its colors.
     @ViewBuilder
     func fullColorWhenTinted() -> some View {
         if #available(iOS 18.0, *) {

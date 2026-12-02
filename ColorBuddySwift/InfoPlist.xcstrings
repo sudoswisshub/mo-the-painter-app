@@ -33,58 +33,118 @@
     "NSCameraUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Mo the Painter الكاميرا لالتقاط الألوان بأداة ملتقط الألوان ولمسح الرسومات الورقية ضوئيًا. لا تُرسل أي صور إلى أي مكان."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter nutzt die Kamera, um mit dem Farbenfänger Farben zu fangen und die Zeichnungen deines Kindes zu scannen. Es werden keine Fotos gesendet."
+            "value" : "Mo the Painter nutzt die Kamera, um mit dem Farbenfänger Farben zu fangen und Zeichnungen auf Papier zu scannen. Es werden keine Fotos irgendwohin gesendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter uses the camera to catch colors with Color Catcher and to scan your child's drawings. No photos are sent anywhere."
+            "value" : "Mo the Painter uses the camera to catch colors with Color Catcher and to scan drawings on paper. No photos are sent anywhere."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter usa la cámara para atrapar colores con el Cazacolores y para escanear los dibujos de tu hijo. No se envía ninguna foto."
+            "value" : "Mo the Painter usa la cámara para atrapar colores con el Atrapacolores y para escanear dibujos en papel. No se envía ninguna foto a ningún sitio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter utilise l’appareil photo pour attraper des couleurs avec l’Attrape-couleurs et pour scanner les dessins de votre enfant. Aucune photo n’est envoyée."
+            "value" : "Mo the Painter utilise l’appareil photo pour attraper des couleurs avec l’Attrape-couleurs et pour scanner des dessins sur papier. Aucune photo n’est envoyée nulle part."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter कैमरे का इस्तेमाल कलर कैचर से रंग पकड़ने और काग़ज़ वाली ड्रॉइंग स्कैन करने के लिए करता है। कोई फ़ोटो कहीं नहीं भेजी जाती।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter memakai kamera untuk menangkap warna dengan Penangkap Warna dan memindai gambar di kertas. Tidak ada foto yang dikirim ke mana pun."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter usa la fotocamera per catturare i colori con l’Acchiappacolori e per scansionare i disegni di tuo figlio. Nessuna foto viene inviata."
+            "value" : "Mo the Painter usa la fotocamera per catturare i colori con Acchiappacolori e per scansionare i disegni su carta. Nessuna foto viene inviata da nessuna parte."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painterは、カラーキャッチャーで色をつかまえたり、お子さまの絵をスキャンしたりするためにカメラを使います。写真がどこかに送られることはありません。"
+            "value" : "Mo the Painterは、カラーキャッチャーで色をつかまえるときと、紙にかいた絵をスキャンするときにカメラを使います。写真はどこにも送信されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter는 색깔 잡기로 색을 잡고 종이에 그린 그림을 스캔할 때 카메라를 사용합니다. 사진은 어디에도 전송되지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter gebruikt de camera om met de Kleurenvanger kleuren te vangen en om tekeningen op papier te scannen. Er worden nergens foto's naartoe gestuurd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter używa aparatu, aby łapać kolory Łapaczem kolorów i skanować rysunki na papierze. Zdjęcia nie są nigdzie wysyłane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Mo the Painter usa a câmera para pegar cores com o Pega-Cores e para escanear os desenhos do seu filho. Nenhuma foto é enviada."
+            "value" : "O Mo the Painter usa a câmera para capturar cores com o Pega-cores e para escanear desenhos em papel. Nenhuma foto é enviada para lugar algum."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter folosește camera pentru a prinde culori cu Prinde-culori și pentru a scana desenele copilului. Nicio fotografie nu este trimisă."
+            "value" : "Mo the Painter folosește camera pentru a prinde culori cu Prinde culoarea și pentru a scana desene pe hârtie. Nicio fotografie nu este trimisă nicăieri."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter использует камеру, чтобы ловить цвета «Ловцом цвета» и сканировать рисунки на бумаге. Фотографии никуда не отправляются."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter kamerayı Renk Yakalayıcı ile renk yakalamak ve kâğıttaki çizimleri taramak için kullanır. Hiçbir fotoğraf hiçbir yere gönderilmez."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter dùng camera để bắt màu bằng Máy bắt màu và để quét các bức vẽ trên giấy. Không có ảnh nào được gửi đi đâu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter 使用相机通过“颜色捕手”捕捉颜色，以及扫描孩子的画。不会发送任何照片。"
+            "value" : "Mo the Painter 使用相机来用“颜色捕手”抓取颜色，并扫描纸上的画。照片不会发送到任何地方。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter 使用相機來用「顏色捕手」抓取顏色，並掃描紙上的畫。照片不會傳送到任何地方。"
           }
         }
       }
@@ -92,58 +152,118 @@
     "NSMicrophoneUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتيح «الصور الناطقة» لعائلتك تسجيل بضع كلمات عن صورة. تبقى التسجيلات على هذا الجهاز."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit „Sprechende Bilder“ kann dein Kind ein paar Worte zu seinem Bild aufnehmen. Die Aufnahmen bleiben auf diesem Gerät."
+            "value" : "Mit Sprechende Bilder kann deine Familie ein paar Worte zu einem Bild aufnehmen. Die Aufnahmen bleiben auf diesem Gerät."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Talking Pictures lets your child record a few words about their picture. Recordings stay on this device."
+            "value" : "Talking Pictures lets your family record a few words about a picture. Recordings stay on this device."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con Dibujos que hablan, tu hijo puede grabar unas palabras sobre su dibujo. Las grabaciones se quedan en este dispositivo."
+            "value" : "Dibujos que hablan permite a tu familia grabar unas palabras sobre un dibujo. Las grabaciones se quedan en este dispositivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avec Dessins qui parlent, votre enfant peut enregistrer quelques mots sur son dessin. Les enregistrements restent sur cet appareil."
+            "value" : "Dessins qui parlent permet à votre famille d’enregistrer quelques mots sur un dessin. Les enregistrements restent sur cet appareil."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बोलती तस्वीरें से आपका परिवार तस्वीर के बारे में कुछ शब्द रिकॉर्ड कर सकता है। रिकॉर्डिंग इसी डिवाइस पर रहती हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gambar Bicara memungkinkan keluarga Anda merekam beberapa kata tentang gambar. Rekaman tetap ada di perangkat ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con Disegni parlanti tuo figlio può registrare qualche parola sul suo disegno. Le registrazioni restano su questo dispositivo."
+            "value" : "Disegni parlanti permette alla tua famiglia di registrare qualche parola su un disegno. Le registrazioni restano su questo dispositivo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "おしゃべりピクチャーでは、お子さまが自分の絵について話した声を録音できます。録音はこのデバイスに保存されます。"
+            "value" : "おしゃべりピクチャーで、ご家族が絵について話した声を録音できます。録音はこのデバイスに保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말하는 그림으로 가족이 그림에 대해 몇 마디를 녹음할 수 있습니다. 녹음은 이 기기에만 보관됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met Pratende plaatjes kan je gezin een paar woorden over een plaatje inspreken. Opnames blijven op dit apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gadające obrazki pozwalają rodzinie nagrać kilka słów o obrazku. Nagrania pozostają na tym urządzeniu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com Desenhos falantes, seu filho pode gravar algumas palavras sobre o desenho. As gravações ficam neste aparelho."
+            "value" : "Desenhos falantes permite que sua família grave algumas palavras sobre um desenho. As gravações ficam neste dispositivo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cu Desene care vorbesc, copilul poate înregistra câteva cuvinte despre desenul său. Înregistrările rămân pe acest dispozitiv."
+            "value" : "Desene care vorbesc îi permite familiei tale să înregistreze câteva cuvinte despre un desen. Înregistrările rămân pe acest dispozitiv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Говорящие картинки» позволяют вашей семье записать несколько слов о картинке. Записи остаются на этом устройстве."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşan Resimler, ailenizin bir resim hakkında birkaç kelime kaydetmesini sağlar. Kayıtlar bu cihazda kalır."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tranh biết nói cho phép gia đình bạn ghi âm vài lời về một bức tranh. Bản ghi âm được giữ trên thiết bị này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用“会说话的画”，孩子可以为自己的画录几句话。录音只保存在这台设备上。"
+            "value" : "“会说话的画”让家人为图画录几句话。录音只保存在这台设备上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「會說話的畫」讓家人為圖畫錄幾句話。錄音只會留在這台裝置上。"
           }
         }
       }
@@ -151,58 +271,118 @@
     "NSPhotoLibraryAddUsageDescription" : {
       "comment" : "Privacy - Photo Library Additions Usage Description",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحفظ Mo the Painter صفحات التلوين المكتملة في الصور."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter sichert das fertige Ausmalbild deines Kindes in Fotos."
+            "value" : "Mo the Painter sichert fertige Ausmalbilder in Fotos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter saves your child's finished coloring page to Photos."
+            "value" : "Mo the Painter saves finished coloring pages to Photos."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter guarda en Fotos el dibujo terminado de tu hijo."
+            "value" : "Mo the Painter guarda en Fotos las páginas ya coloreadas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter enregistre le coloriage terminé de votre enfant dans Photos."
+            "value" : "Mo the Painter enregistre les coloriages terminés dans Photos."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter पूरे किए गए रंग भरने के पन्ने फ़ोटो में सेव करता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter menyimpan halaman mewarnai yang sudah selesai ke Foto."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter salva in Foto il disegno completato da tuo figlio."
+            "value" : "Mo the Painter salva in Foto le pagine colorate finite."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter はお子さまが完成させたぬりえを「写真」に保存します。"
+            "value" : "Mo the Painterは、しあがったぬりえを写真に保存します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter는 완성한 색칠 그림을 사진에 저장합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter bewaart afgemaakte kleurplaten in Foto's."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter zapisuje skończone kolorowanki w Zdjęciach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Mo the Painter salva em Fotos o desenho concluído da criança."
+            "value" : "O Mo the Painter salva as páginas coloridas terminadas no app Fotos."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter salvează în Poze desenul terminat al copilului tău."
+            "value" : "Mo the Painter salvează în Poze paginile de colorat terminate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter сохраняет готовые раскраски в «Фото»."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter, biten boyama sayfalarını Fotoğraflar'a kaydeder."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter lưu các trang tô màu đã hoàn thành vào Ảnh."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mo the Painter 会把孩子完成的涂色画保存到“照片”。"
+            "value" : "Mo the Painter 会把完成的涂色画保存到照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mo the Painter 會把完成的著色畫儲存到照片。"
           }
         }
       }

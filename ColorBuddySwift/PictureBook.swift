@@ -11,7 +11,7 @@ struct PictureBook: Transferable {
     }
 
     let entries: [Entry]
-    /// The child's name from the grown-ups area; empty when none was given.
+    /// The artist's name from the grown-ups area; empty when none was given.
     let artist: String
 
     var title: String {

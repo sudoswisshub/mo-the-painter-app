@@ -193,7 +193,7 @@ enum StampShape: String, CaseIterable, Identifiable {
     case rainCloud
     case cat
     case dog
-    /// One letter per stamp: the child's name, or the alphabet.
+    /// One letter per stamp: the artist's name, or the alphabet.
     case letters
     /// Counts 1 to 10, one number per stamp.
     case numbers
@@ -331,7 +331,7 @@ enum StampShape: String, CaseIterable, Identifiable {
 }
 
 extension StampShape {
-    /// The sticker that unlocks this stamp; nil for the stamps every child starts with.
+    /// The sticker that unlocks this stamp; nil for the stamps everyone starts with.
     var unlockingSticker: Sticker? {
         switch self {
         case .note: .firstPicture
@@ -595,6 +595,27 @@ enum ColoringPage: String, CaseIterable, Identifiable {
     case book
     case seesaw
     case suitcase
+    case ant
+    case bridge
+    case goat
+    case lightbulb
+    case shoes
+    // The Santa Edition.
+    case santaclaus
+    case reindeer
+    case elf
+    case santaworkshop
+    case candycane
+    case jinglebells
+    case santacookies
+    case santafriends
+    case wavingsanta
+    case santabunny
+    case santapanda
+    case robin
+    case rockinghorse
+    case ornament
+    case angel
     case blank
     // Scenes to draw on: a few big parts to fill and lots of room.
     case meadow
@@ -604,9 +625,9 @@ enum ColoringPage: String, CaseIterable, Identifiable {
     case farm
     case garden
     case night
-    /// Made on the device from the child's name; only offered once a name is set.
+    /// Made on the device from the artist's name; only offered once a name is set.
     case myName
-    /// A child's own paper drawing, scanned in the grown-ups area. Each drawing names its scan in its state.
+    /// A hand-made paper drawing, scanned in the grown-ups area. Each drawing names its scan in its state.
     case scanned
 
     var id: String { rawValue }
@@ -843,6 +864,26 @@ enum ColoringPage: String, CaseIterable, Identifiable {
         case .book: String(localized: "Book")
         case .seesaw: String(localized: "Seesaw")
         case .suitcase: String(localized: "Suitcase")
+        case .ant: String(localized: "Ant")
+        case .bridge: String(localized: "Bridge")
+        case .goat: String(localized: "Goat")
+        case .lightbulb: String(localized: "Light Bulb")
+        case .shoes: String(localized: "Shoes")
+        case .santaclaus: String(localized: "Santa Claus")
+        case .reindeer: String(localized: "Reindeer")
+        case .elf: String(localized: "Elf")
+        case .santaworkshop: String(localized: "Santa's Workshop")
+        case .candycane: String(localized: "Candy Cane")
+        case .jinglebells: String(localized: "Jingle Bells")
+        case .santacookies: String(localized: "Cookies for Santa")
+        case .santafriends: String(localized: "Best Friends")
+        case .wavingsanta: String(localized: "Waving Santa")
+        case .santabunny: String(localized: "Santa Bunny")
+        case .santapanda: String(localized: "Santa Panda")
+        case .robin: String(localized: "Christmas Robin")
+        case .rockinghorse: String(localized: "Rocking Horse")
+        case .ornament: String(localized: "Christmas Ornament")
+        case .angel: String(localized: "Angel")
         case .blank: String(localized: "Blank Page")
         case .meadow: String(localized: "Meadow")
         case .sea: String(localized: "Under the Sea")
@@ -859,20 +900,22 @@ enum ColoringPage: String, CaseIterable, Identifiable {
 
 extension ColoringPage {
     /// Pictures added in the latest update. Their library tiles sparkle until someone colors them.
-    /// Replace this list with the next update's pages when shipping it.
-    static let newInThisVersion: Set<ColoringPage> = [
-        .house, .balloons, .gift, .icecream, .robot, .castle, .snowman, .mandala, .shapes,
-        .ladybug, .hotairballoon, .turtle, .penguin, .pizza, .kite, .whale, .bus, .cactus,
-        .octopus, .crown, .umbrella, .donut, .bird, .bee, .tractor, .frog, .watermelon, .treasure, .mountains, .firetruck, .pig, .helicopter, .drum, .fox, .crab, .lighthouse, .strawberry, .hedgehog, .duck, .sheep, .cookies, .submarine, .guitar, .volcano, .beach, .cow, .bicycle, .chick, .cake, .camping, .unicorn, .mouse, .burger, .panda, .digger, .dolphin, .police, .tiger, .planets, .hotdog, .flowerpot, .pancakes, .snake, .jellyfish, .lollipops, .koala, .ambulance, .fishbowl, .grapes, .stainedglass, .quilt, .pumpkin, .ghost, .christmastree, .gingerbread, .eastereggs, .honeycomb, .heartspattern, .windmill, .clock, .trafficlight, .icepop, .sunflower, .snowflake, .caterpillar, .rainyday, .pencil, .skateboard, .birdhouse, .taxi, .mailbox, .xylophone, .starfish, .trafficcone, .friedegg, .spider, .leaf, .smoothie, .pie, .sandcastle, .crayons, .motorbike, .igloo, .flag, .paintpot, .dragonfly, .telescope, .hotchocolate, .valentine, .easterbasket, .seahorse, .mitten, .boots, .beachball, .anchor, .dinoegg, .piano, .pineapple, .slide, .candy, .bubbles, .daisy, .icecreamtruck, .beehive, .lemon, .tulip, .camera, .partyhat, .cheese, .compass, .hammer, .wizardhat, .alien, .avocado, .ferriswheel, .lunchbox, .backpack, .soccerball, .teapot, .parachute, .crescent, .gnome, .sundae, .monkey, .sunglasses, .foxface, .toothbrush, .trophycup, .surfboard, .sled, .bat, .candycorn, .stocking, .wreath, .fireworks, .numbers, .hi, .bowtie, .envelope, .key, .meadow, .sea, .space, .city, .farm, .garden, .night, .myName, .horse, .zebra, .hippo, .crocodile, .parrot, .flamingo, .swan, .acorn, .sandwich, .ship, .bulldozer, .spaceship, .santa, .witch, .dreidel, .feather, .waves, .pottedplant, .croissant, .plum, .peas, .walrus, .triceratops, .squirrel, .camel, .deer, .wolf, .llama, .donkey, .dragon, .pirate, .trumpet, .book, .seesaw, .suitcase,
-    ]
+    /// Empty for the first release, where everything is new. Fill it with the next update's pages when shipping it.
+    static let newInThisVersion: Set<ColoringPage> = []
 
     /// The blank page and the scenes: made for drawing, so they're left out of Surprise me and the page of the day.
     var isForDrawing: Bool {
-        [.blank, .meadow, .sea, .space, .city, .farm, .garden, .night, .myName, .scanned].contains(self)
+        Self.pagesForDrawing.contains(self)
     }
+
+    private static let pagesForDrawing: Set<ColoringPage> = [.blank, .meadow, .sea, .space, .city, .farm, .garden, .night, .myName, .scanned]
+
+    private static let retiredPages: Set<ColoringPage> = [.spider, .bat, .witch, .elephant, .dog, .pig, .dinosaur, .dragonfly, .seahorse, .monkey, .foxface, .hippo, .crocodile, .triceratops, .candy, .unicorn, .alien, .pirate]
 
     /// Offered anywhere pages are listed: My Name needs a name first.
     var isAvailable: Bool {
+        // Pages taken out of the app stay here so drawings already saved from them still open.
+        guard !Self.retiredPages.contains(self) else { return false }
         // A scan is a drawing, not a page to pick: it's only opened from My Art.
         guard self != .scanned else { return false }
         return self != .myName || !PictureSignature.name.isEmpty
@@ -921,7 +964,7 @@ extension ColoringPage {
         }
         if let holidayPick, !hidden.contains(holidayPick) { return holidayPick }
         return allCases
-            .filter { !$0.isForDrawing && !hidden.contains($0) }
+            .filter { !$0.isForDrawing && $0.isAvailable && !hidden.contains($0) }
             .max { dayScore($0.rawValue, day) < dayScore($1.rawValue, day) } ?? .bear
     }
 
@@ -946,8 +989,19 @@ enum HiddenPages {
     static let key = "ColorBuddySwift.hiddenPages"
 
     static func pages(from raw: String) -> Set<ColoringPage> {
-        Set(raw.split(separator: ",").compactMap { ColoringPage(rawValue: String($0)) }.filter { $0 != .blank })
+        if raw.isEmpty { return [] }
+        // The library asks for every tile it draws (the page of the day, favorites, each group), so the
+        // last answer is kept: the setting only changes in Choose Pictures.
+        cacheLock.lock()
+        defer { cacheLock.unlock() }
+        if let cached, cached.raw == raw { return cached.pages }
+        let pages = Set(raw.split(separator: ",").compactMap { ColoringPage(rawValue: String($0)) }.filter { $0 != .blank })
+        cached = (raw, pages)
+        return pages
     }
+
+    private static let cacheLock = NSLock()
+    private static var cached: (raw: String, pages: Set<ColoringPage>)?
 
     static func raw(for pages: Set<ColoringPage>) -> String {
         pages.map(\.rawValue).sorted().joined(separator: ",")
@@ -996,17 +1050,17 @@ enum ColoringCategory: String, CaseIterable, Identifiable {
     var pages: [ColoringPage] {
         switch self {
         case .animals:
-            [.bear, .panda, .koala, .cat, .dog, .pig, .elephant, .butterfly, .bee, .ladybug, .snail, .lion, .tiger, .owl, .bird, .chick, .rabbit, .fox, .hedgehog, .mouse, .duck, .sheep, .cow, .giraffe, .dinosaur, .turtle, .snake, .frog, .penguin, .fish, .whale, .dolphin, .octopus, .jellyfish, .crab, .caterpillar, .starfish, .dragonfly, .seahorse, .dinoegg, .beehive, .monkey, .foxface, .horse, .zebra, .hippo, .crocodile, .parrot, .flamingo, .swan, .walrus, .triceratops, .squirrel, .camel, .deer, .wolf, .llama, .donkey]
+            [.bear, .panda, .koala, .cat, .butterfly, .bee, .ladybug, .snail, .lion, .tiger, .owl, .bird, .chick, .rabbit, .fox, .hedgehog, .mouse, .duck, .sheep, .cow, .giraffe, .turtle, .snake, .frog, .penguin, .fish, .whale, .dolphin, .octopus, .jellyfish, .crab, .caterpillar, .starfish, .dinoegg, .beehive, .horse, .zebra, .parrot, .flamingo, .swan, .walrus, .squirrel, .camel, .deer, .wolf, .llama, .donkey, .ant, .goat]
         case .vehicles:
             [.car, .police, .ambulance, .bus, .truck, .firetruck, .tractor, .digger, .rocket, .boat, .submarine, .train, .plane, .helicopter, .hotairballoon, .scooter, .bicycle, .ufo, .skateboard, .taxi, .trafficcone, .motorbike, .anchor, .icecreamtruck, .ship, .bulldozer, .spaceship]
         case .nature:
             [.flower, .flowerpot, .tree, .cactus, .rainbow, .mountains, .volcano, .lighthouse, .beach, .camping, .umbrella, .sun, .mushroom, .moon, .snow, .clover, .sunflower, .rainyday, .birdhouse, .leaf, .sandcastle, .boots, .beachball, .daisy, .tulip, .crescent, .wreath, .acorn, .feather, .waves, .pottedplant]
         case .food:
-            [.apple, .banana, .pear, .cherries, .grapes, .watermelon, .strawberry, .peach, .carrot, .pizza, .burger, .hotdog, .donut, .pancakes, .cupcake, .cookies, .icecream, .lollipops, .icepop, .friedegg, .smoothie, .pie, .hotchocolate, .pineapple, .candy, .lemon, .cheese, .avocado, .sundae, .sandwich, .croissant, .plum, .peas]
+            [.apple, .banana, .pear, .cherries, .grapes, .watermelon, .strawberry, .peach, .carrot, .pizza, .burger, .hotdog, .donut, .pancakes, .cupcake, .cookies, .icecream, .lollipops, .icepop, .friedegg, .smoothie, .pie, .hotchocolate, .pineapple, .lemon, .cheese, .avocado, .sundae, .sandwich, .croissant, .plum, .peas]
         case .fun:
-            [.kite, .house, .robot, .castle, .crown, .unicorn, .planets, .drum, .guitar, .fishbowl, .treasure, .shapes, .mandala, .stainedglass, .quilt, .honeycomb, .heartspattern, .windmill, .clock, .trafficlight, .pencil, .mailbox, .xylophone, .crayons, .flag, .paintpot, .telescope, .piano, .slide, .bubbles, .camera, .compass, .hammer, .wizardhat, .alien, .ferriswheel, .lunchbox, .backpack, .soccerball, .teapot, .parachute, .gnome, .sunglasses, .toothbrush, .trophycup, .surfboard, .numbers, .hi, .bowtie, .envelope, .key, .dragon, .pirate, .trumpet, .book, .seesaw, .suitcase]
+            [.kite, .house, .robot, .castle, .crown, .planets, .drum, .guitar, .fishbowl, .treasure, .shapes, .mandala, .stainedglass, .quilt, .honeycomb, .heartspattern, .windmill, .clock, .trafficlight, .pencil, .mailbox, .xylophone, .crayons, .flag, .paintpot, .telescope, .piano, .slide, .bubbles, .camera, .compass, .hammer, .wizardhat, .ferriswheel, .lunchbox, .backpack, .soccerball, .teapot, .parachute, .gnome, .sunglasses, .toothbrush, .trophycup, .surfboard, .numbers, .hi, .bowtie, .envelope, .key, .dragon, .trumpet, .book, .seesaw, .suitcase, .bridge, .lightbulb, .shoes]
         case .holidays:
-            [.pumpkin, .ghost, .christmastree, .gingerbread, .eastereggs, .snowman, .gift, .cake, .balloons, .snowflake, .spider, .igloo, .heartspattern, .valentine, .easterbasket, .mitten, .partyhat, .sled, .bat, .candycorn, .stocking, .fireworks, .santa, .witch, .dreidel]
+            [.pumpkin, .ghost, .christmastree, .gingerbread, .eastereggs, .snowman, .gift, .cake, .balloons, .snowflake, .igloo, .heartspattern, .valentine, .easterbasket, .mitten, .partyhat, .sled, .candycorn, .stocking, .fireworks, .santa, .dreidel] + SantaEdition.pages
         case .draw:
             [.blank, .meadow, .sea, .space, .city, .farm, .garden, .night] + (ColoringPage.myName.isAvailable ? [.myName] : [])
         }

@@ -4,14 +4,13 @@ struct ColoringLibraryView: View {
     @State private var selectedCategory = ColoringCategory.opening()
     /// The "My Art" tab: every drawing, newest first. Only offered once there is a drawing to show.
     @State private var showingMyArt = false
-    /// The Favorites tab: pages the child marked with a heart. Only offered once there is one.
+    /// The Favorites tab: pages the artist marked with a heart. Only offered once there is one.
     @State private var showingFavorites = false
     /// The New tab: pages from this update nobody has colored yet.
     @State private var showingNew = false
     /// Favorite pages, newest first, as comma-separated raw values.
     @AppStorage(ArtworkStore.favoritesKey) private var favoritesRaw = ""
     @AppStorage(HiddenPages.key) private var hiddenRaw = ""
-    @AppStorage(WhatsNewView.seenKey) private var whatsNewSeen = ""
     /// Read so the library redraws when a grown-up sets the name My Name is made from.
     @AppStorage(PictureSignature.nameKey) private var artistName = ""
     @State private var showingGrownUps = false
@@ -23,6 +22,8 @@ struct ColoringLibraryView: View {
     @AppStorage(VoiceNotes.enabledKey) private var talkingPictures = false
     @State private var showingStickers = false
     @State private var showingSearch = false
+    @State private var showingSantaCalendar = false
+    @AppStorage(SantaEdition.enabledKey) private var santaEdition = true
     @State private var stickerBook = StickerBook.shared
     /// The sticker greeted over the library just after it was earned.
     @State private var arrivedSticker: Sticker?
@@ -54,10 +55,20 @@ struct ColoringLibraryView: View {
         return favoritesRaw.split(separator: ",").compactMap { ColoringPage(rawValue: String($0)) }.filter { !hidden.contains($0) }
     }
 
+    private var isSantaSeason: Bool { santaEdition && SantaEdition.isSeason() }
+
+    /// Santa's Calendar is offered in season, unless every picture in it is hidden.
+    private var offersSantaCalendar: Bool {
+        isSantaSeason && SantaEdition.page(behind: 1, hidden: HiddenPages.pages(from: hiddenRaw)) != nil
+    }
+
     /// A category's pages without the ones a grown-up hid.
     private func pages(in category: ColoringCategory) -> [ColoringPage] {
         let hidden = HiddenPages.pages(from: hiddenRaw)
-        return category.pages.filter { !hidden.contains($0) }
+        let pages = category.pages.filter { !hidden.contains($0) }
+        // In December the Santa Edition's own pages come first.
+        guard category == .holidays, isSantaSeason else { return pages }
+        return pages.filter(SantaEdition.pages.contains) + pages.filter { !SantaEdition.pages.contains($0) }
     }
 
     /// Categories with something left to show; Draw always has its blank page.
@@ -144,6 +155,7 @@ struct ColoringLibraryView: View {
     }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private static let myArtID = "myArt"
     private static let favoritesID = "favorites"
@@ -180,6 +192,16 @@ struct ColoringLibraryView: View {
                 PageSearchView(artworkStore: artworkStore, onPick: openFound) { showingSearch = false }
                     .presentationBackground(Evening.backdrop)
                     .pageSizedSheet()
+            }
+            .sheet(isPresented: $showingSantaCalendar) {
+                SantaCalendarView(artworkStore: artworkStore) { page in
+                    showingSantaCalendar = false
+                    openFound(page)
+                } onClose: {
+                    showingSantaCalendar = false
+                }
+                .presentationBackground(SantaEdition.evergreen)
+                .pageSizedSheet()
             }
             .fullScreenCover(item: $puzzle) { picture in
                 PuzzleView(image: picture.image) { puzzle = nil }
@@ -235,6 +257,7 @@ struct ColoringLibraryView: View {
                 if onBreak {
                     showingStickers = false
                     showingSearch = false
+                    showingSantaCalendar = false
                     puzzle = nil
                     voiceNote = nil
                 }
@@ -305,40 +328,9 @@ struct ColoringLibraryView: View {
                     .padding(.top, narrow ? 12 : 24)
 
                     ScrollView {
-                        if isMyArtShown && artworkStore.artworks.contains(where: \.isFinished) {
-                            worldBanner
-                                .padding(.horizontal, edge)
-                                .padding(.bottom, isRoomy ? 10 : 4)
-                                .transition(.scale(scale: 0.9).combined(with: .opacity))
-                        }
-
-                        if !isMyArtShown, let artwork = continueArtwork, let preview = artworkStore.preview(for: artwork) {
-                            continueBanner(artwork, preview: preview)
-                                .padding(.horizontal, edge)
-                                .padding(.bottom, isRoomy ? 10 : 4)
-                                .transition(.scale(scale: 0.9).combined(with: .opacity))
-                        } else if !isMyArtShown, let today = todaysPage {
-                            todayBanner(today)
-                                .padding(.horizontal, edge)
-                                .padding(.bottom, isRoomy ? 10 : 4)
-                                .transition(.scale(scale: 0.9).combined(with: .opacity))
-                        }
-
-                        if !isMyArtShown {
-                            // Side by side when there's room, one above the other on a narrow phone.
-                            ViewThatFits(in: .horizontal) {
-                                HStack(spacing: 10) {
-                                    DailyColorPill(refresh: artworkStore.artworks.filter(\.isFinished).count)
-                                    StreakPill()
-                                }
-                                VStack(spacing: 8) {
-                                    DailyColorPill(refresh: artworkStore.artworks.filter(\.isFinished).count)
-                                    StreakPill()
-                                }
-                            }
-                            .frame(maxWidth: .infinity)
+                        todayStrip
+                            .padding(.horizontal, edge)
                             .padding(.bottom, isRoomy ? 6 : 2)
-                        }
 
                         // Picking another tab brings its pictures up from just below as the old ones fade.
                         ZStack(alignment: .top) {
@@ -347,17 +339,21 @@ struct ColoringLibraryView: View {
                                 ForEach(artworkStore.artworks) { artwork in
                                     artworkTile(artwork)
                                 }
-                            } else if isFavoritesShown {
-                                ForEach(favorites) { page in
-                                    pageTile(page)
-                                }
-                            } else if isNewShown {
-                                ForEach(newPages) { page in
-                                    pageTile(page)
-                                }
                             } else {
-                                ForEach(pages(in: shownCategory)) { page in
-                                    pageTile(page)
+                                // Worked out once for the grid, not once per tile.
+                                let hearts = Set(favorites)
+                                if isFavoritesShown {
+                                    ForEach(favorites) { page in
+                                        pageTile(page, isFavorite: true)
+                                    }
+                                } else if isNewShown {
+                                    ForEach(newPages) { page in
+                                        pageTile(page, isFavorite: hearts.contains(page))
+                                    }
+                                } else {
+                                    ForEach(pages(in: shownCategory)) { page in
+                                        pageTile(page, isFavorite: hearts.contains(page))
+                                    }
                                 }
                             }
                         }
@@ -401,57 +397,142 @@ struct ColoringLibraryView: View {
     }
 
     /// The newest drawing, while it is unfinished and was colored in the last few days:
-    /// the one a child most likely wants to get back to.
+    /// the one an artist most likely wants to get back to.
     private var continueArtwork: Artwork? {
         guard let newest = artworkStore.artworks.first, !newest.isFinished, newest.page != nil else { return nil }
         return newest.updated > Date.now.addingTimeInterval(-3 * 24 * 60 * 60) ? newest : nil
     }
 
-    /// "Keep Coloring": one tap back into the last drawing, from any tab.
-    /// Opens Color World, where every finished picture comes to life.
-    private var worldBanner: some View {
-        Button {
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-            withAnimation(.easeInOut(duration: 0.4)) { showingWorld = true }
-        } label: {
-            HStack(spacing: isRoomy ? 18 : 12) {
-                Image(systemName: "globe.europe.africa.fill")
-                    .font(.system(size: isRoomy ? 34 : 28, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: isRoomy ? 72 : 54, height: isRoomy ? 72 : 54)
-                    .background(Color.paletteGreen.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    /// Color World in My Art; everywhere else the day's cards and pills. They share one row when it is wide
+    /// enough, and otherwise the pills go under the cards, so the pictures start as high up as they can.
+    @ViewBuilder
+    private var todayStrip: some View {
+        if isMyArtShown {
+            if artworkStore.artworks.contains(where: \.isFinished) {
+                worldCard
+                    .frame(maxWidth: .infinity)
+                    .transition(.scale(scale: 0.9).combined(with: .opacity))
+            }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    dayCards(wrapped: false)
+                    dayPills
+                }
+                VStack(spacing: 8) {
+                    HStack(spacing: 10) { dayCards(wrapped: false) }
+                    dayPillRows
+                }
+                VStack(spacing: 8) {
+                    HStack(spacing: 10) { dayCards(wrapped: true) }
+                    dayPillRows
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Color World")
-                        .font(.system(size: isRoomy ? 24 : 19, weight: .heavy, design: .rounded))
-                    Text("See your pictures come alive")
-                        .font(.system(size: isRoomy ? 17 : 15, weight: .semibold, design: .rounded))
-                        .opacity(0.85)
+    /// On one line, their text shrinking a little on a narrow phone. Very large text gets a line for each.
+    private var dayPillRows: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        return layout { dayPills }
+            .minimumScaleFactor(0.65)
+    }
+
+    @ViewBuilder
+    private var dayPills: some View {
+        DailyColorPill(refresh: artworkStore.artworks.filter(\.isFinished).count)
+        StreakPill()
+    }
+
+    @ViewBuilder
+    private func dayCards(wrapped: Bool) -> some View {
+        if let artwork = continueArtwork, let preview = artworkStore.preview(for: artwork) {
+            continueCard(artwork, preview: preview, wrapped: wrapped)
+        } else if let today = todaysPage {
+            todayCard(today, wrapped: wrapped)
+        }
+        if offersSantaCalendar {
+            santaCard(wrapped: wrapped)
+        }
+    }
+
+    /// A compact card: a small picture, then its title and a line about it.
+    /// `wrapped` is for two cards on a narrow phone: the title takes the second line instead.
+    private func libraryCard(
+        _ name: LocalizedStringResource,
+        detail: Text,
+        wrapped: Bool = false,
+        @ViewBuilder icon: () -> some View,
+        action: @escaping () -> Void
+    ) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let title = Text(name)
+        // A single long word ("Weihnachtskalender") shrinks rather than breaking in the middle.
+        let titleLines = wrapped && String(localized: name).contains(where: \.isWhitespace) ? 2 : 1
+        return Button(action: action) {
+            HStack(spacing: 10) {
+                icon()
+                    .frame(width: isRoomy ? 48 : 42, height: isRoomy ? 48 : 42)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                VStack(alignment: .leading, spacing: 1) {
+                    title
+                        .font(.system(size: isRoomy ? 18 : 16, weight: .heavy, design: .rounded))
+                        .lineLimit(titleLines)
+                        .multilineTextAlignment(.leading)
+                    if !wrapped {
+                        detail
+                            .font(.system(size: isRoomy ? 14 : 13, weight: .semibold, design: .rounded))
+                            .opacity(0.85)
+                            .lineLimit(1)
+                    }
                 }
                 .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-
-                Spacer(minLength: 8)
-
-                Image(systemName: "play.fill")
-                    .font(.system(size: isRoomy ? 22 : 18, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: isRoomy ? 52 : 44, height: isRoomy ? 52 : 44)
-                    .background(Color.paletteBlue, in: Circle())
+                .minimumScaleFactor(wrapped ? 0.55 : 0.75)
+                .frame(maxWidth: wrapped ? .infinity : nil, alignment: .leading)
             }
-            .padding(isRoomy ? 12 : 9)
-            .background(Color.black.opacity(0.16), in: RoundedRectangle(cornerRadius: isRoomy ? 26 : 22, style: .continuous))
-            .frame(maxWidth: 560)
-            .contentShape(.hoverEffect, RoundedRectangle(cornerRadius: isRoomy ? 26 : 22, style: .continuous))
+            .padding(6)
+            .padding(.trailing, wrapped ? 0 : 10)
+            .background(Color.black.opacity(0.16), in: shape)
+            .contentShape(shape)
+            .contentShape(.hoverEffect, shape)
             .hoverEffect(.lift)
         }
         .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Color World"))
-        .accessibilityHint(Text("See your pictures come alive"))
+        .accessibilityLabel(title)
         .accessibilityAddTraits(.isButton)
+    }
+
+    private func cardSymbol(_ name: String, color: Color) -> some View {
+        Image(systemName: name)
+            .font(.system(size: 22, weight: .bold))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(color)
+    }
+
+    /// Opens Color World, where every finished picture comes to life.
+    private var worldCard: some View {
+        libraryCard("Color World", detail: Text("See your pictures come alive")) {
+            cardSymbol("globe.europe.africa.fill", color: .paletteGreen)
+        } action: {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            withAnimation(.easeInOut(duration: 0.4)) { showingWorld = true }
+        }
+        .accessibilityHint(Text("See your pictures come alive"))
+    }
+
+    /// Opens Santa's Calendar, in December.
+    private func santaCard(wrapped: Bool) -> some View {
+        libraryCard("Santa's Calendar", detail: Text("A picture behind every door"), wrapped: wrapped) {
+            cardSymbol("gift.fill", color: Color(red: 0.75, green: 0.16, blue: 0.18))
+        } action: {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            showingSantaCalendar = true
+        }
+        .accessibilityHint(Text("A picture behind every door"))
     }
 
     private func puzzleAction(for artwork: Artwork) -> (() -> Void)? {
@@ -463,50 +544,21 @@ struct ColoringLibraryView: View {
         voiceNote = PuzzlePicture(id: artwork.id, image: artworkStore.preview(for: artwork) ?? UIImage())
     }
 
-    private func continueBanner(_ artwork: Artwork, preview: UIImage) -> some View {
+    /// "Keep Coloring": one tap back into the last drawing, from any tab.
+    private func continueCard(_ artwork: Artwork, preview: UIImage, wrapped: Bool) -> some View {
         let title = artwork.page?.title ?? ""
-        return Button {
+        return libraryCard("Keep Coloring", detail: Text(verbatim: title), wrapped: wrapped) {
+            Image(uiImage: preview)
+                .resizable()
+                .scaledToFit()
+                .padding(3)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(.white)
+        } action: {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             onOpenArtwork(artwork)
-        } label: {
-            HStack(spacing: isRoomy ? 18 : 12) {
-                Image(uiImage: preview)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(4)
-                    .frame(width: isRoomy ? 72 : 54, height: isRoomy ? 88 : 66)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Keep Coloring")
-                        .font(.system(size: isRoomy ? 24 : 19, weight: .heavy, design: .rounded))
-                    Text(title)
-                        .font(.system(size: isRoomy ? 17 : 15, weight: .semibold, design: .rounded))
-                        .opacity(0.85)
-                }
-                .foregroundStyle(.white)
-                .lineLimit(1)
-
-                Spacer(minLength: 8)
-
-                Image(systemName: "paintbrush.pointed.fill")
-                    .font(.system(size: isRoomy ? 22 : 18, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: isRoomy ? 52 : 44, height: isRoomy ? 52 : 44)
-                    .background(Color.softOrange, in: Circle())
-            }
-            .padding(isRoomy ? 12 : 9)
-            .background(Color.black.opacity(0.16), in: RoundedRectangle(cornerRadius: isRoomy ? 26 : 22, style: .continuous))
-            .frame(maxWidth: 560)
-            .contentShape(.hoverEffect, RoundedRectangle(cornerRadius: isRoomy ? 26 : 22, style: .continuous))
-            .hoverEffect(.lift)
         }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Keep Coloring"))
         .accessibilityValue(Text(verbatim: title))
-        .accessibilityAddTraits(.isButton)
     }
 
     /// The picture of the day, while nobody has started it and a grown-up hasn't hidden it.
@@ -517,47 +569,17 @@ struct ColoringLibraryView: View {
     }
 
     /// "Today's picture": the page of the day, one tap away from any tab.
-    private func todayBanner(_ page: ColoringPage) -> some View {
-        Button {
+    private func todayCard(_ page: ColoringPage, wrapped: Bool) -> some View {
+        libraryCard("Today's Picture", detail: Text(verbatim: page.title), wrapped: wrapped) {
+            SVGThumbnailView(page: page)
+                .padding(3)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(.white)
+        } action: {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             onSelectPage(page)
-        } label: {
-            HStack(spacing: isRoomy ? 18 : 12) {
-                SVGThumbnailView(page: page)
-                    .padding(4)
-                    .frame(width: isRoomy ? 72 : 54, height: isRoomy ? 88 : 66)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Today's Picture")
-                        .font(.system(size: isRoomy ? 24 : 19, weight: .heavy, design: .rounded))
-                    Text(page.title)
-                        .font(.system(size: isRoomy ? 17 : 15, weight: .semibold, design: .rounded))
-                        .opacity(0.85)
-                }
-                .foregroundStyle(.white)
-                .lineLimit(1)
-
-                Spacer(minLength: 8)
-
-                Image(systemName: "sun.max.fill")
-                    .font(.system(size: isRoomy ? 24 : 20, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: isRoomy ? 52 : 44, height: isRoomy ? 52 : 44)
-                    .background(Color(red: 1.0, green: 0.62, blue: 0.12), in: Circle())
-            }
-            .padding(isRoomy ? 12 : 9)
-            .background(Color.black.opacity(0.16), in: RoundedRectangle(cornerRadius: isRoomy ? 26 : 22, style: .continuous))
-            .frame(maxWidth: 560)
-            .contentShape(.hoverEffect, RoundedRectangle(cornerRadius: isRoomy ? 26 : 22, style: .continuous))
-            .hoverEffect(.lift)
         }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Today's Picture"))
         .accessibilityValue(Text(verbatim: page.title))
-        .accessibilityAddTraits(.isButton)
     }
 
     /// How far down iPhone Duo's side strip the clock and Wi-Fi reach, opened and folded.
@@ -649,7 +671,7 @@ struct ColoringLibraryView: View {
         }
     }
 
-    /// Opens a random page, preferring ones the child hasn't colored yet.
+    /// Opens a random page, preferring ones the artist hasn't colored yet.
     private var surpriseButton: some View {
         Button(action: surprise) {
             ControlFace(systemName: "dice.fill", size: controlSize, scale: 0.42, fill: Color.softOrange)
@@ -773,17 +795,6 @@ struct ColoringLibraryView: View {
             ControlFace(systemName: "gearshape.fill", size: controlSize, scale: 0.38, fill: Color.black.opacity(0.18))
         }
         .controlButton()
-        // A dot for grown-ups until they've read What's New in this update.
-        .overlay(alignment: .topTrailing) {
-            if whatsNewSeen != WhatsNewView.edition {
-                Circle()
-                    .fill(Color.palettePink)
-                    .overlay(Circle().stroke(.white, lineWidth: 2))
-                    .frame(width: 14, height: 14)
-                    .offset(x: 2, y: -2)
-                    .allowsHitTesting(false)
-            }
-        }
         .roundHover()
         .help("For grown-ups")
         .accessibilityLabel("For grown-ups")
@@ -797,7 +808,7 @@ struct ColoringLibraryView: View {
     /// What the Pictures menu (the iPad menu bar, or holding ⌘) can do right now. Nothing while a
     /// sheet or the Art Show covers the library, so a shortcut never acts behind them.
     private var menuActions: LibraryMenuActions {
-        let covered = isOnBreak || showingGrownUps || showingArtShow || showingWorld || showingStickers || showingSearch || puzzle != nil || voiceNote != nil || pendingDelete != nil
+        let covered = isOnBreak || showingGrownUps || showingArtShow || showingWorld || showingStickers || showingSearch || showingSantaCalendar || puzzle != nil || voiceNote != nil || pendingDelete != nil
         return LibraryMenuActions(
             surprise: covered || isRolling ? nil : surprise,
             artShow: covered || !showsArtShowButton ? nil : startArtShow,
@@ -943,11 +954,11 @@ struct ColoringLibraryView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    private func pageTile(_ page: ColoringPage) -> some View {
-        let drawingCount = artworkStore.artworks(for: page).count
+    private func pageTile(_ page: ColoringPage, isFavorite: Bool) -> some View {
+        let drawings = artworkStore.artworks(for: page)
+        let drawingCount = drawings.count
         let isPageOfTheDay = page == ColoringPage.pageOfTheDay()
         let isNew = ColoringPage.newInThisVersion.contains(page) && drawingCount == 0
-        let isFavorite = favorites.contains(page)
 
         return Button {
             onSelectPage(page)
@@ -963,7 +974,7 @@ struct ColoringLibraryView: View {
                         .padding(10)
                 }
 
-                if artworkStore.isFinished(page) {
+                if drawings.contains(where: \.isFinished) {
                     FinishedStar()
                         .padding(8)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -1208,6 +1219,7 @@ struct ArtworkMenu: View {
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @Environment(\.openWindow) private var openWindow
     @State private var openDrawings = OpenDrawings.shared
+    @Environment(WeeklyLimitRequests.self) private var limitRequests: WeeklyLimitRequests?
 
     var body: some View {
         // iPad: keep coloring this drawing in a window of its own, beside this one.
@@ -1220,8 +1232,13 @@ struct ArtworkMenu: View {
         }
 
         Button {
+            let id = UUID()
+            guard ColoringAllowance.shared.take(id) else {
+                limitRequests?.show()
+                return
+            }
             withAnimation(.spring(duration: 0.3)) {
-                _ = artworkStore.duplicate(artwork)
+                _ = artworkStore.duplicate(artwork, id: id)
             }
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         } label: {

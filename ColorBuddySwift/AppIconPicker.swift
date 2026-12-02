@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// The app icon's background colors. Each one but the first is an alternate icon in the asset catalog
+/// The app icon's choices. Santa is the main icon; each of the others is an alternate icon in the asset catalog
 /// (listed in the ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES build setting), made by Tools/AppIcons/variants.py.
 enum AppIconChoice: String, CaseIterable, Identifiable {
-    case lavender = "AppIcon"
+    case santa = "AppIcon"
+    case lavender = "AppIconLavender"
     case pink = "AppIconPink"
     case mint = "AppIconMint"
     case sunny = "AppIconSunny"
@@ -13,7 +14,7 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     /// The name the system knows it by; nil is the main icon.
-    var alternateName: String? { self == .lavender ? nil : rawValue }
+    var alternateName: String? { self == .santa ? nil : rawValue }
 
     var title: String {
         switch self {
@@ -23,11 +24,12 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
         case .sunny: String(localized: "Sunny")
         case .sky: String(localized: "Sky")
         case .night: String(localized: "Night")
+        case .santa: String(localized: "Santa")
         }
     }
 
     static var current: AppIconChoice {
-        allCases.first { $0.alternateName == UIApplication.shared.alternateIconName } ?? .lavender
+        allCases.first { $0.alternateName == UIApplication.shared.alternateIconName } ?? .santa
     }
 }
 

@@ -50,13 +50,16 @@ extension ColoringPage {
             return .swim
         case .butterfly, .bee, .ladybug, .owl, .bird, .parrot, .dragonfly, .bat,
              .rocket, .plane, .helicopter, .hotairballoon, .ufo, .kite, .parachute, .balloons,
-             .planets, .sun, .moon, .crescent, .rainbow, .snowflake, .ghost, .bubbles, .fireworks:
+             .planets, .sun, .moon, .crescent, .rainbow, .snowflake, .ghost, .bubbles, .fireworks,
+             .robin, .angel:
             return .fly
-        case .rabbit, .frog, .chick:
+        case .reindeer, .santapanda:
+            return .walk
+        case .rabbit, .frog, .chick, .elf:
             return .hop
         case .trafficcone, .trafficlight:
             return .sway
-        case .skateboard, .scooter, .bicycle, .motorbike, .icecreamtruck, .sled:
+        case .skateboard, .scooter, .bicycle, .motorbike, .icecreamtruck, .sled, .santabunny:
             return .drive
         default:
             break
@@ -79,7 +82,7 @@ final class WorldSprites {
 
     struct Sprite {
         let image: UIImage
-        /// The paper couldn't be taken away (the child colored the background), so it shows as a framed picture.
+        /// The paper couldn't be taken away (the artist colored the background), so it shows as a framed picture.
         let framed: Bool
         let made: Date
     }
@@ -199,7 +202,7 @@ final class WorldSprites {
 }
 
 /// A living place for every finished picture: fish swim in the sea, cars drive along the road,
-/// animals walk on the grass and birds fly overhead. It grows as the child finishes more pictures,
+/// animals walk on the grass and birds fly overhead. It grows as the artist finishes more pictures,
 /// and tapping one makes it jump, play a note and say its name.
 struct ColorWorldView: View {
     let artworkStore: ArtworkStore

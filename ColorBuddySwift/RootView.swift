@@ -10,12 +10,14 @@ private struct ColoringSession: Identifiable {
 
 struct RootView: View {
     /// A page this window was opened to show (its raw value). Cleared once opened, so a window
-    /// that iPadOS restores later comes back where the child left it, not on this page again.
+    /// that iPadOS restores later comes back where the artist left it, not on this page again.
     @Binding var pageToOpen: String?
     @State private var session: ColoringSession?
     @State private var galleryPage: ColoringPage?
     @State private var artworkStore = ArtworkStore.shared
     @AppStorage(BreakReminder.minutesKey) private var breakMinutes = 0.0
+    /// Which version of the Privacy Policy and Terms of Use a grown-up accepted; none until the welcome is done.
+    @AppStorage(LegalConsent.acceptedKey) private var acceptedLegal = ""
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Play time is counted once for the whole app, so another iPad window never starts it over.
@@ -26,9 +28,24 @@ struct RootView: View {
     /// Pages asked for by Siri, Shortcuts or Spotlight.
     @State private var externalRequests = ExternalPageRequests.shared
     @State private var together = ColorTogether.shared
+    @State private var allowance = ColoringAllowance.shared
+    @State private var unlimited = MoUnlimited.shared
+    /// The week's pictures are used up and an artist asked for another, or for a saved one.
+    @State private var showingLimit = false
+    /// How menus further down ask for that screen.
+    @State private var limitRequests = WeeklyLimitRequests()
+    /// The page asked for then, opened if a grown-up subscribes.
+    @State private var limitedPage: ColoringPage?
+    /// Or the saved drawing that was locked.
+    @State private var limitedArtwork: Artwork?
 
     var body: some View {
         screens
+            // Outside `screens`, so the page gallery's sheet gets it too.
+            .environment(limitRequests)
+            .onChange(of: limitRequests.count) { showLimit() }
+            // VoiceOver can't reach around the welcome to what it covers.
+            .accessibilityHidden(!LegalConsent.isAccepted(acceptedLegal))
             .overlay(alignment: .top) {
                 if showingBreakWarning && !breakClock.isOnBreak {
                     BreakWarningBanner()
@@ -38,23 +55,65 @@ struct RootView: View {
             }
             .onChange(of: breakClock.warnings) { showBreakWarning() }
             .overlay {
+                if showingLimit {
+                    WeeklyLimitView {
+                        withAnimation(Self.screenChange) { hideLimit() }
+                    }
+                        .transition(.opacity)
+                }
+            }
+            .onChange(of: unlimited.isActive) { _, active in
+                guard active, showingLimit else { return }
+                let page = limitedPage
+                let artwork = limitedArtwork
+                withAnimation(Self.screenChange) { hideLimit() }
+                guard session == nil, !breakClock.isOnBreak else { return }
+                if let artwork {
+                    open(artwork)
+                } else if let page {
+                    startNew(page)
+                }
+            }
+            .overlay {
                 if breakClock.isOnBreak {
                     BreakTimeView(kind: breakClock.breakKind, onKeepColoring: breakClock.endBreak)
                         .transition(.opacity)
                 }
             }
+            // The welcome covers everything, in every window, until a grown-up has accepted.
+            .overlay {
+                if !LegalConsent.isAccepted(acceptedLegal) {
+                    WelcomeView { withAnimation(.easeInOut(duration: 0.4)) { acceptedLegal = LegalConsent.version } }
+                        .transition(.opacity)
+                        .zIndex(10)
+                }
+            }
+            .onChange(of: acceptedLegal) {
+                openRequestedPage()
+                openSharedPage()
+                openExternalRequest()
+            }
             .onAppear {
                 breakClock.setWindow(windowID, inFront: scenePhase == .active)
                 openRequestedPage()
+                openSharedPage()
             }
-            .onDisappear { breakClock.setWindow(windowID, inFront: false) }
+            .onDisappear {
+                breakClock.setWindow(windowID, inFront: false)
+                if let session { allowance.closed(session.id) }
+            }
             .onChange(of: pageToOpen) { openRequestedPage() }
             .onChange(of: scenePhase) { _, phase in
                 breakClock.setWindow(windowID, inFront: phase == .active)
+                if phase == .active {
+                    allowance.rollOver()
+                    Task { await unlimited.refresh() }
+                }
+                openSharedPage()
                 openExternalRequest()
             }
             .onChange(of: externalRequests.pending) { openExternalRequest() }
-            // A request that came in mid-drawing opens once the child is back in the library.
+            // A request that came in mid-drawing opens once the artist is back in the library.
             .onChange(of: session?.id) { openExternalRequest() }
             .onChange(of: artworkStore.trashed) { _, entries in
                 // A grown-up can delete drawings from another iPad window while this canvas is open.
@@ -63,6 +122,7 @@ struct RootView: View {
                 }
             }
             .onChange(of: breakClock.isOnBreak) { _, onBreak in
+                if !onBreak { openSharedPage() }
                 if onBreak {
                     galleryPage = nil
                 } else if session != nil {
@@ -99,10 +159,15 @@ struct RootView: View {
         ZStack {
             if let session {
                 ColoringView(
+                    drawingID: session.id,
                     page: session.page,
                     initialArtworkState: session.initialState,
                     onArtworkStateChanged: { state in
                         artworkStore.setState(state, for: session.id, page: session.page)
+                        // Listed means there is something on it.
+                        if artworkStore.artworks.contains(where: { $0.id == session.id }) {
+                            allowance.colored(session.id)
+                        }
                     },
                     onPreviewChanged: { image in
                         artworkStore.setPreview(image, for: session.id)
@@ -148,20 +213,17 @@ struct RootView: View {
                 .transition(libraryTransition)
             }
         }
-        // Color Together: joining from FaceTime opens the shared page, as a fresh drawing unless it's already open.
-        .onChange(of: together.pageID) { _, id in
-            guard let id, let page = ColoringPage(rawValue: id), !breakClock.isOnBreak, scenePhase == .active else { return }
-            if session?.page != page {
-                startNew(page)
-            }
-        }
+        .onChange(of: together.sessionSerial) { openSharedPage() }
         .task { together.listen() }
         // Leaving the coloring screen ends this device's part in the shared picture.
-        .onChange(of: session?.id) { _, id in
-            if id == nil && together.isActive { together.leave() }
+        .onChange(of: session?.id) { old, _ in
+            if let old {
+                together.closed(old)
+                allowance.closed(old)
+            }
         }
         // Lets a screen underneath (the Art Show) pause while the break screen covers it.
-        .environment(\.isOnBreak, breakClock.isOnBreak)
+        .environment(\.isOnBreak, breakClock.isOnBreak || showingLimit)
         .sheet(item: $galleryPage) { page in
             PageGalleryView(
                 page: page,
@@ -176,7 +238,7 @@ struct RootView: View {
     }
 
     private func openRequestedPage() {
-        guard let id = pageToOpen else { return }
+        guard let id = pageToOpen, LegalConsent.isAccepted(acceptedLegal) else { return }
         pageToOpen = nil
         // A saved drawing ("Open in New Window" on a drawing), unless another window has it open.
         if let artworkID = OpenDrawings.artworkID(from: id) {
@@ -200,12 +262,25 @@ struct RootView: View {
     /// Opens a page Siri, Shortcuts or Spotlight asked for, the same as tapping its tile. Only the window
     /// in front takes it, and only from the library: a drawing in progress is never swapped out.
     private func openExternalRequest() {
-        guard externalRequests.pending != nil, scenePhase == .active, session == nil, !breakClock.isOnBreak,
+        guard externalRequests.pending != nil, LegalConsent.isAccepted(acceptedLegal), scenePhase == .active, session == nil, !breakClock.isOnBreak,
               let page = externalRequests.take() else { return }
         if artworkStore.isStarted(page) {
             galleryPage = page
         } else {
             startNew(page)
+        }
+    }
+
+    /// Color Together: joining from FaceTime opens the shared page in the window in front, once it is
+    /// in front and any break is over. Always a fresh drawing, so joining never changes a saved one.
+    private func openSharedPage() {
+        guard together.needsDrawing, LegalConsent.isAccepted(acceptedLegal), scenePhase == .active, !breakClock.isOnBreak,
+              let page = together.pageID.flatMap(ColoringPage.init(rawValue:)) else { return }
+        if let id = startNew(page) {
+            together.join(with: id)
+        } else {
+            // Nothing left to color it on this week; don't ask again each time the app comes to the front.
+            together.leave()
         }
     }
 
@@ -219,13 +294,38 @@ struct RootView: View {
         reduceMotion ? .opacity : .scale(scale: 1.06).combined(with: .opacity)
     }
 
-    private func startNew(_ page: ColoringPage) {
+    @discardableResult
+    private func startNew(_ page: ColoringPage) -> UUID? {
         // A scanned page only exists with its drawing; there's no fresh copy to start.
-        guard page != .scanned else { return }
+        guard page != .scanned else { return nil }
         galleryPage = nil
-        withAnimation(Self.screenChange) {
-            session = ColoringSession(id: UUID(), page: page, initialState: nil)
+        let id = UUID()
+        guard allowance.begin(id, isGift: page == SantaEdition.todaysPage) else {
+            showLimit(for: page)
+            return nil
         }
+        withAnimation(Self.screenChange) {
+            session = ColoringSession(id: id, page: page, initialState: nil)
+        }
+        return id
+    }
+
+    private func showLimit(for page: ColoringPage? = nil) {
+        galleryPage = nil
+        limitedPage = page
+        limitedArtwork = nil
+        withAnimation(Self.screenChange) { showingLimit = true }
+    }
+
+    private func hideLimit() {
+        showingLimit = false
+        limitedPage = nil
+        limitedArtwork = nil
+    }
+
+    private func showLimit(for artwork: Artwork) {
+        showLimit()
+        limitedArtwork = artwork
     }
 
     private func open(_ artwork: Artwork) {
@@ -234,6 +334,12 @@ struct RootView: View {
         // would overwrite each other's saves, so this window leaves it be.
         if OpenDrawings.shared.ids.contains(artwork.id) && session?.id != artwork.id {
             UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            return
+        }
+        // The drawing already on this window's screen stays as it is.
+        guard session?.id != artwork.id else { return }
+        guard allowance.reopen(artwork.id) else {
+            showLimit(for: artwork)
             return
         }
         galleryPage = nil
@@ -436,7 +542,7 @@ enum DailyLimit {
 }
 
 /// The heads-up a minute before a break: a small moon and a few words, gone again in a moment.
-/// It doesn't block anything, so the child can finish the part they are coloring.
+/// It doesn't block anything, so the artist can finish the part they are coloring.
 private struct BreakWarningBanner: View {
     var body: some View {
         HStack(spacing: 10) {

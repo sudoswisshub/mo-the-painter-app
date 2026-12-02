@@ -165,7 +165,7 @@ struct PrintCertificatesView: View {
                         Label("Print a Sticker Sheet", systemImage: "circle.grid.3x3.fill")
                     }
                 } footer: {
-                    Text("Every sticker your child has earned on one page, ready to cut out.")
+                    Text("Every sticker earned so far on one page, ready to cut out.")
                 }
             }
             Section {
@@ -194,7 +194,7 @@ struct PrintCertificatesView: View {
                     .accessibilityLabel(Text("Print \(sticker.title)"))
                 }
             } footer: {
-                Text("Prints a certificate for the sticker. It shows your child's name when one is set under Saved pictures.")
+                Text("Prints a certificate for the sticker. It shows the artist's name when one is set under Saved pictures.")
             }
         }
         .overlay {

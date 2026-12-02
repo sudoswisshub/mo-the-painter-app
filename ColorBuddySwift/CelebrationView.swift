@@ -186,6 +186,9 @@ struct ConfettiView: View {
         .paletteGreen, .paletteOrange, .paletteRed, .softOrange
     ]
 
+    /// How fast the paper falls; 1 is the celebration after a picture.
+    var pace = 1.0
+
     @State private var start = Date()
     @State private var pieces: [Piece] = (0..<90).map { _ in
         Piece(
@@ -204,7 +207,7 @@ struct ConfettiView: View {
     var body: some View {
         TimelineView(.animation) { timeline in
             Canvas { context, size in
-                let elapsed = timeline.date.timeIntervalSince(start)
+                let elapsed = timeline.date.timeIntervalSince(start) * pace
                 for piece in pieces {
                     let time = elapsed - piece.delay
                     guard time > 0 else { continue }

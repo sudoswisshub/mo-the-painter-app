@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A heart on a page in Favorites.
-/// "3 days in a row" with a flame, once a child has colored two or more days running.
+/// "3 days in a row" with a flame, once an artist has colored two or more days running.
 struct StreakPill: View {
     var body: some View {
         let days = DailyColoringTime.streak()
@@ -87,6 +87,7 @@ struct PageOfTheDayBadge: View {
 }
 
 struct LibraryBackground: View {
+    @AppStorage(SantaEdition.enabledKey) private var santaEdition = true
     /// In the evening the library turns into a quiet night sky (see `Evening`). Checked once a minute,
     /// so it changes over on its own.
     private static func isEvening(_ date: Date) -> Bool { Evening.isEvening(date) }
@@ -95,21 +96,25 @@ struct LibraryBackground: View {
     var body: some View {
         TimelineView(.everyMinute) { context in
             let evening = Self.isEvening(context.date)
+            let santa = santaEdition && SantaEdition.isSeason(context.date)
             GeometryReader { proxy in
                 // The curves are drawn for a 760-point-wide screen and stretched to the real width.
                 let scale = max(1, proxy.size.width / 760)
-                shapes(evening: evening)
+                shapes(evening: evening, santa: santa)
                     .frame(width: proxy.size.width / scale, height: proxy.size.height / scale)
                     .scaleEffect(scale, anchor: .topLeading)
             }
-            .background(evening ? Self.nightSky : Color.appLavender)
+            .background(evening ? Self.nightSky : (santa ? SantaEdition.evergreen : Color.appLavender))
+            .overlay {
+                if santa { Snowfall() }
+            }
             .animation(.easeInOut(duration: 1.5), value: evening)
         }
     }
 
-    private func shapes(evening: Bool) -> some View {
+    private func shapes(evening: Bool, santa: Bool) -> some View {
         ZStack {
-            evening ? Self.nightSky : Color.appLavender
+            evening ? Self.nightSky : (santa ? SantaEdition.evergreen : Color.appLavender)
 
             if evening {
                 NightStars()
@@ -135,7 +140,8 @@ struct LibraryBackground: View {
                     path.addLine(to: CGPoint(x: 0, y: 180))
                     path.closeSubpath()
                 }
-                .fill(Color.black.opacity(0.12))
+                // A bank of snow in the Santa Edition.
+                .fill(santa ? Color.white.opacity(0.3) : Color.black.opacity(0.12))
                 .frame(height: 180)
             }
         }

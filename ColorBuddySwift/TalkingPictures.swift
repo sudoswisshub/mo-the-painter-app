@@ -2,7 +2,7 @@ import AVFoundation
 import Observation
 import SwiftUI
 
-/// Talking Pictures: a child can record a few words about a finished drawing ("this is my dog Max"),
+/// Talking Pictures: an artist can record a few words about a finished drawing ("this is my dog Max"),
 /// heard again in the gallery, the Art Show and Color World. Off until a grown-up turns it on.
 /// Recordings stay on the device next to the drawings, go into backups, and are erased with the drawing.
 @Observable

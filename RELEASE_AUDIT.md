@@ -211,7 +211,7 @@ Read-only review of the Swift sources outside the drawing canvas, from the code 
 - Find a Picture, Print a Page, Choose Pictures, Share Pictures, Siri's picture query and the page gallery computed the same lists several times per redraw or per row; each is computed once now. The gallery's per-card `firstIndex` scan and per-card formatter are gone.
 - Art Show: the three copies of the keep-awake/music code share one helper.
 - `NamePage` no longer force-casts a font attribute without checking its type.
-- `public/privacy.html` now says where the child's name appears (Art Show, picture book, certificates, My Name) and mentions backups and printing. Its date is updated; republish the page.
+- `public/privacy.html` now says where the artist's name appears (Art Show, picture book, certificates, My Name) and mentions backups and printing. Its date is updated; republish the page.
 
 Not changed, for the owner to decide:
 - ~~`AppInfo.privacyPolicyURL` is still `nil`.~~ Done 29 November 2026: the pages are hosted at https://sudoswisshub.github.io/mo-the-painter/ and linked from the grown-ups area.
@@ -269,3 +269,26 @@ Still open for the owner:
 - `python3 Tools/check_localizations.py ColorBuddySwift/*.xcstrings` checks for missing translations, unreviewed states and placeholder mismatches; all catalogs pass. Strings identical to English were reviewed (all are shared words such as Pizza or Panda). Fluency still needs native speakers.
 - `project.yml` now sets the Info.plist version keys, so `xcodegen generate` no longer resets them to 1.0 (1). The Xcode project is generated from it.
 - Large views were split by moving whole types into their own files (palette, menus, settings, grown-up sub-screens, sticker data, certificates, daily color); no behavior changed.
+
+## Apple rules check (2 December 2026)
+
+Checked App Store Connect with `asc`, the code and bundle, the public pages, the store assets, and Apple's App Review Guidelines (page dated 16 October 2026) and help pages. 55/55 unit tests and 15/15 canvas tests pass; a Release archive of 1.0 (9) succeeds (`build/Mo-1.0-9.xcarchive`, development-signed).
+
+Fixed:
+- The monthly plan had a 3-day trial in App Store Connect, against the listing, Terms, Support and `Mo.storekit`. Its 175 territory offers were removed (list kept in `build/monthly-trial-offers-removed-2026-12-02.json`); the yearly trial is unchanged.
+- Both subscriptions' review screenshot showed that monthly trial; replaced.
+- App Review notes were empty; added from `AppStore/LISTING.md`, now describing the Santa Edition, widget and Siri shortcuts (guideline 2.3.1). The contact was already filled in.
+- The Fridge Door widget lacked 10 of the 18 translations; added, without native review.
+- Apple's screenshot specifications require a medium Dynamic Island iPhone size; made in `AppStore/<folder>/framed/iPhone-6.3/` (not uploaded).
+- `ThirdPartySVG/README.md` implied more pages came from Openclipart than do.
+
+Still blocking submission:
+- Upload the `iPhone-6.3` screenshots: 4 for each of the 20 store languages (76 files; Spanish serves two).
+- Upload build 9 and attach it to version 1.0 (only build 8 is in App Store Connect). `build/Mo-1.0-9.ipa` is exported with cloud-managed distribution signing and App Store profiles for the app and widget; not uploaded.
+- Submit both subscriptions and their group together with version 1.0. The draft review submission that held them disappeared during this check. No command here deletes submissions; whether it was removed in the web interface or dropped when the offers changed is unknown. There is none now.
+
+Not verifiable from here:
+- App Privacy published as Data Not Collected; EU trader status; China mainland ICP filing number (required by Apple for some apps; the app is set to sell there).
+- Camera, microphone, FaceTime and the Home Screen widget on a real device (guideline 2.1 asks for on-device testing).
+
+Judgement risk: after the fifth new picture, saved pictures cannot be colored until Monday. It is disclosed in the app and listing, but a reviewer could object.

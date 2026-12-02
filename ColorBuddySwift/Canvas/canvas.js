@@ -55,7 +55,6 @@ let penSeen = false;
 let mirrorMode = 'off';
 let mirrorLine = null;
 let mirrorLineAcross = null;
-let mirrorScratch = null;
 
 const regions = new Map();
 const fills = new Map();
@@ -69,6 +68,10 @@ let view = null;
 let inverse = null;
 let unitsPerPoint = 1;
 let liveRect = null;
+// What the last frame of the stroke in progress left on the live canvas; see renderLive.
+let liveTail = null;
+// While part of the page is being redrawn, the device-pixel box nothing needs to be drawn outside of.
+let drawBounds = null;
 let frameRequested = false;
 let saveTimer = null;
 let isDirty = false;
@@ -80,7 +83,7 @@ let stageWidth = 0;
 let stageHeight = 0;
 
 // Zoom maps the unzoomed stage onto the screen: screen = base * s + (x, y), in stage points.
-// zoom is what the layers render crisply; target is what the child sees. The gap between them is a CSS transform.
+// zoom is what the layers render crisply; target is what the screen shows. The gap between them is a CSS transform.
 let zoom = IDENTITY;
 let target = IDENTITY;
 let zoomToken = 0;
@@ -540,7 +543,7 @@ const STAMP_PATHS = new Map([
 // A stamp stroke has one point for a tap, or a point per stamp for a trail dragged across the page.
 // MARK: Letter stamps
 
-// The ABC stamp places one letter per stamp, in order: the child's name when one is set,
+// The ABC stamp places one letter per stamp, in order: the artist's name when one is set,
 // otherwise the alphabet. Each stamp keeps the letters it placed (t), so saves and replays match.
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const letterSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
@@ -746,39 +749,20 @@ function showMirrorLine(visible) {
   }
 }
 
-// The mirrored half of a live stroke, clipped to its own region on a scratch canvas first,
-// so clipping it can't cut into the original where the two overlap near the middle.
-function drawMirrorToLive(stroke, points) {
-  const rect = strokeRect(stroke, points);
-  const pixels = pixelRect(rect);
-  if (!pixels) { return rect; }
-  const target = live.canvas;
-  if (!mirrorScratch || mirrorScratch.canvas.width !== target.width || mirrorScratch.canvas.height !== target.height) {
-    const canvas = document.createElement('canvas');
-    canvas.width = target.width;
-    canvas.height = target.height;
-    mirrorScratch = canvas.getContext('2d');
-  }
-  const scratch = mirrorScratch;
-  clearRect(scratch, pixels);
-  scratch.setTransform(view[0], view[1], view[2], view[3], view[4], view[5]);
-  scratch.lineCap = 'round';
-  scratch.lineJoin = 'round';
-  drawStroke(scratch, stroke, points);
-  const mask = maskFor(stroke.r);
-  if (mask) { composite(scratch, mask, 'destination-in', rect); }
-
-  live.save();
-  live.setTransform(1, 0, 0, 1, 0, 0);
-  live.drawImage(scratch.canvas, pixels[0], pixels[1], pixels[2], pixels[3], pixels[0], pixels[1], pixels[2], pixels[3]);
-  live.restore();
-  return rect;
-}
-
 function unionRect(a, b) {
   const x = Math.min(a[0], b[0]);
   const y = Math.min(a[1], b[1]);
   return [x, y, Math.max(a[0] + a[2], b[0] + b[2]) - x, Math.max(a[1] + a[3], b[1] + b[3]) - y];
+}
+
+// The part two rectangles share, or null when they don't meet.
+function intersectRect(a, b) {
+  if (!a || !b) { return null; }
+  const x = Math.max(a[0], b[0]);
+  const y = Math.max(a[1], b[1]);
+  const w = Math.min(a[0] + a[2], b[0] + b[2]) - x;
+  const h = Math.min(a[1] + a[3], b[1] + b[3]) - y;
+  return w > 0 && h > 0 ? [x, y, w, h] : null;
 }
 
 // MARK: Layers
@@ -843,6 +827,7 @@ function layout() {
 
   updateMatrices();
   liveRect = null;
+  liveTail = null;
   refreshRegionMap();
   renderLive();
 }
@@ -901,7 +886,7 @@ async function regionMapFor(box) {
 }
 
 // Rasterizes the page with a unique flat color per region (no outlines, no antialiasing)
-// so any pixel can be traced back to the region a child sees there.
+// so any pixel can be traced back to the region seen there.
 async function rasterizeRegions(box) {
   const mapRatio = Math.min(1, Math.sqrt(MAX_MAP_PIXELS / (stageWidth * stageHeight)));
   const width = Math.max(1, Math.round(stageWidth * mapRatio));
@@ -1227,6 +1212,16 @@ function tracePaint(context, stroke, points) {
 
 // MARK: Spray
 
+// drawBounds in art units, grown by pad, as [left, top, right, bottom]; null when the whole page is drawn.
+function artBounds(pad) {
+  if (!drawBounds || !view || !view[0] || !view[3]) { return null; }
+  const x0 = (drawBounds[0] - view[4]) / view[0];
+  const x1 = (drawBounds[0] + drawBounds[2] - view[4]) / view[0];
+  const y0 = (drawBounds[1] - view[5]) / view[3];
+  const y1 = (drawBounds[1] + drawBounds[3] - view[5]) / view[3];
+  return [Math.min(x0, x1) - pad, Math.min(y0, y1) - pad, Math.max(x0, x1) + pad, Math.max(y0, y1) + pad];
+}
+
 // A puff of specks around the path, thickest in the middle, like a spray can.
 // The specks come from a seed per stroke, so redraws, replays and reloads look the same.
 // Speck radius is artwork geometry, not a minimum recomputed at the current zoom.
@@ -1249,6 +1244,8 @@ function traceSpray(context, stroke, points) {
     return seed / 2147483647;
   };
   const path = new Path2D();
+  // Every speck still takes its turn with the random numbers, so the ones drawn are the same either way.
+  const box = artBounds(dot * 1.4);
   const puff = (x, y, count) => {
     for (let i = 0; i < count; i += 1) {
       // A power above one packs specks toward the middle without leaving the edge bare.
@@ -1257,6 +1254,7 @@ function traceSpray(context, stroke, points) {
       const size = dot * (0.6 + random() * 0.8);
       const px = x + Math.cos(angle) * distance;
       const py = y + Math.sin(angle) * distance;
+      if (box && (px < box[0] || py < box[1] || px > box[2] || py > box[3])) { continue; }
       path.moveTo(px + size, py);
       path.arc(px, py, size, 0, Math.PI * 2);
     }
@@ -1283,23 +1281,38 @@ function traceSpray(context, stroke, points) {
 
 // MARK: Sparkle
 
+// The corners of the sparkle stamp's four-point star, as x, y pairs around 0,0.
+const SPARKLE_CORNERS = starPath(0, 0, 1, 0.28, 4).match(/-?\d+\.\d+/g).map(Number);
+
 // Little four-point stars scattered along the path, each turned and sized a bit differently.
 // Like the spray, they come from a seed per stroke, so redraws, replays and reloads look the same.
 function traceSparkle(context, stroke, points) {
   const width = stroke.w;
-  const shape = STAMP_PATHS.get('sparkle');
   let seed = ((stroke.q || 1) * 7919) % 2147483647 || 1;
   const random = () => {
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
   };
   const path = new Path2D();
+  const box = artBounds(width * 0.38);
   const scatter = (x, y) => {
     const angle = random() * Math.PI * 2;
     const distance = width * 0.5 * Math.sqrt(random());
     const size = width * (0.16 + random() * 0.22);
-    const matrix = new DOMMatrix().translate(x + Math.cos(angle) * distance, y + Math.sin(angle) * distance).rotate(random() * 90).scale(size);
-    path.addPath(shape, matrix);
+    const turn = random() * Math.PI / 2;
+    const cx = x + Math.cos(angle) * distance;
+    const cy = y + Math.sin(angle) * distance;
+    if (box && (cx < box[0] || cy < box[1] || cx > box[2] || cy > box[3])) { return; }
+    // The sparkle stamp's star, turned and sized, corner by corner: a matrix and a copied path
+    // for each star made a long trail many times slower to build than to paint.
+    const cos = Math.cos(turn) * size;
+    const sin = Math.sin(turn) * size;
+    for (let i = 0; i < SPARKLE_CORNERS.length; i += 2) {
+      const px = cx + SPARKLE_CORNERS[i] * cos - SPARKLE_CORNERS[i + 1] * sin;
+      const py = cy + SPARKLE_CORNERS[i] * sin + SPARKLE_CORNERS[i + 1] * cos;
+      if (i) { path.lineTo(px, py); } else { path.moveTo(px, py); }
+    }
+    path.closePath();
   };
   if (points.length === 2) {
     for (let i = 0; i < 5; i += 1) { scatter(points[0], points[1]); }
@@ -1324,42 +1337,27 @@ function traceSparkle(context, stroke, points) {
 
 // MARK: Crayon
 
-let crayonScratch = null;
 let grainPattern = null;
 let grainRatio = 0;
 
 // Crayon is drawn on a scratch canvas, has grainy specks knocked out of it, and is copied over,
 // so the paper or the color underneath shows through like wax on paper.
 function drawCrayon(context, stroke, points) {
-  const rect = pixelRect(strokeRect(stroke, points));
+  let rect = intersectRect(pixelRect(strokeRect(stroke, points)), canvasRect(context));
+  if (drawBounds) { rect = intersectRect(rect, drawBounds); }
   if (!rect) { return; }
-  const target = context.canvas;
-  if (!crayonScratch || crayonScratch.canvas.width !== target.width || crayonScratch.canvas.height !== target.height) {
-    const canvas = document.createElement('canvas');
-    canvas.width = target.width;
-    canvas.height = target.height;
-    crayonScratch = canvas.getContext('2d');
-  }
-  const scratch = crayonScratch;
-  scratch.setTransform(1, 0, 0, 1, 0, 0);
-  scratch.globalCompositeOperation = 'source-over';
-  scratch.clearRect(rect[0], rect[1], rect[2], rect[3]);
-  scratch.setTransform(view[0], view[1], view[2], view[3], view[4], view[5]);
-  scratch.lineCap = 'round';
-  scratch.lineJoin = 'round';
+  const scratch = scratchFor('crayon', rect);
   tracePaint(scratch, stroke, points);
 
+  // The grain stays where it is on the page, wherever this piece of it sits.
   scratch.save();
-  scratch.setTransform(1, 0, 0, 1, 0, 0);
+  scratch.setTransform(1, 0, 0, 1, -rect[0], -rect[1]);
   scratch.globalCompositeOperation = 'destination-out';
   scratch.fillStyle = grain();
   scratch.fillRect(rect[0], rect[1], rect[2], rect[3]);
   scratch.restore();
 
-  context.save();
-  context.setTransform(1, 0, 0, 1, 0, 0);
-  context.drawImage(scratch.canvas, rect[0], rect[1], rect[2], rect[3], rect[0], rect[1], rect[2], rect[3]);
-  context.restore();
+  copyCanvas(scratch, context, rect);
 }
 
 // Random specks of transparency, the same every time, about one point across on any screen.
@@ -1396,11 +1394,12 @@ function strokeRect(stroke, points) {
     if (points[i + 1] < minY) { minY = points[i + 1]; }
     if (points[i + 1] > maxY) { maxY = points[i + 1]; }
   }
-  // Neon's glow reaches about a brush-width past the stroke, watercolor's soft edge a little less;
+  // Neon's glow reaches about a brush-width past the stroke (its faintest edge a little further, and
+  // anything left outside this box would never be cleared), watercolor's soft edge a little less;
   // a firm press widens it.
   let widest = 1;
   if (stroke.f) { stroke.f.forEach(factor => { if (factor > widest) { widest = factor; } }); }
-  const extent = stroke.s ? stroke.w * STAMP_SCALE * STAMP_REACH : stroke.b === 'spray' ? stroke.w * 0.8 + sprayDot(stroke) * 1.4 : stroke.w / 2 * widest * (stroke.b === 'neon' ? 3 : stroke.b === 'sparkle' ? 2.2 : stroke.b === 'watercolor' ? 2.6 : 1);
+  const extent = stroke.s ? stroke.w * STAMP_SCALE * STAMP_REACH : stroke.b === 'spray' ? stroke.w * 0.8 + sprayDot(stroke) * 1.4 : stroke.w / 2 * widest * (stroke.b === 'neon' ? 3.4 : stroke.b === 'sparkle' ? 2.2 : stroke.b === 'watercolor' ? 2.6 : 1);
   const pad = extent * Math.abs(view[0]) + 2;
   return [minX * view[0] + view[4] - pad, minY * view[3] + view[5] - pad, (maxX - minX) * view[0] + pad * 2, (maxY - minY) * view[3] + pad * 2];
 }
@@ -1419,41 +1418,123 @@ function pixelRect(rect) {
   return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null;
 }
 
+// MARK: Scratch canvases
+
+// Copying one canvas onto another costs WebKit as much as the whole source canvas whenever the source
+// has changed since its last copy, however small the copied piece: 14 ms for a page-sized canvas on
+// an iPad. So anything clipped or textured on the way to the page goes through a scratch canvas only
+// as big as the piece being made, never through a page-sized one.
+const scratches = new Map();
+const PAGE_ORIGIN = [0, 0];
+
+// A clear canvas covering rect (whole device pixels of the page), set up to draw strokes like the
+// paint canvas. Each name is its own canvas, so a crayon stroke can be made while another piece waits.
+function scratchFor(name, rect) {
+  let context = scratches.get(name);
+  if (!context) {
+    context = document.createElement('canvas').getContext('2d');
+    scratches.set(name, context);
+  }
+  const canvas = context.canvas;
+  if (canvas.width !== rect[2] || canvas.height !== rect[3]) {
+    canvas.width = rect[2];
+    canvas.height = rect[3];
+  } else {
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, rect[2], rect[3]);
+  }
+  context.origin = [rect[0], rect[1]];
+  context.setTransform(view[0], view[1], view[2], view[3], view[4] - rect[0], view[5] - rect[1]);
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  return context;
+}
+
+// Neon's glow and watercolor's soft edge are blurred from the stroke around them. A scratch for such
+// a stroke is this many pixels bigger all round than the piece that is kept, so the glow just inside
+// the piece is made from all of the stroke near it.
+function glowMargin(stroke) {
+  if (stroke.s || (stroke.b !== 'neon' && stroke.b !== 'watercolor')) { return 0; }
+  return Math.ceil(stroke.w * Math.abs(view[0]) * (stroke.b === 'neon' ? 0.9 : 0.4)) + 2;
+}
+
+// rect grown by margin on every side, kept to whole pixels on the page.
+function grownRect(rect, margin) {
+  return margin ? pixelRect([rect[0] - margin, rect[1] - margin, rect[2] + margin * 2, rect[3] + margin * 2]) : rect;
+}
+
+// Where a canvas's first pixel sits on the page: 0,0 for the paint and live canvases.
+function originOf(context) {
+  return context.origin || PAGE_ORIGIN;
+}
+
+// The page pixels a canvas covers.
+function canvasRect(context) {
+  const origin = originOf(context);
+  return [origin[0], origin[1], context.canvas.width, context.canvas.height];
+}
+
+// Copies a piece of the page (rect, in page pixels) from one canvas to the same place on another.
+function copyCanvas(source, target, rect, operation = 'source-over') {
+  const pixels = intersectRect(intersectRect(pixelRect(rect), canvasRect(source)), canvasRect(target));
+  if (!pixels) { return; }
+  const from = originOf(source);
+  const to = originOf(target);
+  target.save();
+  target.setTransform(1, 0, 0, 1, 0, 0);
+  target.globalCompositeOperation = operation;
+  target.drawImage(source.canvas, pixels[0] - from[0], pixels[1] - from[1], pixels[2], pixels[3],
+    pixels[0] - to[0], pixels[1] - to[1], pixels[2], pixels[3]);
+  target.restore();
+}
+
+// rect is in page pixels; without one the whole canvas is cleared.
 function clearRect(context, rect) {
   context.save();
   context.setTransform(1, 0, 0, 1, 0, 0);
   if (rect) {
-    context.clearRect(rect[0], rect[1], rect[2], rect[3]);
+    const origin = originOf(context);
+    context.clearRect(rect[0] - origin[0], rect[1] - origin[1], rect[2], rect[3]);
   } else {
     context.clearRect(0, 0, context.canvas.width, context.canvas.height);
   }
   context.restore();
 }
 
-// Keeps (destination-in) or removes (destination-out) the mask's pixels, optionally only inside clipRect.
+// Keeps (destination-in) or removes (destination-out) the mask's pixels, optionally only inside clipRect
+// (in page pixels).
 function composite(context, mask, operation, clipRect) {
   const scale = ratio / regionMap.ratio;
+  const origin = originOf(context);
+  let x = 0;
+  let y = 0;
+  let w = mask.w;
+  let h = mask.h;
   context.save();
-  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.setTransform(1, 0, 0, 1, -origin[0], -origin[1]);
   if (clipRect) {
     context.beginPath();
     context.rect(clipRect[0], clipRect[1], clipRect[2], clipRect[3]);
     context.clip();
+    // Drawing a mask costs as much as the piece of it that is drawn, clipped away or not, and a big
+    // part's mask is most of the page. Only the piece under the clip is drawn, with a margin so the
+    // smoothing at the piece's own edge falls outside the clip.
+    x = Math.max(0, Math.floor(clipRect[0] / scale - mask.x) - 2);
+    y = Math.max(0, Math.floor(clipRect[1] / scale - mask.y) - 2);
+    w = Math.min(mask.w, Math.ceil((clipRect[0] + clipRect[2]) / scale - mask.x) + 2) - x;
+    h = Math.min(mask.h, Math.ceil((clipRect[1] + clipRect[3]) / scale - mask.y) + 2) - y;
   }
-  context.globalCompositeOperation = operation;
-  context.drawImage(mask.canvas, mask.x * scale, mask.y * scale, mask.w * scale, mask.h * scale);
+  if (w > 0 && h > 0) {
+    context.globalCompositeOperation = operation;
+    context.drawImage(mask.canvas, x, y, w, h, (mask.x + x) * scale, (mask.y + y) * scale, w * scale, h * scale);
+  } else if (operation === 'destination-in') {
+    // The clip misses the mask altogether: nothing under it is kept.
+    context.clearRect(clipRect[0], clipRect[1], clipRect[2], clipRect[3]);
+  }
   context.restore();
 }
 
-function copyLiveToPaint(rect) {
-  const pixels = pixelRect(rect);
-  if (!pixels) { return; }
-  paint.save();
-  paint.setTransform(1, 0, 0, 1, 0, 0);
-  paint.drawImage(liveCanvas, pixels[0], pixels[1], pixels[2], pixels[3], pixels[0], pixels[1], pixels[2], pixels[3]);
-  paint.restore();
-}
-
+// The whole stroke on the live canvas, kept inside its region. Returns the box it may have touched.
 function drawToLive(stroke, points) {
   drawStroke(live, stroke, points);
   const rect = strokeRect(stroke, points);
@@ -1465,23 +1546,134 @@ function drawToLive(stroke, points) {
 function commitStroke(stroke) {
   const mask = mapPending ? null : maskFor(stroke.r);
   if (!mask) {
+    drawUnclipped(stroke);
+    return;
+  }
+  // Clipped on a scratch the size of what the stroke can show: its own box, inside its region's.
+  const rect = intersectRect(pixelRect(strokeRect(stroke, stroke.p)), pixelRect(maskRect(mask)));
+  if (!rect) { return; }
+  const scratch = scratchFor('part', grownRect(rect, glowMargin(stroke)));
+  drawStroke(scratch, stroke);
+  composite(scratch, mask, 'destination-in', rect);
+  copyCanvas(scratch, paint, rect);
+}
+
+// MARK: Eraser marks
+
+// An eraser mark is white paint, so it also rubs out the fill under it. A fill made after it shows
+// through: there the mark only takes away the brush paint. stroke.e is the last order it was made
+// after, so any fill with a later order covers it, and undoing that fill uncovers it again.
+
+// The parts each eraser mark was last drawn as covered in, to redraw only when that changes.
+const drawnCoverage = new WeakMap();
+
+// During a replay, only what has been shown so far counts.
+let replayStrokes = null;
+let replayFills = null;
+
+// The plain white, unclipped marks only the eraser makes (brush strokes always have a region).
+function isEraserMark(stroke) {
+  return stroke.r === undefined && !stroke.s && !stroke.b && stroke.c === WHITE;
+}
+
+function coversMark(id, stroke) {
+  return stroke.e !== undefined && (fillOrder.get(id) || 0) > stroke.e && (!replayFills || replayFills.has(id));
+}
+
+// The parts near an eraser mark whose fill is newer than it; nothing without a region map.
+function coveredParts(stroke) {
+  if (stroke.e === undefined || !regionMap || mapPending || !view) { return []; }
+  const [x, y, w, h] = strokeRect(stroke, stroke.p);
+  const scale = regionMap.ratio / ratio;
+  return regionKeys.filter((key, id) => {
+    if (!key || !coversMark(key, stroke)) { return false; }
+    const box = regionMap.bounds[id];
+    return box && box[2] >= 0 && box[0] <= (x + w) * scale && box[2] + 1 >= x * scale
+      && box[1] <= (y + h) * scale && box[3] + 1 >= y * scale;
+  });
+}
+
+function drawUnclipped(stroke) {
+  const covered = coveredParts(stroke);
+  if (stroke.e !== undefined) { drawnCoverage.set(stroke, covered.join(' ')); }
+  if (!covered.length) {
     drawStroke(paint, stroke);
     return;
   }
-  clearLive();
-  const rect = drawToLive(stroke, stroke.p);
-  copyLiveToPaint(rect);
-  clearRect(live, pixelRect(rect));
+  const rect = pixelRect(strokeRect(stroke, stroke.p));
+  if (!rect) { return; }
+  // White everywhere the fill isn't newer...
+  const scratch = scratchFor('part', rect);
+  drawStroke(scratch, stroke);
+  covered.forEach(key => composite(scratch, maskFor(key), 'destination-out', rect));
+  copyCanvas(scratch, paint, rect);
+  // ...and a hole in the brush paint where it is.
+  covered.forEach(key => {
+    const mask = maskFor(key);
+    const part = intersectRect(rect, pixelRect(maskRect(mask)));
+    if (!part) { return; }
+    const hole = scratchFor('part', part);
+    drawStroke(hole, stroke);
+    composite(hole, mask, 'destination-in', part);
+    copyCanvas(hole, paint, part, 'destination-out');
+  });
 }
 
-// Draws a region's strokes on the live canvas (as scratch), clips them once, and copies them down.
+// Call after fills change: redraws the paint if an eraser mark is now covered, or no longer is.
+function refreshEraserMarks() {
+  if (!view || mapPending) { return; }
+  const stale = (replayStrokes || strokes).some(stroke => stroke.e !== undefined
+    && drawnCoverage.get(stroke) !== coveredParts(stroke).join(' '));
+  if (stale) { redrawPaint(); }
+}
+
+// Whether filling a part changes anything: a new color, or the same one over an erased bit.
+function wouldFill(id, color) {
+  if (fillOf(id) !== color) { return true; }
+  return color !== WHITE && strokes.some(stroke => stroke.e !== undefined
+    && !coversMark(id, stroke) && markTouchesPart(stroke, id));
+}
+
+// Whether a mark really reaches into a part, looking along its path at its middle and edges.
+function markTouchesPart(stroke, id) {
+  const index = regionKeys.indexOf(id);
+  if (index < 1 || !regionMap || mapPending || !view) { return false; }
+  const scale = regionMap.ratio / ratio;
+  const points = stroke.p;
+  for (let i = 0; i < points.length; i += 2) {
+    const from = Math.max(0, i - 2);
+    const radius = widthAt(stroke, i / 2) / 2 * 0.9;
+    const steps = Math.max(1, Math.ceil(Math.hypot(points[i] - points[from], points[i + 1] - points[from + 1]) / Math.max(radius, 0.1)));
+    for (let step = 1; step <= steps; step += 1) {
+      const x = points[from] + (points[i] - points[from]) * step / steps;
+      const y = points[from + 1] + (points[i + 1] - points[from + 1]) * step / steps;
+      for (let side = 0; side <= 8; side += 1) {
+        const reach = side ? radius : 0;
+        const column = Math.floor(((x + Math.cos(side * Math.PI / 4) * reach) * view[0] + view[4]) * scale);
+        const row = Math.floor(((y + Math.sin(side * Math.PI / 4) * reach) * view[3] + view[5]) * scale);
+        if (column >= 0 && row >= 0 && column < regionMap.width && row < regionMap.height
+            && regionMap.ids[row * regionMap.width + column] === index) { return true; }
+      }
+    }
+  }
+  return false;
+}
+
+// Draws a region's strokes on a scratch canvas, clips them once, and copies them down.
+// The scratch is as big as the strokes reach inside the region, so a few marks in a big part stay cheap.
 function compositeRegion(mask, list) {
-  clearLive();
-  list.forEach(stroke => drawStroke(live, stroke));
-  composite(live, mask, 'destination-in');
-  const rect = maskRect(mask);
-  copyLiveToPaint(rect);
-  clearRect(live, pixelRect(rect));
+  let reach = null;
+  list.forEach(stroke => {
+    const rect = strokeRect(stroke, stroke.p);
+    reach = reach ? unionRect(reach, rect) : rect;
+  });
+  const rect = reach && intersectRect(pixelRect(reach), pixelRect(maskRect(mask)));
+  if (!rect) { return; }
+  const margin = list.reduce((most, stroke) => Math.max(most, glowMargin(stroke)), 0);
+  const scratch = scratchFor('part', grownRect(rect, margin));
+  list.forEach(stroke => drawStroke(scratch, stroke));
+  composite(scratch, mask, 'destination-in', rect);
+  copyCanvas(scratch, paint, rect);
 }
 
 function redrawPaint() {
@@ -1495,11 +1687,11 @@ function redrawPaint() {
     groups.forEach(({ mask, list }) => compositeRegion(mask, list));
     groups = new Map();
   };
-  strokes.forEach(stroke => {
+  (replayStrokes || strokes).forEach(stroke => {
     const mask = maskFor(stroke.r);
     if (!mask) {
       flush();
-      drawStroke(paint, stroke);
+      drawUnclipped(stroke);
       return;
     }
     if (!groups.has(stroke.r)) { groups.set(stroke.r, { mask, list: [] }); }
@@ -1521,6 +1713,7 @@ function redrawRegion(key) {
 }
 
 function clearLive() {
+  liveTail = null;
   if (!liveRect) { return; }
   clearRect(live, liveRect);
   liveRect = null;
@@ -1532,20 +1725,119 @@ function requestLiveFrame() {
   requestAnimationFrame(renderLive);
 }
 
-// Only the in-progress stroke is redrawn each frame, and only its bounding box is cleared.
+// One stroke of the frame (the artist's own, or a mirrored copy) inside pixels, a box of page pixels.
+// The artist's own goes straight onto the live canvas. A mirrored copy is clipped to its region on a
+// scratch first, so clipping it can't cut into the original where the two overlap near the middle.
+function drawLiveLayer(layer, isCopy, pixels) {
+  const mask = maskFor(layer.stroke.r);
+  const onScratch = isCopy;
+  const context = onScratch ? scratchFor('part', pixels) : live;
+  if (!onScratch) {
+    live.save();
+    live.setTransform(1, 0, 0, 1, 0, 0);
+    live.beginPath();
+    live.rect(pixels[0], pixels[1], pixels[2], pixels[3]);
+    live.clip();
+    live.setTransform(view[0], view[1], view[2], view[3], view[4], view[5]);
+  }
+  drawBounds = onScratch ? canvasRect(context) : pixels;
+  try {
+    drawStroke(context, layer.stroke, layer.points);
+  } finally {
+    drawBounds = null;
+    if (!onScratch) { live.restore(); }
+  }
+  if (mask) { composite(context, mask, 'destination-in', pixels); }
+  if (onScratch) { copyCanvas(context, live, pixels); }
+}
+
+// Whether any stretch of a stroke comes near a box of page pixels. Each curve bends around one point
+// between its two neighbors, so the points are checked three at a time by the box around them: this
+// can say yes for a near miss, never no for a stroke that paints there.
+function strokeReaches(stroke, points, pixels) {
+  const pad = strokeRect(stroke, points.slice(0, 2))[2] / 2;
+  const left = pixels[0] - pad;
+  const top = pixels[1] - pad;
+  const right = pixels[0] + pixels[2] + pad;
+  const bottom = pixels[1] + pixels[3] + pad;
+  let x1 = points[0] * view[0] + view[4];
+  let y1 = points[1] * view[3] + view[5];
+  let x2 = x1;
+  let y2 = y1;
+  for (let i = 0; i < points.length; i += 2) {
+    const x = points[i] * view[0] + view[4];
+    const y = points[i + 1] * view[3] + view[5];
+    if (Math.max(x, x1, x2) >= left && Math.min(x, x1, x2) <= right
+        && Math.max(y, y1, y2) >= top && Math.min(y, y1, y2) <= bottom) { return true; }
+    x2 = x1;
+    y2 = y1;
+    x1 = x;
+    y1 = y;
+  }
+  return false;
+}
+
+// How many of a stroke's last points the next point can still reshape: the curve into the last
+// point is redrawn once the stroke goes on past it.
+const LIVE_TAIL_POINTS = 3;
+
+// The stroke in progress. The first frame draws all of it. After that only its end can have
+// changed (new points, a new guess at where the Pencil is heading, a firmer press on the last
+// point), so only the box around the end is cleared and redrawn, with the whole stroke drawn
+// through that box so dashes, glow, see-through paint and crossings come out as they would in one go.
+// A long scribble then costs the same each frame as a short one.
 function renderLive() {
   frameRequested = false;
-  clearLive();
-  if (!active || !view) { return; }
+  if (!active || !view) {
+    clearLive();
+    return;
+  }
 
+  const stroke = active.stroke;
   // Predicted touches would put stamps where the finger hasn't been yet.
-  const points = active.predicted.length && !active.stroke.s ? active.stroke.p.concat(active.predicted) : active.stroke.p;
-  liveRect = drawToLive(active.stroke, points);
-  if (active.mirrors) {
-    active.mirrors.forEach(copy => {
-      liveRect = unionRect(liveRect, drawMirrorToLive(copy.stroke, flipPoints(points, copy.flip)));
+  const points = active.predicted.length && !stroke.s ? stroke.p.concat(active.predicted) : stroke.p;
+  const layers = [{ stroke, points }];
+  (active.mirrors || []).forEach(copy => layers.push({ stroke: copy.stroke, points: flipPoints(points, copy.flip) }));
+  // A stamp trail is short, and a number trail resizes every stamp when it reaches 10: always whole.
+  // So are neon and watercolor: WebKit blurs their glow a little differently for each box it is
+  // drawn through, which shows as seams in see-through paint.
+  const whole = !liveTail || stroke.s || stroke.b === 'neon' || stroke.b === 'watercolor' || liveTail.stroke !== stroke || liveTail.view !== view
+    || liveTail.map !== regionMap || liveTail.ends.length !== layers.length;
+  if (whole) { clearLive(); }
+
+  const count = stroke.p.length / 2;
+  const from = whole ? 0 : Math.max(0, liveTail.count - LIVE_TAIL_POINTS) * 2;
+  const keep = Math.max(0, count - LIVE_TAIL_POINTS) * 2;
+  const ends = [];
+  const reaches = [];
+  const changed = layers.map((layer, index) => {
+    const rect = strokeRect(layer.stroke, from ? layer.points.slice(from) : layer.points);
+    // Where this frame's end is, to clear next time: the predicted points will be somewhere else.
+    ends.push(keep === from ? rect : strokeRect(layer.stroke, layer.points.slice(keep)));
+    const box = whole ? rect : unionRect(liveTail.ends[index], rect);
+    reaches.push(whole ? box : unionRect(liveTail.reaches[index], box));
+    liveRect = liveRect ? unionRect(liveRect, box) : box;
+    return pixelRect(box);
+  });
+
+  if (whole) {
+    layers.forEach((layer, index) => {
+      if (changed[index]) { drawLiveLayer(layer, index > 0, changed[index]); }
+    });
+  } else {
+    // A changed box is redrawn from nothing, so every stroke that reaches into it is drawn again
+    // there, in the usual order: near the middle a stroke and its mirrored copies overlap.
+    changed.forEach((pixels, index) => {
+      if (!pixels) { return; }
+      clearRect(live, pixels);
+      layers.forEach((layer, other) => {
+        if (other === index || (intersectRect(reaches[other], pixels) && strokeReaches(layer.stroke, layer.points, pixels))) {
+          drawLiveLayer(layer, other > 0, pixels);
+        }
+      });
     });
   }
+  liveTail = { stroke, view, map: regionMap, count, ends, reaches };
 }
 
 // MARK: Fills
@@ -1582,13 +1874,14 @@ function restoreFill(id, color, order) {
   if (fills.has(id) && Number.isFinite(order)) { fillOrder.set(id, order); }
 }
 
-// origin is the art point the child tapped; the new color spreads out from there.
+// origin is the art point the artist tapped; the new color spreads out from there.
 function fillRegion(region, color, origin) {
   const id = region.dataset.region;
   const previous = fillOf(id);
   const previousOrder = fillOrder.get(id);
-  if (previous === color) { return false; }
+  if (!wouldFill(id, color)) { return false; }
   setFill(id, color);
+  refreshEraserMarks();
   if (origin) {
     startRipple(id, previous, color, origin);
     // The paint picks the note; the eraser clearing a fill keeps the plain pop.
@@ -1611,8 +1904,8 @@ function announceIfComplete() {
   post({ kind: 'complete' });
 }
 
-// Parts a child can actually tap: some art draws a region entirely under another one,
-// and a speck smaller than a fingertip shouldn't stand between a child and the confetti.
+// Parts a finger can actually tap: some art draws a region entirely under another one,
+// and a speck smaller than a fingertip shouldn't stand between the artist and the confetti.
 function tappableRegionKeys() {
   const map = baseMap && baseMap.map;
   if (!map) { return [...regions.keys()]; }
@@ -1854,6 +2147,8 @@ function finishStroke() {
       delete stroke.f;
     }
   }
+
+  if (tool === 'eraser') { stroke.e = nextOrder - 1; }
 
   // The ABC stamp's letters are used up once it lands.
   const stampBefore = stroke.s === 'letters' || stroke.s === 'numbers' ? stampPosition() : undefined;
@@ -2242,6 +2537,7 @@ function magicFill() {
     setFill(change.id, change.next);
     change.nextOrder = fillOrder.get(change.id);
   });
+  refreshEraserMarks();
   record({ kind: 'batch', changes });
 
   // The colors are in place already (and saved); this only shows them arriving.
@@ -2252,7 +2548,7 @@ function magicFill() {
     const region = regions.get(change.id);
     if (region) { region.style.fill = fillValue(WHITE); }
     magicTimers.push(setTimeout(() => {
-      // Undone, or colored over by the child before its turn: leave it as it is now.
+      // Undone, or colored over by the artist before its turn: leave it as it is now.
       if (fillOf(change.id) !== change.next) {
         if (region) { region.style.fill = fillValue(fillOf(change.id)); }
         return;
@@ -2705,6 +3001,7 @@ function parseStroke(item) {
     }
     if (Number.isFinite(item.q)) { stroke.q = item.q; }
     if (BRUSHES.has(item.b)) { stroke.b = item.b; }
+    if (Number.isFinite(item.e) && isEraserMark(stroke)) { stroke.e = item.e; }
     if (stroke.b === 'spray' && Number.isFinite(item.d) && item.d > 0) {
       stroke.d = Math.min(stroke.w * 0.4, Math.max(stroke.w * 0.07, item.d));
     }
@@ -2766,7 +3063,10 @@ function importArtworkState(rawState) {
   });
   let highest = 0;
   fillOrder.forEach(value => { highest = Math.max(highest, value); });
-  strokes.forEach(stroke => { highest = Math.max(highest, stroke.q || 0); });
+  strokes.forEach(stroke => { highest = Math.max(highest, stroke.q || 0, stroke.e || 0); });
+  // Eraser marks from before they could be covered: only fills made from now on do, so the picture
+  // opens looking as it was left.
+  strokes.forEach(stroke => { if (stroke.e === undefined && isEraserMark(stroke)) { stroke.e = highest; } });
   nextOrder = highest + 1;
   redrawPaint();
   postHistory();
@@ -2799,6 +3099,8 @@ async function replay() {
   strokes.forEach((stroke, index) => events.push({ order: stroke.q || 0, index, stroke }));
   events.sort((a, b) => a.order - b.order || a.index - b.index);
 
+  replayStrokes = [];
+  replayFills = new Set();
   regions.forEach(region => { region.style.fill = WHITE; });
   clearRect(paint);
   // About five seconds in all, however much was colored.
@@ -2809,10 +3111,14 @@ async function replay() {
     if (token !== replayToken) { return; }
     if (event.stroke) {
       await drawReplayStroke(event.stroke, token);
+      if (token !== replayToken) { return; }
+      replayStrokes.push(event.stroke);
     } else {
       const region = regions.get(event.id);
       if (region) {
         region.style.fill = fillValue(event.value);
+        replayFills.add(event.id);
+        refreshEraserMarks();
         const origin = regionCenter(region);
         if (origin) { startRipple(event.id, WHITE, event.value, origin); }
         // The replay plays the picture's own tune back.
@@ -2859,6 +3165,8 @@ function endReplay() {
   const wasPlaying = replaying;
   replayPreparing = false;
   replaying = false;
+  replayStrokes = null;
+  replayFills = null;
   // Preparation has not cleared the painting yet; preserve any newer live stroke.
   if (wasPlaying) {
     clearLive();
@@ -2948,6 +3256,7 @@ function undo() {
     }
   }
 
+  refreshEraserMarks();
   redoStack.push(action);
   changed();
 }
@@ -2982,6 +3291,7 @@ function redo() {
     });
   }
 
+  refreshEraserMarks();
   undoStack.push(action);
   changed();
 }
@@ -3006,7 +3316,7 @@ function resetArtwork() {
   postHistory();
 }
 
-// The child's "start over": clears the picture as one undoable step.
+// The artist's "start over": clears the picture as one undoable step.
 function startOver() {
   if (waitForDeferredInput(startOver)) { return; }
   endReplay();
@@ -3413,9 +3723,10 @@ function dragFillKey(key, art) {
   const region = regions.get(key);
   if (!region || tap.filled.has(key)) { return; }
   const previous = fillOf(key);
-  if (previous === selectedPaint) { return; }
+  if (!wouldFill(key, selectedPaint)) { return; }
   tap.filled.set(key, { paint: previous, order: fillOrder.get(key) });
   setFill(key, selectedPaint);
+  refreshEraserMarks();
   if (tap.filled.size === 1) { postHistory(); }
   startRipple(key, previous, selectedPaint, art);
   drawingFeedback(tap, 'fill', selectedPaint);

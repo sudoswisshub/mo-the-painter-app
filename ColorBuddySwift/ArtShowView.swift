@@ -27,9 +27,9 @@ enum ArtShowSpeed: String, CaseIterable, Identifiable {
     }
 }
 
-/// A full-screen slideshow of the child's drawings: one at a time, big, drifting slowly, on a soft color.
+/// A full-screen slideshow of the artist's drawings: one at a time, big, drifting slowly, on a soft color.
 /// Made for an iPad propped up on a stand (or shown on a TV with AirPlay). It never leaves the app,
-/// so a child can start it from My Art without the grown-ups question.
+/// so an artist can start it from My Art without the grown-ups question.
 struct ArtShowView: View {
     struct Slide: Identifiable {
         let id: UUID
@@ -46,7 +46,7 @@ struct ArtShowView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isOnBreak) private var isOnBreak
-    /// The child's name from the grown-ups area, shown like a gallery label when pictures are signed.
+    /// The artist's name from the grown-ups area, shown like a gallery label when pictures are signed.
     @AppStorage(PictureSignature.nameKey) private var artistName = ""
     @AppStorage(PictureSignature.enabledKey) private var signsPictures = true
 

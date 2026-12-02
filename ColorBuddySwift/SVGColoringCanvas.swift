@@ -18,7 +18,7 @@ struct SVGColoringCanvas: UIViewRepresentable {
     var mirrorStyle = MirrorStyle.sides
     /// Color by number: each part shows the number of the palette color it asks for.
     var showNumbers = false
-    /// What the ABC stamp spells: the child's name, or empty for the alphabet.
+    /// What the ABC stamp spells: the artist's name, or empty for the alphabet.
     var letterText = ""
     /// Covered screens block drawing; open controls consume a canvas tap only to dismiss them.
     var inputBlocked = false
@@ -29,6 +29,7 @@ struct SVGColoringCanvas: UIViewRepresentable {
     let initialArtworkState: String?
     let onReadyStateChanged: (Bool) -> Void
     let onSnapshot: (UIImage?) -> Void
+    let onRemoteFillsApplied: (String) -> Void
     let onArtworkStateChanged: (String) -> Void
     var onHistoryChanged: (_ canUndo: Bool, _ canRedo: Bool, _ hasArt: Bool) -> Void = { _, _, _ in }
     var onInteraction: () -> Void = { }
@@ -44,7 +45,7 @@ struct SVGColoringCanvas: UIViewRepresentable {
     var onPencilDoubleTap: (UIPencilPreferredAction) -> Void = { _ in }
     /// Apple Pencil Pro squeeze, with what the iPad's squeeze setting asks it to do.
     var onPencilSqueeze: (UIPencilPreferredAction) -> Void = { _ in }
-    /// The child touched and held a colored spot; the paint string of the color there.
+    /// The artist touched and held a colored spot; the paint string of the color there.
     var onColorPicked: (String) -> Void = { _ in }
     /// How many tappable parts still have no fill, out of how many.
     var onPartsLeftChanged: (_ left: Int, _ total: Int) -> Void = { _, _ in }
@@ -117,6 +118,7 @@ struct SVGColoringCanvas: UIViewRepresentable {
     private func update(_ coordinator: Coordinator) {
         coordinator.onReadyStateChanged = onReadyStateChanged
         coordinator.onSnapshot = onSnapshot
+        coordinator.onRemoteFillsApplied = onRemoteFillsApplied
         coordinator.onArtworkStateChanged = onArtworkStateChanged
         coordinator.onHistoryChanged = onHistoryChanged
         coordinator.onInteraction = onInteraction
@@ -136,8 +138,12 @@ struct SVGColoringCanvas: UIViewRepresentable {
 
     private func html(for page: ColoringPage) -> String {
         // Keep a name drawing's letter shapes when a grown-up later changes the artist's name.
-        let savedState = initialArtworkState.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }
-        let name = page == .myName ? String(((savedState?["name"] as? String) ?? PictureSignature.name).prefix(40)) : nil
+        // Only My Name reads the saved drawing here; parsing every drawing's strokes just to open its page
+        // held up big drawings for nothing.
+        let savedName = page == .myName
+            ? initialArtworkState.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] }?["name"] as? String
+            : nil
+        let name = page == .myName ? String((savedName ?? PictureSignature.name).prefix(40)) : nil
         let scanID = page == .scanned ? ScannedPages.scanID(inState: initialArtworkState) : nil
         let scanSVG = scanID.flatMap(ScannedPages.svg(for:))
         let svg = scanSVG ?? name.map { NamePage.svg(for: $0) } ?? ((try? loadSVG(for: page)) ?? fallbackSVG)
@@ -191,6 +197,7 @@ struct SVGColoringCanvas: UIViewRepresentable {
         private var html: String?
         var onReadyStateChanged: (Bool) -> Void = { _ in }
         var onSnapshot: (UIImage?) -> Void = { _ in }
+        var onRemoteFillsApplied: (String) -> Void = { _ in }
         var onArtworkStateChanged: (String) -> Void = { _ in }
         var onHistoryChanged: (Bool, Bool, Bool) -> Void = { _, _, _ in }
         var onInteraction: () -> Void = { }
@@ -419,7 +426,12 @@ struct SVGColoringCanvas: UIViewRepresentable {
             case .lineColor(_, let hex):
                 script = "setLineColor('\(hex)', true);"
             case .remoteFills(_, let json):
-                script = "remoteFills(\(json));"
+                // Anything the page posted before this ran arrives before the completion, so states
+                // reported after it include these fills.
+                webView?.evaluateJavaScript("remoteFills(\(json));") { [weak self] _, error in
+                    if error == nil { self?.onRemoteFillsApplied(json) }
+                }
+                return
             case .replay:
                 script = "replay();"
             case .stopReplay:
@@ -450,7 +462,7 @@ struct SVGColoringCanvas: UIViewRepresentable {
                     self?.closeWhenPreviewsFinish = true
                     self?.closeIfIdle()
                 }
-                // Never leave a child stuck on this screen if the page stops answering.
+                // Never leave an artist stuck on this screen if the page stops answering.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
                     self?.finishClosing()
                 }

@@ -3,6 +3,12 @@
   "strings" : {
     "Fridge Door" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باب الثلاجة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21,6 +27,18 @@
             "value" : "Porte du frigo"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्रिज का दरवाज़ा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pintu Kulkas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31,6 +49,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "れいぞうこのドア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "냉장고 문"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koelkastdeur"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drzwi lodówki"
           }
         },
         "pt-BR" : {
@@ -45,68 +81,158 @@
             "value" : "Ușa frigiderului"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дверца холодильника"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buzdolabı Kapağı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cửa tủ lạnh"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "冰箱门"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "冰箱門"
+          }
         }
       }
     },
-    "Your child's newest pictures, stuck on the fridge." : {
+    "Your family's newest pictures, stuck on the fridge." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحدث صور عائلتك، معلّقة على الثلاجة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die neuesten Bilder deines Kindes, an den Kühlschrank geheftet."
+            "value" : "Die neuesten Bilder deiner Familie, am Kühlschrank."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los dibujos más nuevos de tu hijo, pegados en la nevera."
+            "value" : "Los dibujos más nuevos de tu familia, en la nevera."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les derniers dessins de votre enfant, collés sur le frigo."
+            "value" : "Les derniers dessins de votre famille, sur le frigo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके परिवार की सबसे नई तस्वीरें, फ़्रिज पर लगी हुई।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gambar terbaru keluarga Anda, ditempel di kulkas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I disegni più recenti di tuo figlio, attaccati al frigo."
+            "value" : "I disegni più recenti della tua famiglia, attaccati al frigo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "お子さまの新しい絵を、れいぞうこにはったように飾ります。"
+            "value" : "家族の新しい絵を、冷蔵庫に。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족의 새 그림을 냉장고에 붙여요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De nieuwste plaatjes van je gezin, op de koelkast."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najnowsze obrazki Twojej rodziny, przyczepione na lodówce."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os desenhos mais novos do seu filho, presos na geladeira."
+            "value" : "Os desenhos mais novos da sua família, na geladeira."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cele mai noi desene ale copilului, prinse pe frigider."
+            "value" : "Cele mai noi desene ale familiei, lipite pe frigider."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свежие рисунки вашей семьи на холодильнике."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ailenizin en yeni resimleri, buzdolabında."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những bức tranh mới nhất của gia đình bạn, dán trên tủ lạnh."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "孩子最新的画，像贴在冰箱上一样展示。"
+            "value" : "家人最新的画，贴在冰箱上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "家人最新的畫，貼在冰箱上。"
           }
         }
       }
     },
     "Finish a picture to put it on the fridge!" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكمِل رسمة لتعلّقها على الثلاجة!"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,6 +251,18 @@
             "value" : "Termine un dessin pour l’accrocher au frigo !"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तस्वीर पूरी करो और उसे फ़्रिज पर लगाओ!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selesaikan gambar untuk memasangnya di kulkas!"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +273,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "絵をしあげて、れいぞうこにはろう！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그림을 완성해서 냉장고에 붙여 봐!"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak een plaatje af en hang het op de koelkast!"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skończ obrazek, żeby trafił na lodówkę!"
           }
         },
         "pt-BR" : {
@@ -149,16 +305,46 @@
             "value" : "Termină un desen ca să-l pui pe frigider!"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закончи рисунок, и он появится на холодильнике!"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buzdolabına asmak için bir resmi bitir!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tô xong một bức tranh để dán lên tủ lạnh!"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "画完一幅画，就能贴到冰箱上！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "畫完一幅畫，就能貼到冰箱上！"
           }
         }
       }
     },
     "A picture" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسمة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -177,6 +363,18 @@
             "value" : "Un dessin"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक तस्वीर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebuah gambar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -187,6 +385,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "絵"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그림"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een plaatje"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrazek"
           }
         },
         "pt-BR" : {
@@ -201,10 +417,34 @@
             "value" : "Un desen"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рисунок"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir resim"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một bức tranh"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "一幅画"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一幅畫"
           }
         }
       }

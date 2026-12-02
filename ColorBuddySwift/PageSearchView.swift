@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Find a picture by name, for children who can read and for grown-ups looking for "unicorn".
+/// Find a picture by name, for those who can read and for grown-ups looking for "unicorn".
 /// Names (and group names, so "food" finds every food page) are matched in the device's language,
 /// ignoring case and accents. Pages a grown-up hid don't show up.
 struct PageSearchView: View {
@@ -45,7 +45,9 @@ struct PageSearchView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(Color.appLavender)
-                    TextField("Find a picture", text: $query)
+                    // The field stays white in Dark Mode, so its text, placeholder and clear button have fixed colors.
+                    TextField("Find a picture", text: $query, prompt: Text("Find a picture").foregroundStyle(.black.opacity(0.55)))
+                        .foregroundStyle(.black)
                         .font(.system(.title3, design: .rounded).weight(.semibold))
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -59,7 +61,7 @@ struct PageSearchView: View {
                             query = ""
                         } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.black.opacity(0.55))
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Clear")

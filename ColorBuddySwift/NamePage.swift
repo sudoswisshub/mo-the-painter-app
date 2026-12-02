@@ -1,7 +1,7 @@
 import CoreText
 import UIKit
 
-/// "My Name": a coloring page made on the device from the child's name in the grown-ups area,
+/// "My Name": a coloring page made on the device from the artist's name in the grown-ups area,
 /// in big rounded letters, one part per letter, with a few stars around them.
 /// Letters come from the system font, so names in any script work.
 enum NamePage {

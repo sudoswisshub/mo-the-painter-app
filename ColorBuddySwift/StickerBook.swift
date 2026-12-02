@@ -1,7 +1,7 @@
 import Observation
 import SwiftUI
 
-/// A sticker the child earns by finishing pictures (saving them with Done).
+/// A sticker the artist earns by finishing pictures (saving them with Done).
 enum Sticker: String, CaseIterable, Identifiable {
     case firstPicture
     case fivePictures
@@ -37,6 +37,7 @@ enum Sticker: String, CaseIterable, Identifiable {
     case hundredPictures
     case patternPro
     case heartCollector
+    case santasHelper
 
     var id: String { rawValue }
 
@@ -76,6 +77,7 @@ enum Sticker: String, CaseIterable, Identifiable {
         case .hundredPictures: String(localized: "Hundred Club")
         case .patternPro: String(localized: "Pattern Pro")
         case .heartCollector: String(localized: "Heart Collector")
+        case .santasHelper: String(localized: "Santa's Helper")
         }
     }
 
@@ -97,7 +99,7 @@ enum Sticker: String, CaseIterable, Identifiable {
         case .tenDifferent: String(localized: "Finish 10 different pictures")
         case .sameAgain: String(localized: "Finish the same picture 3 times")
         case .threeDays: String(localized: "Color 3 days in a row")
-        case .spooky: String(localized: "Finish the pumpkin, the ghost, the spider or the bat")
+        case .spooky: String(localized: "Finish the pumpkin or the ghost")
         case .numberWhiz: String(localized: "Finish a picture with color by number")
         case .holidayCheer: String(localized: "Finish the Christmas tree, the gingerbread, the stocking, the Easter eggs or the Easter basket")
         case .colorHunter: String(localized: "Use today's color on 3 different days")
@@ -116,6 +118,7 @@ enum Sticker: String, CaseIterable, Identifiable {
         case .hundredPictures: String(localized: "Finish 100 pictures")
         case .patternPro: String(localized: "Try 8 different paint patterns")
         case .heartCollector: String(localized: "Add 5 pictures to Favorites with the heart")
+        case .santasHelper: String(localized: "Finish 3 different Santa pictures")
         }
     }
 
@@ -155,6 +158,7 @@ enum Sticker: String, CaseIterable, Identifiable {
         case .hundredPictures: "rosette"
         case .patternPro: "checkerboard.rectangle"
         case .heartCollector: "heart.fill"
+        case .santasHelper: "gift.fill"
         }
     }
 
@@ -194,6 +198,7 @@ enum Sticker: String, CaseIterable, Identifiable {
         case .hundredPictures: Color(red: 0.80, green: 0.20, blue: 0.35)
         case .patternPro: Color(red: 0.25, green: 0.55, blue: 0.70)
         case .heartCollector: Color(red: 0.92, green: 0.30, blue: 0.45)
+        case .santasHelper: Color(red: 0.75, green: 0.16, blue: 0.18)
         }
     }
 
@@ -225,6 +230,8 @@ enum Sticker: String, CaseIterable, Identifiable {
         if pages.contains(where: \.isForDrawing) { earned.insert(.ownDrawing) }
         if pages.contains(.pumpkin) || pages.contains(.ghost) || pages.contains(.spider) || pages.contains(.bat) { earned.insert(.spooky) }
         if pages.contains(.christmastree) || pages.contains(.gingerbread) || pages.contains(.stocking) || pages.contains(.eastereggs) || pages.contains(.easterbasket) { earned.insert(.holidayCheer) }
+
+        if pages.intersection(SantaEdition.pages).count >= 3 { earned.insert(.santasHelper) }
 
         var counts: [ColoringPage: Int] = [:]
         for page in finished where page != .blank { counts[page, default: 0] += 1 }
@@ -273,6 +280,7 @@ enum Sticker: String, CaseIterable, Identifiable {
         case .mirrorMaster: return capped(StickerBook.mirrorsTried.count, 3)
         case .magicMaker: return capped(StickerBook.magicCasts, 3)
         case .closeLook: return capped(StickerBook.zoomsIn, 3)
+        case .santasHelper: return capped(Set(finished).intersection(SantaEdition.pages).count, 3)
         default: return nil
         }
     }
@@ -367,7 +375,7 @@ final class StickerBook {
         if count >= 5 { add([.colorMixer]) }
     }
 
-    /// The stamps a child has picked, by name, kept on their own.
+    /// The stamps an artist has picked, by name, kept on their own.
     static var stampsTried: Set<String> {
         Set(UserDefaults.standard.stringArray(forKey: "ColorBuddySwift.stickers.stampsTried") ?? [])
     }
@@ -380,7 +388,7 @@ final class StickerBook {
         if tried.count >= 10 { add([.stampFan]) }
     }
 
-    /// The brushes a child has picked, by name, kept on their own.
+    /// The brushes an artist has picked, by name, kept on their own.
     static var brushesTried: Set<String> {
         Set(UserDefaults.standard.stringArray(forKey: "ColorBuddySwift.stickers.brushesTried") ?? [])
     }
@@ -393,7 +401,7 @@ final class StickerBook {
         if tried.count >= 6 { add([.brushExplorer]) }
     }
 
-    /// The mirror styles a child has tried, by name, kept on their own.
+    /// The mirror styles an artist has tried, by name, kept on their own.
     static var mirrorsTried: Set<String> {
         Set(UserDefaults.standard.stringArray(forKey: "ColorBuddySwift.stickers.mirrorsTried") ?? [])
     }
@@ -431,7 +439,7 @@ final class StickerBook {
         (UserDefaults.standard.string(forKey: ArtworkStore.favoritesKey) ?? "").split(separator: ",").count
     }
 
-    /// The paint patterns a child has picked, by name, kept on their own.
+    /// The paint patterns an artist has picked, by name, kept on their own.
     static var effectsTried: Set<String> {
         Set(UserDefaults.standard.stringArray(forKey: "ColorBuddySwift.stickers.effectsTried") ?? [])
     }

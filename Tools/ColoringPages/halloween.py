@@ -1,4 +1,4 @@
-"""Writes the Halloween pages: a pumpkin (no face, so children can draw their own) and a friendly ghost.
+"""Writes the Halloween pages: a pumpkin (no face, so anyone can draw their own) and a friendly ghost.
 
 Run from the repository root:
     python3 Tools/ColoringPages/halloween.py ColorBuddySwift/ColoringPages

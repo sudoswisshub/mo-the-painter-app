@@ -12,7 +12,7 @@ struct PageGalleryView: View {
     @State private var pendingDelete: Artwork?
     @State private var showingArtShow = false
     @State private var puzzle: PuzzlePicture?
-    /// The drawing a child is recording a few words about.
+    /// The drawing an artist is recording a few words about.
     @State private var voiceNote: PuzzlePicture?
     @State private var voiceNotes = VoiceNotes.shared
     @AppStorage(VoiceNotes.enabledKey) private var talkingPictures = false
@@ -255,7 +255,7 @@ struct PageGalleryView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Delete picture \(number)")
         }
-        // Talking Pictures: the child's own words about a finished picture.
+        // Talking Pictures: the artist's own words about a finished picture.
         .overlay(alignment: .bottomLeading) {
             if artwork.isFinished, talkingPictures || voiceNotes.has(artwork.id) {
                 Button {
@@ -341,7 +341,7 @@ struct PuzzlePicture: Identifiable {
     let image: UIImage
 }
 
-/// A gold star for a picture the child finished and saved to Photos.
+/// A gold star for a picture the artist finished and saved to Photos.
 struct FinishedStar: View {
     var body: some View {
         Image(systemName: "star.fill")

@@ -14,7 +14,7 @@ enum PuzzleSize: Int, CaseIterable, Identifiable {
 }
 
 /// A finished drawing cut into square-ish pieces to drag back into place.
-/// A faint copy of the picture sits under the board so the youngest children can match shapes,
+/// A faint copy of the picture sits under the board so the youngest artists can match shapes,
 /// and a piece dropped near its spot snaps in and stays there.
 struct PuzzleView: View {
     let image: UIImage

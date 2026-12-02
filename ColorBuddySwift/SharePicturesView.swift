@@ -16,7 +16,7 @@ struct PicturePNG: Transferable {
 }
 
 /// Every saved drawing with a share button, for grown-ups only: sharing leaves the app,
-/// so it lives behind the grown-ups question rather than anywhere a child can reach.
+/// so it lives behind the grown-ups question rather than anywhere reachable without it.
 struct SharePicturesView: View {
     let artworkStore: ArtworkStore
 

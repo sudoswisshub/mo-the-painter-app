@@ -8,6 +8,7 @@ const NAMES = [
   'normalizeColor', 'normalizePaint', 'shade', 'lettersIn', 'setLetters', 'peekLetters', 'stepLetters',
   'peekNumbers', 'stepNumbers', 'stampPosition', 'restoreStampPosition', 'unionRect', 'distanceToSegment',
   'parseStroke', 'serializeArtworkState', 'importArtworkState', 'round', 'round2',
+  'isEraserMark', 'coversMark', 'fillOrder', 'currentOrder: () => nextOrder',
 ];
 const load = options => loadCanvas(NAMES, options);
 
@@ -152,4 +153,46 @@ test('geometry helpers', () => {
   assert.equal(c.distanceToSegment(3, 4, 0, 0, 0, 0), 5);
   assert.equal(c.round(1.26), 1.3);
   assert.equal(c.round2(1.256), 1.26);
+});
+
+test('only plain unclipped white marks count as eraser marks', () => {
+  const c = load();
+  const mark = { c: '#FFFFFF', w: 10, p: [0, 0, 5, 5] };
+  assert.equal(c.isEraserMark(mark), true);
+  assert.equal(c.isEraserMark({ ...mark, r: 'head' }), false);
+  assert.equal(c.isEraserMark({ ...mark, r: '' }), false);
+  assert.equal(c.isEraserMark({ ...mark, s: 'star' }), false);
+  assert.equal(c.isEraserMark({ ...mark, b: 'crayon' }), false);
+  assert.equal(c.isEraserMark({ ...mark, c: '#FF0000' }), false);
+  // The order is kept for eraser marks and dropped from anything else.
+  assert.equal(c.parseStroke({ ...mark, e: 4 }).e, 4);
+  assert.equal(c.parseStroke({ ...mark, e: 'x' }).e, undefined);
+  assert.equal(c.parseStroke({ ...mark, r: 'head', e: 4 }).e, undefined);
+});
+
+test('a fill covers the eraser marks made before it, and only those', () => {
+  const c = load();
+  const mark = { c: '#FFFFFF', w: 10, p: [0, 0], e: 4 };
+  assert.equal(c.coversMark('head', mark), false);
+  c.fillOrder.set('head', 4);
+  assert.equal(c.coversMark('head', mark), false);
+  c.fillOrder.set('head', 5);
+  assert.equal(c.coversMark('head', mark), true);
+  assert.equal(c.coversMark('body', mark), false);
+  assert.equal(c.coversMark('head', { ...mark, e: undefined }), false);
+});
+
+test('older drawings open as they were left; only new fills cover their eraser marks', () => {
+  const c = load();
+  const erased = { c: '#ffffff', w: 10, p: [0, 0, 5, 5], q: 2 };
+  c.importArtworkState(JSON.stringify({ fills: {}, strokes: [erased, { c: '#ff0000', w: 5, p: [1, 1, 2, 2], r: 'head', q: 7 }] }));
+  const [mark, paint] = JSON.parse(c.serializeArtworkState()).strokes;
+  assert.equal(mark.e, 7);
+  assert.equal(mark.q, 2);
+  assert.equal(paint.e, undefined);
+  // Saved again and reopened, the mark keeps its place, and new fills still land after it.
+  c.importArtworkState(JSON.stringify({ fills: {}, strokes: [{ ...erased, e: 9 }] }));
+  assert.equal(JSON.parse(c.serializeArtworkState()).strokes[0].e, 9);
+  c.fillOrder.set('head', c.currentOrder());
+  assert.equal(c.coversMark('head', { e: 9 }), true);
 });

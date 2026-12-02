@@ -6,8 +6,8 @@ options:
     iOS: "17.0"
 settings:
   base:
-    MARKETING_VERSION: "1.6"
-    CURRENT_PROJECT_VERSION: "7"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "11"
     DEVELOPMENT_TEAM: 75YTB67VJZ
 packages:
   SimpleToast:
@@ -58,10 +58,10 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSCameraUsageDescription: Mo the Painter uses the camera to catch colors with Color Catcher and to scan your child's drawings. No photos are sent anywhere.
-        NSMicrophoneUsageDescription: Talking Pictures lets your child record a few words about their picture. Recordings stay on this device.
+        NSCameraUsageDescription: Mo the Painter uses the camera to catch colors with Color Catcher and to scan drawings on paper. No photos are sent anywhere.
+        NSMicrophoneUsageDescription: Talking Pictures lets your family record a few words about a picture. Recordings stay on this device.
         NSSupportsGroupActivities: true
-        NSPhotoLibraryAddUsageDescription: Mo the Painter saves your child's finished coloring page to Photos.
+        NSPhotoLibraryAddUsageDescription: Mo the Painter saves finished coloring pages to Photos.
         # Siri also answers to the full name, not only the Home Screen name "Mo".
         INAlternativeAppNames:
           - INAlternativeAppName: Mo the Painter
@@ -72,7 +72,7 @@ targets:
         INFOPLIST_FILE: ColorBuddySwift/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # The app icon colors grown-ups can pick (Tools/AppIcons/variants.py makes them).
-        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIconPink AppIconMint AppIconSunny AppIconSky AppIconNight"
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIconPink AppIconMint AppIconSunny AppIconSky AppIconNight AppIconLavender"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
@@ -107,7 +107,12 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - Tests/ColorBuddySwiftTests
+      - path: Tests/ColorBuddySwiftTests
+        excludes:
+          - Mo.storekit
+      # Mo Unlimited for local testing; never part of the app.
+      - path: Tests/ColorBuddySwiftTests/Mo.storekit
+        buildPhase: resources
     dependencies:
       - target: ColorBuddySwift
     settings:
@@ -124,6 +129,7 @@ schemes:
         ColorBuddySwiftTests: [test]
     run:
       config: Debug
+      storeKitConfiguration: Tests/ColorBuddySwiftTests/Mo.storekit
     test:
       config: Debug
       targets:

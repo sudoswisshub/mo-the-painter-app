@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Every picture with a switch, grouped like the library. Off hides it everywhere a child can find pages.
+/// Every picture with a switch, grouped like the library. Off hides it everywhere pages can be found.
 struct ChoosePicturesView: View {
     @AppStorage(HiddenPages.key) private var hiddenRaw = ""
 

@@ -1,0 +1,33 @@
+{
+  "identifier" : "4C1E7A20",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : { "_locale" : "en_CH", "_storefront" : "CHE", "_failTransactionsEnabled" : false },
+  "subscriptionGroups" : [
+    {
+      "id" : "21500001",
+      "localizations" : [],
+      "name" : "Mo Unlimited",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [], "codeOffers" : [], "displayPrice" : "40.00", "familyShareable" : true, "groupNumber" : 1,
+          "internalID" : "6740000002",
+          "introductoryOffer" : { "internalID" : "A0000002", "paymentMode" : "free", "subscriptionPeriod" : "P3D" },
+          "localizations" : [ { "description" : "As many new pictures as they like", "displayName" : "Yearly", "locale" : "en_US" } ],
+          "productID" : "com.alice.turcanu.ColorBuddySwift.unlimited.yearly",
+          "recurringSubscriptionPeriod" : "P1Y", "referenceName" : "Mo Unlimited Yearly",
+          "subscriptionGroupID" : "21500001", "type" : "RecurringSubscription", "winbackOffers" : []
+        },
+        {
+          "adHocOffers" : [], "codeOffers" : [], "displayPrice" : "5.00", "familyShareable" : true, "groupNumber" : 1,
+          "internalID" : "6740000001",
+          "localizations" : [ { "description" : "As many new pictures as they like", "displayName" : "Monthly", "locale" : "en_US" } ],
+          "productID" : "com.alice.turcanu.ColorBuddySwift.unlimited.monthly",
+          "recurringSubscriptionPeriod" : "P1M", "referenceName" : "Mo Unlimited Monthly",
+          "subscriptionGroupID" : "21500001", "type" : "RecurringSubscription", "winbackOffers" : []
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 4, "minor" : 0 }
+}
